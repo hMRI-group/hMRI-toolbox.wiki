@@ -1,1 +1,25 @@
-Welcome to the hMRI-Toolbox-public wiki!
+# hMRI-Toolbox - Wiki
+
+## What is this wiki about?
+
+This wiki is a collection of documentation and information about using the hMRI-Toolbox. Please do not print these pages. This online Wiki is meant to be browsed online!! 
+
+## Contents
+
+**[GET STARTED](GetStarted)**    
+Instructions to install the toolbox. 
+
+**[JSON METADATA AND DICOM IMPORT](MetadataLibrary)**     
+DICOM to NIFTI conversion retrieving the whole DICOM header, tools for metadata handling (get, set and search tools), to keep track of acquisition and processing parameters at each step of the process.
+     
+**[MAP CREATION](MapCreation)**     
+Tools to create quantitative and semi-quantitative R1, R2*, MT and PD maps.  
+    
+**[PROCESSING](Processing)**     
+...      
+
+**[HELP](HelpScripts)**     
+A list of help information from each and every script in the toolbox.
+
+**[CONTACT](Contact)**      
+For bug reporting...
