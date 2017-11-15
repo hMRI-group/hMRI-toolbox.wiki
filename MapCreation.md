@@ -70,6 +70,6 @@ Full example on demo dataset, with screen shots of the outputs...
 - Weiskopf et al., Front. Neurosci. 2013, doi: 10.3389/fnins.2013.00095 
 
 
-[hmri-defaults]: https://github.molgen.mpg.de/ebalteau/hMRI-Toolbox/blob/master/hmri_defaults.m
-[hmri-defaults-local]: https://github.molgen.mpg.de/ebalteau/hMRI-Toolbox/blob/master/hmri_defaults_local.m
-[hmri-get-defaults]: https://github.molgen.mpg.de/ebalteau/hMRI-Toolbox/blob/master/hmri_get_defaults.m
+[hmri-defaults]: ../blob/master/config/hmri_defaults.m
+[hmri-defaults-local]: ../blob/master/config/local/hmri_defaults_local.m
+[hmri-get-defaults]: ../blob/master/hmri_get_defaults.m
