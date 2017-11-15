@@ -2,7 +2,10 @@
 
 ## What is this wiki about?
 
-This wiki is a collection of documentation and information about using the hMRI-Toolbox. Please do not print these pages. This online Wiki is meant to be browsed online!! 
+This wiki is a collection of documentation and information about using the hMRI-Toolbox. It is 
+an on-going project that will be updated regularly. 
+
+*Please do not print these pages. This online Wiki is meant to be browsed online!!* 
 
 ## Contents
 
