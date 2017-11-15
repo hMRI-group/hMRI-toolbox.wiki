@@ -452,5 +452,8 @@ TE, Pellman J, Poline JB, Rokem A, Schaefer G, Sochat V, Triplett W, Turner JA, 
 Poldrack RA. The brain imaging data structure, a format for organizing and describing outputs of
 neuroimaging experiments. *Sci Data*. 2016 Jun 21;3:160044.
 
-[hMRI-Toolbox]: https://github.molgen.mpg.de/VBQ-toolbox-group/hMRI-Toolbox
-[reporting-issues]: https://github.molgen.mpg.de/VBQ-toolbox-group/hMRI-Toolbox/issues
+https://github.molgen.mpg.de/VBQ-toolbox-group/hMRI-Toolbox
+https://github.molgen.mpg.de/VBQ-toolbox-group/hMRI-Toolbox/issues
+
+[hMRI-Toolbox]: ../blob/master/
+[reporting-issues]: ../blob/master/issues
