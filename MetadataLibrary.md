@@ -455,5 +455,5 @@ neuroimaging experiments. *Sci Data*. 2016 Jun 21;3:160044.
 https://github.molgen.mpg.de/VBQ-toolbox-group/hMRI-Toolbox
 https://github.molgen.mpg.de/VBQ-toolbox-group/hMRI-Toolbox/issues
 
-[hMRI-Toolbox]: ../blob/master/
-[reporting-issues]: ../blob/master/issues
+[hMRI-Toolbox]: ../
+[reporting-issues]: ../issues
