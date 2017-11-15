@@ -11,33 +11,39 @@
 
 ### Matlab 
 
+The toolbox has been tested with Matlab versions R2012b to R2015b.
+
 ### SPM
 
-SPM12 has been used to test the toolbox. It is recommended to have the last release of SPM12 at hand, and make sure you added the SPM12 root directory to your Matlab Path.
+SPM12 has been used to test the toolbox. It is recommended to have the latest release of SPM12 at hand, and make sure you added the SPM12 root directory to your Matlab Path.
 
 ## Install the toolbox
 
-It is recommended to clone the hMRI-Toolbox repository and keep your version regularly up-to-date. A simple way to do so is decribed below.
+It is recommended to clone the hMRI-Toolbox repository and keep your version regularly up-to-date. A simple way to do so is decribed below. See the [git documentation pages][https://git-scm.com/doc] to get started with git if you are new to it.
 
 ### Clone the repository
 
-```git clone .../hMRi-Toolbox.git```
+The following command will create an hMRI-Toolbox directory in the current directory and clone 
+the toolbox repository within that directory:     
+```git clone https://github.molgen.mpg.de/hMRI-group/Toolbox.git hMRI-Toolbox```
 
 ### Redirection script
 
 - Create *(empty)* directory ```hMRI``` into ```<path-to-your-spm>/toolbox```    
 - Copy ```hMRI-Toolbox/install/tbx_cfg_hmri_redirect.m``` into ```<path-to-your-spm>/toolbox/hMRI```
-- Add the path to the full implementation of the hMRI-Toolbox to your Matlab Path.
+- Add the path to the hMRI-Toolbox directory (full implementation of the hMRI-Toolbox) to your Matlab Path.
 
 ### Very first test
 
 - Start Matlab and the SPM (fMRI) user interface,
-- start the Batch GUI (Batch button in the SPM Menu). 
-- check whether you can access the hMRI toolbox: ```SPM>Tools>hMRI Tools```
+- Start the Batch GUI (Batch button in the SPM Menu). 
+- Check whether you can access the hMRI toolbox: ```SPM > Tools > hMRI Tools```
 
 ## Tutorial
 
-This tutorial takes you through every step to process the demo data set provided with the toolbox.
+This tutorial takes you through every step to process the demo data set provided with the toolbox.    
+
+*In progress...*
 
 ## Known issues
 
