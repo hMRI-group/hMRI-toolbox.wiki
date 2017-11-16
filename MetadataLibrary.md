@@ -7,12 +7,12 @@
 
 ## Content    
 
-[Introduction](MetadataLibrary/introduction)     
-[DICOM headers – ```spm_dicom_header```](MetadataLibrary#dicom-headers--spm_dicom_header)     
-[DICOM to NIFTI conversion – ```spm_dicom_convert```](MetadataLibrary#dicom-to-nifti-conversion--spm_dicom_convert)     
-[DICOM to NIFTI conversion – SPM Batch](MetadataLibrary#dicom-to-nifti-conversion--spm-batch)     
-[The metadata structure](MetadataLibrary#the-metadata-structure)     
-[How to retrieve specific parameters from the JSON metadata](MetadataLibrary#how-to-retrieve-specific-parameters-from-the-json-metadata)     
+[Introduction](#introduction)     
+[DICOM headers – ```spm_dicom_header```](#dicom-headers--spm_dicom_header)     
+[DICOM to NIFTI conversion – ```spm_dicom_convert```](#dicom-to-nifti-conversion--spm_dicom_convert)     
+[DICOM to NIFTI conversion – SPM Batch](#dicom-to-nifti-conversion--spm-batch)     
+[The metadata structure](#the-metadata-structure)     
+[How to retrieve specific parameters from the JSON metadata](#how-to-retrieve-specific-parameters-from-the-json-metadata)     
 [References](MetadataLibrary#references)
  
 ## Introduction
