@@ -1,3 +1,5 @@
+###### [Back to hMRI home page](Home)
+
 # Help
 
 On top of this Wiki, help information can be found in the Help section of each matlab script (or by typing ```help <function>``` in Matlab) and in the SPM Batch GUI in the Help box at the bottom of the Batch window. Both sources are collected here for convenience.
