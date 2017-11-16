@@ -93,7 +93,7 @@ One of the following options must be selected:
     - Both 
 ```
 
-###### [Back to top](json-metadata-and-dicom-to-nifti-conversion)
+###### [Back to top](#json-metadata-and-dicom-to-nifti-conversion)
 
 ## The metadata structure
 
@@ -129,7 +129,7 @@ The structure of the metadata is divided into the following two main fields:
     - ```imtype```: image type of the current output (e.g. R1, FA, MT, ADC, …)     
     - ```units```: either physical units (sec, 1/sec, …), standardized units (e.g. percent units = p.u.) or arbitrary units (a.u.)… 
 
-###### [Back to top](json-metadata-and-dicom-to-nifti-conversion)
+###### [Back to top](#json-metadata-and-dicom-to-nifti-conversion)
 
 ## Metadata handling
 
@@ -232,7 +232,7 @@ json = struct('extended',true,'separate',true,'overwrite',true);
 set_metadata('R1map.nii', outhdr, json);
 ```
 
-###### [Back to top](json-metadata-and-dicom-to-nifti-conversion)
+###### [Back to top](#json-metadata-and-dicom-to-nifti-conversion)
 
 ## How to retrieve specific parameters from the JSON metadata 
 
@@ -461,7 +461,7 @@ TE, Pellman J, Poline JB, Rokem A, Schaefer G, Sochat V, Triplett W, Turner JA, 
 Poldrack RA. The brain imaging data structure, a format for organizing and describing outputs of
 neuroimaging experiments. *Sci Data*. 2016 Jun 21;3:160044.
 
-###### [Back to top](json-metadata-and-dicom-to-nifti-conversion)
+###### [Back to top](#json-metadata-and-dicom-to-nifti-conversion)
 
 [hMRI-Toolbox]: ../
 [reporting-issues]: ../issues
