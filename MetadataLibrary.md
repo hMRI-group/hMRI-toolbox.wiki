@@ -1,3 +1,5 @@
+###### [Back to hMRI home page](Home)
+
 # JSON metadata and DICOM to NIFTI conversion 
 
 *Responsible developer: Evelyne Balteau*      
@@ -72,6 +74,8 @@ json = struct('extended',true,'separate',true);
 files_converted = spm_dicom_convert(hdr,'all','flat','nii',outpth,json); 
 ```
 
+###### [Back to top](json-metadata-and-dicom-to-nifti-conversion)
+
 ## DICOM to NIFTI conversion – SPM Batch
 
 The above modifications have been reflected in the SPM Batch GUI (Batch > SPM > Tools > DICOM Import, or directly from the DICOM Import button) by adding the following option: 
@@ -88,6 +92,8 @@ One of the following options must be selected:
     - Extended nii header 
     - Both 
 ```
+
+###### [Back to top](json-metadata-and-dicom-to-nifti-conversion)
 
 ## The metadata structure
 
@@ -123,6 +129,7 @@ The structure of the metadata is divided into the following two main fields:
     - ```imtype```: image type of the current output (e.g. R1, FA, MT, ADC, …)     
     - ```units```: either physical units (sec, 1/sec, …), standardized units (e.g. percent units = p.u.) or arbitrary units (a.u.)… 
 
+###### [Back to top](json-metadata-and-dicom-to-nifti-conversion)
 
 ## Metadata handling
 
@@ -224,6 +231,8 @@ outhdr = init_output_metadata_structure(input_files, proc, output);
 json = struct('extended',true,'separate',true,'overwrite',true); 
 set_metadata('R1map.nii', outhdr, json);
 ```
+
+###### [Back to top](json-metadata-and-dicom-to-nifti-conversion)
 
 ## How to retrieve specific parameters from the JSON metadata 
 
@@ -452,8 +461,7 @@ TE, Pellman J, Poline JB, Rokem A, Schaefer G, Sochat V, Triplett W, Turner JA, 
 Poldrack RA. The brain imaging data structure, a format for organizing and describing outputs of
 neuroimaging experiments. *Sci Data*. 2016 Jun 21;3:160044.
 
-https://github.molgen.mpg.de/VBQ-toolbox-group/hMRI-Toolbox
-https://github.molgen.mpg.de/VBQ-toolbox-group/hMRI-Toolbox/issues
+###### [Back to top](json-metadata-and-dicom-to-nifti-conversion)
 
 [hMRI-Toolbox]: ../
 [reporting-issues]: ../issues
