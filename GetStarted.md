@@ -2,6 +2,8 @@
 
 # Get started 
 
+Before using the hMRI toolbox, please read the [README.md](../blob/master/README.md) and [LICENCE](../blob/master/LICENCE) files.
+
 ## Content    
 
 [SOFTWARE REQUIREMENTS](#software-requirements)     
