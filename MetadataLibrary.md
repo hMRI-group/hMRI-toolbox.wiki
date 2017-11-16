@@ -74,7 +74,7 @@ json = struct('extended',true,'separate',true);
 files_converted = spm_dicom_convert(hdr,'all','flat','nii',outpth,json); 
 ```
 
-###### [Back to top](json-metadata-and-dicom-to-nifti-conversion)
+###### [Back to top](#json-metadata-and-dicom-to-nifti-conversion)
 
 ## DICOM to NIFTI conversion – SPM Batch
 
