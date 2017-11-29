@@ -3,7 +3,7 @@
 # Default parameters and customization of the toolbox 
 
 The toolbox provides the user with a series of standard default acquisition and processing parameters.
-These parameters are described here and can be found in the ```config``` directory.
+These parameters are described here and can be found in the [```config```](../blob/master/config) directory.
 The default parameters can be customised to match the user's own site- or protocol-specific setup.
 Some parameters are meant to be easily and safely modified by any user, while others should only
 be modified by advanced users.
@@ -16,9 +16,9 @@ be modified by advanced users.
 
 ## Organization of the defaults
 
-Defaults parameters provided by the toolbox are stored in the  ```config``` (root) directory of the toolbox.
+Defaults parameters provided by the toolbox are stored in the  [```config```](../blob/master/config) (root) directory of the toolbox.
 These **standard default parameters** should never be modified. 
-Template files to define local, **customized default parameters** are stored in the  ```config/local``` directory.
+Template files to define local, **customized default parameters** are stored in the  [```config/local```](../blob/master/config/local) directory.
 These template files can be modified appropriately and saved under a meaningful name to be used in the ```Create hMRI maps``` and ```Process hMRI maps``` modules.
 
 Unlike the processing parameters, the acquisition parameters are retrieved from the input images 
@@ -29,7 +29,7 @@ from protocol to protocol, the use of metadata is strongly recommended (see [JSO
 ## Customization of the defaults
 
 The default parameters can be customised to match the user's own site- or protocol-specific setup.
-Templates for customised default files are stored in the ```config/local``` directory 
+Templates for customised default files are stored in the [```config/local```](../blob/master/config/local) directory 
 and can be modified and saved with meaningful name by the user.
 Note that some parameters should only be modified by advanced users 
 who are aware of the underlying theory and implementation of the toolbox.
