@@ -21,6 +21,10 @@ Tools to create quantitative and semi-quantitative R1, R2*, MT and PD maps.
 **[PROCESSING](Processing)**     
 ...      
 
+**[DEFAULTS & CUSTOMIZATION](DefaultsAndCustomization)**     
+Description of the default acquisition and processing parameters provided with the toolbox, 
+how to customise them and when!
+
 **[HELP](HelpScripts)**     
 A list of help information from each and every script in the toolbox.
 
