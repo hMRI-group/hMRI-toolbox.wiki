@@ -30,16 +30,31 @@ from protocol to protocol, the use of metadata is strongly recommended (see [JSO
 
 The default parameters can be customised to match the user's own site- or protocol-specific setup.
 Templates for customised default files are stored in the [```config/local```](../blob/master/config/local) directory 
-and can be modified and saved with meaningful name by the user.
+and can be modified and saved with meaningful names by the user.
 Note that some parameters should only be modified by advanced users 
 who are aware of the underlying theory and implementation of the toolbox.
 The user can refer to the [```hmri_local_defaults.m```](../blob/master/config/local/hmri_local_defaults.m) help where parameters are divided within 
-basic parameters and advanced parameters.
+basic parameters and advanced parameters, and to the [list](#list-of-parameters) below.
 
-The ```Configure toolbox``` module allows the user to select either standard or customised defaults 
-to be used in the subsequent modules.
+### Customize global parameters
+
+The standard default parameters are defined in 
+[```config/hmri_defaults.m```](../blob/master/config/hmri_defaults.m) and the corresponding template 
+file for customization is [```config/local/hmri_local_defaults.m```](../blob/master/config/local/hmri_local_defaults.m).
+Parameters defined in the template ```hmri_local_defaults.m``` are identical to the ones defined in ```hmri_defaults.m```. 
+
+Make a copy of the template with a suffix that is meaningful (e.g. ```config/local/hmri_local_defaults_mystudy.m```) and modify it according to your needs and objectives. It is recommended to delete all unchanged entries and keep the modified parameters only, to improve readability (one can more easily see what parameters are specific to a given study or data processing).
+
+In the SPM Batch GUI, select the ```Configure toolbox``` module first. It must be in first position before any other module from the hMRI toolbox. Select your customised default file. Standard defaults from ```hmri_defaults.m``` will be used except for the ones you modified, which will overwrite the standard ones. 
+
+### Customize B1 mapping acquisition and processing parameters
+
+...
 
 ## List of parameters
+
+All parameters are stored as a global variable ```hmri_def```. 
+```hmri_def``` is a structure containing the fields described below.
 
 ### Processing parameters (General)
 
