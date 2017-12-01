@@ -53,8 +53,8 @@ In the SPM Batch GUI, select the ```Configure toolbox``` module first. It must b
 
 ## List of parameters
 
-All parameters are stored as a global variable ```hmri_def```. 
-```hmri_def``` is a structure containing the fields described below.
+All parameters are stored as a global variable ```hmri_def``` which
+is a structure containing the fields described below.
 
 ### Processing parameters (General)
 
