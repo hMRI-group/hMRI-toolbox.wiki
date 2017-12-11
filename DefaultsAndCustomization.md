@@ -3,8 +3,8 @@
 # Default parameters and customization of the toolbox 
 
 The toolbox provides the user with a series of standard default acquisition and processing parameters.
-These parameters are described here and can be found in the [```config```](../blob/master/config) directory.
-The default parameters can be customised to match the user's own site- or protocol-specific setup.
+These parameters will allow the user to run the toolbox for the most standard acquisition protocols without any further customization. However, customization is possible and necessary to open the toolbox usability to a wide range of protocols. Therefore, the default parameters can be customised to match the user's own site- or protocol-specific setup.
+The parameters are described here and can be found in the [```config```](../blob/master/config) directory.
 Some parameters are meant to be easily and safely modified by any user, while others should only
 be modified by advanced users.
 
@@ -49,7 +49,18 @@ In the SPM Batch GUI, select the ```Configure toolbox``` module first. It must b
 
 ### Customize B1 mapping acquisition and processing parameters
 
-...
+B1 mapping and B1 bias correction parameters can be customized for three types of B1 bias correction methods:    
+- 3D_AFI
+- 3D_EPI
+- UNICORT
+
+The standard default parameters for B1 mapping acquisition are defined in 
+[```config/hmri_b1_standard_defaults.m```](../blob/master/config/hmri_b1_standard_defaults.m) and the corresponding template file for customization is [```config/local/hmri_b1_local_defaults.m```](../blob/master/config/local/hmri_b1_local_defaults.m).
+Parameters defined in the template ```hmri_b1_local_defaults.m``` are identical to the ones defined in ```hmri_b1_standard_defaults.m```. 
+
+Make a copy of the template with a suffix that is meaningful (e.g. ```config/local/hmri_local_defaults_myB1protocol.m```) and modify it according to your needs and objectives. It is recommended to delete all unchanged entries and keep the modified parameters only, to improve readability (one can more easily see what parameters are specific to a given study or data processing).
+
+In the ```Create hMRI maps``` module of the SPM Batch GUI, select the ```B1 type```. If you choose 3D_AFI, 3D_EPI or UNICORT, you can additionally select a customised default file. Standard defaults from ```hmri_b1_standard_defaults.m``` will be used except for the ones you modified, which will overwrite the standard ones. 
 
 ## List of parameters
 
