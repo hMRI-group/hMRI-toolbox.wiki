@@ -13,6 +13,7 @@ be modified by advanced users.
 [ORGANIZATION OF THE DEFAULTS](#organization-of-the-defaults)    
 [CUSTOMIZATION OF THE DEFAULTS](#customization-of-the-defaults)       
 [LIST OF PARAMETERS](#list-of-parameters)    
+[EXAMPLES](#examples)    
 
 ## Organization of the defaults
 
@@ -73,3 +74,14 @@ is a structure containing the fields described below.
  
 ### Acquisition parameters
 
+## Examples
+
+Below are provided two examples illustrating how the toolbox can be customized, croncretely.
+
+### Customization of ```config/local/hmri_local_defaults.m```
+
+In the following example, ...
+
+### Customization of ```config/local/hmri_b1_local_defaults.m```
+
+In the second example, ...
