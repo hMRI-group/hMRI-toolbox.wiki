@@ -51,13 +51,7 @@ Help on batch options is automatically generated from the toolbox config files. 
 
 ## Setting up local defaults
 
-Global default parameters are provided in [```hmri_defaults.m```][hmri-defaults] and can be easily retrieved using [```hmri_get_defaults.m```][hmri-get-defaults]. These parameters include acquisition and processing parameters. The acquisition parameters are used throughout the toolbox to determine correction factors and other acquisition-dependent processing parameters. When [metadata](MetadataLibrary) are available alongside the processed images, acquisition parameters can readily be retrieved. However, metadata are not always available. In these cases, defaults are use as a fall-back to collect the necessary parameters. Note that the use of metadata is strongly recommended. 
-
-Since acquisition parameters as well as processing parameters can be site- and scanner-dependent, the defaults must be customizable. Therefore, [```hmri_defaults_local.m```][hmri-defaults-local] has been created to set the site-specific defaults which are used by the hMRI toolbox. Customized processing parameters can be defined, overwriting defaults from [```hmri_defaults```][hmri-defaults]. Acquisition protocols can also be specified as a fallback solution when no metadata are available. [```hmri_defaults_local.m```][hmri-defaults-local] can be conveniently modified by the users to fit local settings without modifying the global defaults (which is NOT recommended!!). 
-
-An example is provided in [```hmri_defaults_local```][hmri-defaults-local], showing how to customize the defaults and B1 type options.  
-
-
+Since acquisition parameters as well as processing parameters can be site- and scanner-dependent, the defaults must be customizable. This topic is extensively described in section [[Defaults parameters and customization of the toolbox](https://github.molgen.mpg.de/hMRI-group/Toolbox/wiki/DefaultsAndCustomization)]. 
 
 ## Example
 
