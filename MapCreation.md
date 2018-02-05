@@ -51,7 +51,7 @@ Help on batch options is automatically generated from the toolbox config files. 
 
 ## Setting up local defaults
 
-Since acquisition parameters as well as processing parameters can be site- and scanner-dependent, the defaults must be customizable. This topic is extensively described in section [[Defaults parameters and customization of the toolbox](https://github.molgen.mpg.de/hMRI-group/Toolbox/wiki/DefaultsAndCustomization)]. 
+Since acquisition parameters as well as processing parameters can be site- and scanner-dependent, the defaults must be customizable. This topic is extensively described in section [[Default parameters and customization of the toolbox](https://github.molgen.mpg.de/hMRI-group/Toolbox/wiki/DefaultsAndCustomization)]. 
 
 ## Example
 
