@@ -27,7 +27,7 @@ if [metadata](MetadataLibrary) are available. Acquisision parameters specified i
 fallback solution when no metadata are available. Since acquisition parameters are more likely to vary 
 from protocol to protocol, the use of metadata is strongly recommended (see [JSON metadata and DICOM import](MetadataLibrary)). For some non-product sequences though, metadata might not be retrievable and default acquisition parameters must be customized (see below).
 
-During data processing, default parameters are stored in a global variable ```hmri_def``` and default values can be easily retrieved using [```hmri_get_defaults.m```][hmri-get-defaults].
+During data processing, default parameters are stored in a global variable ```hmri_def``` and default values can be retrieved using [```hmri_get_defaults.m```](../blob/master/hmri_get_defaults.m).
 
 ## Customization of the defaults
 
