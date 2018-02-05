@@ -35,6 +35,8 @@ The use of these tools is described in more detail below and good housekeeping s
 
 The current implementation rests on the SPM12 implementation of DICOM tools (```spm_dicom_header(s)```, ```spm_dicom_essentials```, ```spm_dicom_convert```) and relies on ```spm_jsonread``` and ```spm_jsonwrite``` for handling JSON-encoded metadata. 
 
+From **SPM12 version r7219** (released 16 November 2017) and in later versions, functionalities described at points 1. and 2. above (excluding the extended header option though) have been integrated to the DICOM import module in SPM12 (implementation from the hMRI toolbox).
+
 ## DICOM headers – ```spm_dicom_header``` 
 
 The following scripts are used, unchanged from the SPM12 implementation: ```spm_dicom_header```, ```spm_dicom_headers``` and ```spm_dicom_essentials```.
@@ -141,7 +143,7 @@ Here is the list of most useful scripts and their summary descriptions:
 - [```set_metadata```]: to write (insert, modify, overwrite) metadata in JSON files and extended NIFTI headers. In general, metadata are initialized during the DICOM to NIFTI conversion and further modified as the processing progresses. See also [```init_output_metadata_structure```].
 - [```init_output_metadata_structure```]: to create a metadata structure to be used for newly created output images.
 - [```get_metadata_val```]: returns pairs of structure fields and values agreeing with search criteria.
-- [```find_field_name```]: recursively searches a Matlab structure for a specific field name according to search criteria.
+- [```find_field_name```]: recursively searches a Matlab structure for a specific field name according to search criteria. *Can be applied to any Matlab structure - not only the hMRI metadata!*
 
 *Note that other scripts in ```spm12/metadata``` are private scripts, called from other functions withing the metadata & dicom import library and are not expected to be used otherwise.*
 
