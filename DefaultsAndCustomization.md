@@ -23,9 +23,11 @@ Template files to define local, **customized default parameters** are stored in 
 These template files can be modified appropriately and saved under a meaningful name to be used in the ```Create hMRI maps``` and ```Process hMRI maps``` modules.
 
 Unlike the processing parameters, the acquisition parameters are retrieved from the input images 
-if metadata are available. Acquisision parameters specified in the defaults are only provided as a 
+if [metadata](MetadataLibrary) are available. Acquisision parameters specified in the defaults are only provided as a 
 fallback solution when no metadata are available. Since acquisition parameters are more likely to vary 
 from protocol to protocol, the use of metadata is strongly recommended (see [JSON metadata and DICOM import](MetadataLibrary)). For some non-product sequences though, metadata might not be retrievable and default acquisition parameters must be customized (see below).
+
+During data processing, default parameters are stored in a global variable ```hmri_def``` and default values can be easily retrieved using [```hmri_get_defaults.m```][hmri-get-defaults].
 
 ## Customization of the defaults
 
