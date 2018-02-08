@@ -10,7 +10,7 @@
 [R2* ESTIMATION](#r2-estimation)     
 [A MAPS AND PD CALCULATION](#a-maps-and-pd-calculation)     
 [R1 and MT MAPS](#r1-and-mt-maps)     
-[OUTPUT FILES](#output-files)
+[OUTPUT FILES](#output-files)       
 [BATCH OPTIONS](#batch-options)   
 [SETTING UP LOCAL DEFAULTS](#setting-up-local-defaults)   
 [EXAMPLE](#example)     
@@ -48,8 +48,7 @@ See [[Helms *et al.* 2008a](MapCreation#references)] and [[Helms *et al.* 2008b]
 
 ## Output files
 
-- ...
-- ...
+How are organised the output? What output files shall I expect according to a given acquisition and processing parameter set? Cleanup option...
 
 ## Batch options
 
