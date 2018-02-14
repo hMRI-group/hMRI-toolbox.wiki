@@ -68,7 +68,7 @@ In the ```Create hMRI maps``` module of the SPM Batch GUI, select the ```B1 type
 ## List of parameters
 
 All parameters are stored as a global variable ```hmri_def``` which
-is a structure containing the fields described below.
+is a structure containing the fields described below. Default values can easily be retrieved using [```hmri_get_defaults.m```](../blob/master/hmri_get_defaults.m). Each field is listed as **name** [*default value*] - description.
 
 ### Processing parameters (General)
 
@@ -89,11 +89,14 @@ hmri_def.local_defaults = {fullfile(fileparts(mfilename('fullpath')),'local','hm
 
 % cleanup temporary directories. If set to true, all  
 
-- **cleanup** [default: true] - cleanup temporary directories created during processing (e.g. ```B1Calc```, ```RFSens```, ```MapCreation```) to keep the only ```Results``` directory and ```Supplementary``` subdirectory with relevant results. Set to false if you wish to inspect intermediate steps e.g. for debugging purpose or to track unexpected results back to the original data.
-
-% settings for JSON metadata
-hmri_def.json = struct('extended',false,'separate',true,'anonym','none',...
-    'overwrite',true, 'indent','\t'); 
+- **cleanup** [*true*] - cleanup temporary directories created during processing (e.g. ```B1Calc```, ```RFSens```, ```MapCreation```) to keep the only ```Results``` directory and ```Supplementary``` subdirectory with relevant results. Set to *false* if you wish to inspect intermediate steps e.g. for debugging purpose or to track unexpected results back to the original data.
+- **json** - format for JSON metadata given as a structure
+   - ```extended``` [*false*]: true if metadata stored as extended header field in the nifti image. 
+   - ```separate``` [*true*]: true if metadata stored as separate JSON file with same name as corresponding nifti image
+   - ```anonym``` [*none*]
+   - ```overwrite``` [*true*]
+   - ```indent``` [*'\t'*]: the way JSON text is formatted (tab separated)
+ 
 % recommended TPM for segmentation and spatial processing
 hmri_def.TPM = fullfile(fileparts(fileparts(mfilename('fullpath'))),'etpm','eTPM.nii');
 % default template for auto-reorientation
