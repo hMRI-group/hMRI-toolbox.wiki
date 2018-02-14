@@ -4,7 +4,7 @@
 
 The toolbox provides the user with a series of standard default acquisition and processing parameters.
 These parameters will allow the user to run the toolbox for the most standard acquisition protocols without any further customization. However, customization is possible and necessary to open the toolbox usability to a wide range of protocols. Therefore, the default parameters can be customised to match the user's own site- or protocol-specific setup.
-The parameters are described here and can be found in the [```config```](../blob/master/config) directory.
+The parameters are described [below](#list-of-parameters) and can be found in the [```config```](../blob/master/config) directory.
 Some parameters are meant to be easily and safely modified by any user, while others should only
 be modified by advanced users.
 
@@ -20,7 +20,7 @@ be modified by advanced users.
 Defaults parameters provided by the toolbox are stored in the  [```config```](../blob/master/config) (root) directory of the toolbox.
 These **standard default parameters** should never be modified. 
 Template files to define local, **customized default parameters** are stored in the  [```config/local```](../blob/master/config/local) directory.
-These template files can be modified appropriately and saved under a meaningful name to be used in the ```Create hMRI maps``` and ```Process hMRI maps``` modules.
+These template files can be modified appropriately and saved under a meaningful name to be loaded in the ```Configure toolbox``` module and used in the ```Create hMRI maps``` and ```Process hMRI maps``` modules.
 
 Unlike the processing parameters, the acquisition parameters are retrieved from the input images 
 if [metadata](MetadataLibrary) are available. Acquisision parameters specified in the defaults are only provided as a 
@@ -61,7 +61,7 @@ The standard default parameters for B1 mapping acquisition are defined in
 [```config/hmri_b1_standard_defaults.m```](../blob/master/config/hmri_b1_standard_defaults.m) and the corresponding template file for customization is [```config/local/hmri_b1_local_defaults.m```](../blob/master/config/local/hmri_b1_local_defaults.m).
 Parameters defined in the template ```hmri_b1_local_defaults.m``` are identical to the ones defined in ```hmri_b1_standard_defaults.m```. 
 
-Make a copy of the template with a suffix that is meaningful (e.g. ```config/local/hmri_local_defaults_myB1protocol.m```) and modify it according to your needs and objectives. It is recommended to delete all unchanged entries and keep the modified parameters only, to improve readability (one can more easily see what parameters are specific to a given study or data processing).
+Make a copy of the template with a suffix that is meaningful (e.g. ```config/local/hmri_b1_local_defaults_myB1protocol.m```) and modify it according to your needs and objectives. It is recommended to delete all unchanged entries and keep the modified parameters only, to improve readability (one can more easily see what parameters are specific to the customized B1 protocol).
 
 In the ```Create hMRI maps``` module of the SPM Batch GUI, select the ```B1 type```. If you choose 3D_AFI, 3D_EPI or UNICORT, you can additionally select a customised default file. Standard defaults from ```hmri_b1_standard_defaults.m``` will be used except for the ones you modified, which will overwrite the standard ones. 
 
