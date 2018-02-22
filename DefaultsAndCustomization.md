@@ -97,71 +97,19 @@ hmri_def.local_defaults = {fullfile(fileparts(mfilename('fullpath')),'local','hm
    - ```overwrite``` [*true*]
    - ```indent``` [*'\t'*]: the way JSON text is formatted (tab separated)
  
-% recommended TPM for segmentation and spatial processing
-hmri_def.TPM = fullfile(fileparts(fileparts(mfilename('fullpath'))),'etpm','eTPM.nii');
-% default template for auto-reorientation
-hmri_def.autoreorient_template = {fullfile(spm('dir'),'canonical','avg152T1.nii')};
+- **TPM** [*hMRI/tpm/eTPM.nii*] - recommended TPM for segmentation and spatial processing.
+- **autoreorient_template** - default template for auto-reorientation
+- **segment** - default parameters for segmentation
+    hmri_def.segment is effectively the job to be handed to spm_preproc_run.    
+    By default, parameters are set to     
+    - create tissue class images (c*) in the native space of the source image (tissue(*).native = [1 0]) for tissue classes 1-5
+    - save both BiasField and BiasCorrected volume (channel.write = [1 1])
+    - recommended values from SPM12 (October 2017)
 
-%==========================================================================
-% Default parameters for segmentation
-% hmri_def.segment is effectively the job to be handed to spm_preproc_run
-% By default, parameters are set to
-% - create tissue class images (c*) in the native space of the source image
-%   (tissue(*).native = [1 0]) for tissue classes 1-5
-% - save both BiasField and BiasCorrected volume (channel.write = [1 1])
-% - recommended values from SPM12 (October 2017)
-%==========================================================================
-
-% hmri_def.segment.channel.vols = cell array of file names, 
-%                       must be defined before calling spm_preproc_run
-hmri_def.segment.channel.biasreg = 0.001;
-hmri_def.segment.channel.biasfwhm = 60;
-% hmri_def.segment.channel.write = [0 0]; % save nothing
-% hmri_def.segment.channel.write = [1 0]; % save BiasField
-% hmri_def.segment.channel.write = [0 1]; % save BiasCorrected volume
-hmri_def.segment.channel.write = [1 1]; % save BiasField and BiasCorrected volume
-
-hmri_def.segment.tissue(1).tpm = {[hmri_def.TPM ',1']};
-hmri_def.segment.tissue(1).ngaus = 1;
-hmri_def.segment.tissue(1).native = [1 0];
-hmri_def.segment.tissue(1).warped = [0 0];
-hmri_def.segment.tissue(2).tpm = {[hmri_def.TPM ',2']};
-hmri_def.segment.tissue(2).ngaus = 1;
-hmri_def.segment.tissue(2).native = [1 0];
-hmri_def.segment.tissue(2).warped = [0 0];
-hmri_def.segment.tissue(3).tpm = {[hmri_def.TPM ',3']};
-hmri_def.segment.tissue(3).ngaus = 2;
-hmri_def.segment.tissue(3).native = [1 0];
-hmri_def.segment.tissue(3).warped = [0 0];
-hmri_def.segment.tissue(4).tpm = {[hmri_def.TPM ',4']};
-hmri_def.segment.tissue(4).ngaus = 3;
-hmri_def.segment.tissue(4).native = [1 0];
-hmri_def.segment.tissue(4).warped = [0 0];
-hmri_def.segment.tissue(5).tpm = {[hmri_def.TPM ',5']};
-hmri_def.segment.tissue(5).ngaus = 4;
-hmri_def.segment.tissue(5).native = [1 0];
-hmri_def.segment.tissue(5).warped = [0 0];
-hmri_def.segment.tissue(6).tpm = {[hmri_def.TPM ',6']};
-hmri_def.segment.tissue(6).ngaus = 2;
-hmri_def.segment.tissue(6).native = [0 0];
-hmri_def.segment.tissue(6).warped = [0 0];
-hmri_def.segment.warp.mrf = 1;
-hmri_def.segment.warp.cleanup = 1;
-hmri_def.segment.warp.reg = [0 0.001 0.5 0.05 0.2];
-hmri_def.segment.warp.affreg = 'mni';
-hmri_def.segment.warp.fwhm = 0;
-hmri_def.segment.warp.samp = 3;
-hmri_def.segment.warp.write = [0 0];
-
-%==========================================================================
 % R1/PD/R2s/MT map creation parameters
-%==========================================================================
 
-%--------------------------------------------------------------------------
-% Ordinary Least Squares & fit at TE=0
-%--------------------------------------------------------------------------
-% create an Ordinary Least Squares R2* map?
-hmri_def.R2sOLS = 1; 
+- **R2sOLS** [*true*] - create an Ordinary Least Squares (OLS) R2* map?
+- **fullOLS** [*true*] - define the OLS fit as default. OLS fit at TE=0 is used instead of averaged contrast images for the map calculation
 
 % Define a coherent interpolation factor used all through the map creation
 % process. Default is 3, but if you want to keep SNR and resolution as far
