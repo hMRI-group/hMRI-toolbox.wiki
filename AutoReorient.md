@@ -9,10 +9,10 @@ Reorientation is based on rigid-body coregistration of a reference image to the 
 The user must provide one reference image and a template for coregistration, and a series of other images that need to keep in alignment with the reference image (typically, all the images acquired during a given imaging session). The reference image is the one that will be coregistered to the template. It must have as good a signal-to-noise ratio (SNR) and a white matter/grey matter contrast-to-noise ratio (CNR) as possible to ensure a robust and reliable coregistration. The template can be choosen e.g. amongst SPM canonical templates (from the SPM/canonical directory) or any other userdeﬁned template (e.g. atypical population-driven template), provided it is already oriented according to MNI. It is mandatory that the contrast of the reference image is close to the template image. 
 
 The following list is provided as guidelines:     
-| Source image | Recommended template |    
-| First T1w echo | SPM/canonical/avg152T1.nii |    
-| First PDw echo | SPM/canonical/avg152PD.nii |   
-| First MTw echo | SPM/canonical/avg152PD.nii |    
+>  **Source image** > **Recommended template**    
+> First T1w echo > SPM/canonical/avg152T1.nii     
+> First PDw echo > SPM/canonical/avg152PD.nii    
+> First MTw echo > SPM/canonical/avg152PD.nii     
 
 An output directory can be selected by the user to avoid overwriting the original images. In that case, all input images are copied to the ouput directory in a AutoReorient folder before any reorientation is applied. If the input directory is choosen as output directory, original images are reoriented. 
 
