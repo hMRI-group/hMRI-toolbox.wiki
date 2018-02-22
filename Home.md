@@ -15,6 +15,9 @@ Instructions to install the toolbox.
 **[JSON METADATA AND DICOM IMPORT](MetadataLibrary)**     
 DICOM to NIFTI conversion retrieving the whole DICOM header, tools for metadata handling (get, set and search tools), to keep track of acquisition and processing parameters at each step of the process.
      
+**[AUTO-REORIENT](AutoReorient)**     
+A simple tool to reorient all images towards the MNI space prior to map creation and data processing. 
+
 **[MAP CREATION](MapCreation)**     
 Tools to create quantitative and semi-quantitative R1, R2*, MT and PD maps.  
     
@@ -27,6 +30,9 @@ how to customise them and when!
 
 **[HELP](HelpScripts)**     
 A list of help information from each and every script in the toolbox.
+
+**[REFERENCES](References)**      
+A list of bibliographical references of interest for the hMRI toolbox.
 
 **[CONTACT](Contact)**      
 For bug reporting...
