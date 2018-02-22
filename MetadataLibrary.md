@@ -45,9 +45,9 @@ The following scripts are used, unchanged from the SPM12 implementation: ```spm_
 
 An additional input argument has been added to ```spm_dicom_convert``` to deal with the new JSON metadata options. If JSON metadata storage is enabled, DICOM header information is stored as a JSON-formatted structure either as a separate JSON file or as extended NIFTI header (or both). If omitted or disabled, the DICOM to NIFTI conversion proceeds using exactly the same implementation as before. The output NIFTI images, extended or not, have a valid NIFTI-1 format compatible with standard NIFTI readers (MRICron, SPM). Note that in FSL, the offset defining the size of the NIFTI header (extended or not) is not read, and default (352 bytes) offset is assumed. As a result, NIFTI files containing extended headers are misread in FSL, and separate JSON metadata files are recommended if you plan to process your data with FSL.
 
-### USAGE AND EXAMPLES - [hMRI toolbox]
+### Usage and examples  - [hMRI toolbox]
 
-WARNING: The usage and examples given below relate to the hMRI implementation of ```spm_dicom_convert```. For usage and examples for the current SPM12 implementation (SPM12.4 - r7219), either refer to the SPM12 documentation, or to the usage and examples given a bit further [below](USAGE AND EXAMPLES - [SPM12.4 - r7219]). The two implementation should merge at some point but are kept side-by-side for now.
+WARNING: The usage and examples given below relate to the hMRI implementation of ```spm_dicom_convert```. For usage and examples for the current SPM12 implementation (SPM12.4 - r7219), either refer to the SPM12 documentation, or to the usage and examples given a bit further [below](#usage-and-examples---spm124---r7219). The two implementations should merge at some point but are kept side-by-side for now.
 
 USAGE: 
 ```matlab
@@ -82,9 +82,9 @@ files_converted = spm_dicom_convert(hdr,'all','flat','nii',outpth,json);
 
 ###### [Back to top](#json-metadata-and-dicom-to-nifti-conversion)
 
-### USAGE AND EXAMPLES - [SPM12.4 - r7219]
+### Usage and examples - [SPM12.4 - r7219]
 
-The SPM12 implementation is limited to the usage of a separate JSON file to store the metadata. The extra argument in ```spm_dicom_convert``` is therefore a simple binary flag enabling (```meta = true```) or disabling (```meta = true```) the storage of the metadata. 
+The SPM12 implementation is limited to the usage of a separate JSON file to store the metadata. The extra argument in ```spm_dicom_convert``` is therefore a simple binary flag enabling (```meta = true```) or disabling (```meta = false```) the storage of the metadata. 
 
 USAGE:     
 Type ```help spm_dicom_convert``` for a detailed description of every parameter.     
