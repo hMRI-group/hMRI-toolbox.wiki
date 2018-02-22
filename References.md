@@ -5,7 +5,7 @@
 - **Ashburner J** and KJ Friston (2005) Uniﬁed segmentation. NeuroImage 26.3, pp. 839 –851.
 - **Balteau E**, Leutritz T, Weiskopf N, Reimer E, Lutti A, Callaghan MF, Mohammadi S, Tabelow K. Evaluating T2* bias impact and correction strategies in quantitative proton density mapping. *Proceedings of the Joint Annual Meeting ISMRM-ESMRMB* 2018, Paris.
 - **Balteau E**, Leutritz T, Lutti A, Callaghan MF, Draganski D, Phillips C, Reimer E, Ruthotto L, Seif M, Weiskopf N, Ziegler G, Mohammadi S, Tabelow K. The hMRI analysis toolbox for quantitative MRI and *in vivo* histology using MRI (hMRI). *Proceedings of the Joint Annual Meeting ISMRM-ESMRMB* 2018, Paris.
-- **Callaghan MF, Mohammadi S, Weiskopf N (2016) Synthetic quantitative MRI through relaxometry modelling. NMR Biomed 29(12):1729–1738. 
+- **Callaghan MF**, Mohammadi S, Weiskopf N (2016) Synthetic quantitative MRI through relaxometry modelling. NMR Biomed 29(12):1729–1738. 
 - **Callaghan MF**, Freund P, Draganski B, Anderson E, Cappelletti M, Chowdhury R, Diedrichsen J, Fitzgerald THB, Smittenaar P, Helms G, Lutti A, Weiskopf N (2014) Widespread agerelated diﬀerences in the human brain microstructure revealed by quantitative magnetic resonance imaging. Neurobiol Aging 35(8):1862–1872. 
 - **Callaghan MF**, Helms G, Lutti A, Mohammadi S, Weiskopf N (2015) A general linear relaxometry model of R1 using imaging data. Magn Reson Med 73(3):1309–1314.
 - **Gorgolewski KJ**, Auer T, Calhoun VD, Craddock RC, Das S, Duff EP, Flandin G, Ghosh SS, Glatard T, 
