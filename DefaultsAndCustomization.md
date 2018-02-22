@@ -87,9 +87,7 @@ hmri_def.local_defaults = {fullfile(fileparts(mfilename('fullpath')),'local','hm
 % Common processing parameters 
 %==========================================================================
 
-% cleanup temporary directories. If set to true, all  
-
-- **cleanup** [*true*] - cleanup temporary directories created during processing (e.g. ```B1Calc```, ```RFSens```, ```MapCreation```) to keep the only ```Results``` directory and ```Supplementary``` subdirectory with relevant results. Set to *false* if you wish to inspect intermediate steps e.g. for debugging purpose or to track unexpected results back to the original data.
+- **cleanup** [*true*] - cleanup temporary directories created during processing (e.g. ```B1Calc```, ```RFSens```, ```MapCreation```) to keep the only ```Results``` directory and ```Supplementary``` subdirectory with relevant results. Set it to *false* if you wish to inspect intermediate steps e.g. for debugging purpose or to track unexpected results back to the original data.
 - **json** - format for JSON metadata given as a structure
    - ```extended``` [*false*]: true if metadata stored as extended header field in the nifti image. 
    - ```separate``` [*true*]: true if metadata stored as separate JSON file with same name as corresponding nifti image
@@ -97,8 +95,8 @@ hmri_def.local_defaults = {fullfile(fileparts(mfilename('fullpath')),'local','hm
    - ```overwrite``` [*true*]
    - ```indent``` [*'\t'*]: the way JSON text is formatted (tab separated)
  
-- **TPM** [*hMRI/tpm/eTPM.nii*] - recommended TPM for segmentation and spatial processing.
-- **autoreorient_template** - default template for auto-reorientation
+- **TPM** [*hMRI/tpm/eTPM.nii*] - recommended set of Tissue Probability Maps for segmentation and spatial processing.
+- **autoreorient_template** - default template for [auto-reorientation](AutoReorient) 
 - **segment** - default parameters for segmentation
     hmri_def.segment is effectively the job to be handed to spm_preproc_run.    
     By default, parameters are set to     
@@ -110,32 +108,19 @@ hmri_def.local_defaults = {fullfile(fileparts(mfilename('fullpath')),'local','hm
 
 - **R2sOLS** [*true*] - create an Ordinary Least Squares (OLS) R2* map?
 - **fullOLS** [*true*] - define the OLS fit as default. OLS fit at TE=0 is used instead of averaged contrast images for the map calculation
-
-% Define a coherent interpolation factor used all through the map creation
-% process. Default is 3, but if you want to keep SNR and resolution as far
-% as possible the same, it is recommended to use sinc interpolation (at
-% least -4, in Siawoosh's experience -7 gives decent results)
-hmri_def.interp = 3;
-
-% Define the OLS fit as default. OLS fit at TE=0 is used instead of
-% averaged contrast images for the map calculation
-hmri_def.fullOLS = true;
+- **interp** [*3*] - define a coherent interpolation factor used all through the map creation process. Default is 3, but if you want to keep SNR and resolution as close as possible to the original ones, it is recommended to use sinc interpolation (e.g. [*-7*])
 
 %--------------------------------------------------------------------------
 % PD maps processing parameters
 %--------------------------------------------------------------------------
-hmri_def.PDproc.PDmap    = 1;    % Calculation of PD maps requires a B1 map. Set to 0 if a B1 map is not available
-hmri_def.PDproc.WBMaskTh = 0.1;  % Threshold for calculation of whole-brain mask from TPMs
-hmri_def.PDproc.WMMaskTh = 0.95; % Threshold for calculation of white-matter mask from TPMs
-hmri_def.PDproc.biasreg  = 10^(-5);
-hmri_def.PDproc.biasfwhm = 50;
-hmri_def.PDproc.nr_echoes_forA = 6; % NOTE: in order to minimize R2* bias 
-    % on the PD estimates and gain in robustness for bias-field
-    % correction, the number of echoes should be minimum ("average"
-    % calculated over the first echo only) for PD calculation. However,
-    % with T2*-weighting bias correction (see below), a higher number of
-    % echoes is preferred in order to provide good SNR.
-hmri_def.PDproc.T2scorr = 1; % to correct A map for T2*-weighting bias before PD map calculation
+
+- **PDproc.PDmap** [*true*] - flag to proceed calculating a Proton Density map. Requires a B1 map. Will be automatically set to *false* if no B1 map is available
+- **PDproc.WBMaskTh** [*0.1*] - threshold for calculation of whole-brain mask from TPMs. Used to correct for Receiving B1 field inhomogeneities in PD maps.
+- **PDproc.WMMaskTh** [*0.95*] - threshold for calculation of white matter mask from TPMs. Used to calibrate the PD value within the white matter (69%).
+- **PDproc.biasreg** [*10^(-5)*] - segmentation parameter (see Unified Segmentation in SPM12)
+- **PDproc.biasfwhm** [*50*] - segmentation parameter (see Unified Segmentation in SPM12)
+- **PDproc.nr_echoes_forA** [*6*] - number of PD-weighted echoes to be used to calculate the PD map. In order to minimize R2* bias on the PD estimates and gain in robustness for bias-field correction, the number of echoes should be minimum ("average" calculated over the first echo only) for PD calculation. However, with T2*-weighting bias correction (see below), a higher number of echoes is preferred in order to provide good SNR [[Balteau *et al*. 2018](References)].
+- **PDproc.T2scorr** [*true*] - correct the A map for T2*-weighting bias before PD map calculation.
 
 %--------------------------------------------------------------------------
 % RF sensitivity bias correction
