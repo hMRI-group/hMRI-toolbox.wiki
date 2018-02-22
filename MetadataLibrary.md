@@ -13,13 +13,12 @@
 [DICOM to NIFTI conversion – SPM Batch](#dicom-to-nifti-conversion--spm-batch)     
 [The metadata structure](#the-metadata-structure)     
 [How to retrieve specific parameters from the JSON metadata](#how-to-retrieve-specific-parameters-from-the-json-metadata)     
-[References](MetadataLibrary#references)
  
 ## Introduction
 
 To support the flexibility of the hMRI-Toolbox processing pipeline and the traceability of the data at every 
 step, number of parameters from acquisition to statistical results must be retrieved and stored. 
-Following the BIDS recommendations [[Gorgolewski *et al.* 2016](MetadataLibrary#references)], the hMRI toolbox handles and 
+Following the BIDS recommendations [[Gorgolewski *et al.* 2016](References)], the hMRI toolbox handles and 
 stores data acquisition and processing parameters as JSON-encoded metadata alongside brain 
 imaging data sets. 
 
@@ -484,14 +483,6 @@ nFieldFound =
 fieldList =     
 'acqpar'    'CSASeriesHeaderInfo'    'MrPhoenixProtocol'    'sDiffusion'    'sFreeDiffusionData'
 ```
-
-## References
-
-Gorgolewski KJ, Auer T, Calhoun VD, Craddock RC, Das S, Duff EP, Flandin G, Ghosh SS, Glatard T, 
-Halchenko YO, Handwerker DA, Hanke M, Keator D, Li X, Michael Z, Maumet C, Nichols BN, Nichols 
-TE, Pellman J, Poline JB, Rokem A, Schaefer G, Sochat V, Triplett W, Turner JA, Varoquaux G, 
-Poldrack RA. The brain imaging data structure, a format for organizing and describing outputs of
-neuroimaging experiments. *Sci Data*. 2016 Jun 21;3:160044.
 
 ###### [Back to top](#json-metadata-and-dicom-to-nifti-conversion)
 
