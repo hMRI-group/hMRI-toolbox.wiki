@@ -2,6 +2,7 @@
 
 # References
 
+- **Abbas Z**, Gras V, Möllenhoff K, Keil F, Oros-Peusquens AM, Shah NJ (2014) Analysis of proton-density bias corrections based on T1 measurement for robust quantification of water content in the brain at 3 Tesla. *Magn Reson Med* 72(6):1735-45.
 - **Arn L**, Castella R, Dupuis E, Draganski B, Lutti A (2016) Online adjustment of MRI acquisitions for optimal prospective motion correction of neuroimaging data. In: 22nd Annual Meeting of the Organization for Human Brain Mapping.
 - **Ashburner J** and KJ Friston (2005) Uniﬁed segmentation. NeuroImage 26.3, pp. 839 –851.
 - **Balteau E**, Leutritz T, Weiskopf N, Reimer E, Lutti A, Callaghan MF, Mohammadi S, Tabelow K. Evaluating T2* bias impact and correction strategies in quantitative proton density mapping. *Proceedings of the Joint Annual Meeting ISMRM-ESMRMB* 2018, Paris.
@@ -16,7 +17,7 @@
 - **Deppe M**, Duning T, Mohammadi S, Schwindt W, Kugel H, Knecht S, Ringelstein EB (2007) Diffusion-tensor imaging at 3 T: detection of white matter alterations in neurological patients on the basis of normal values. Invest Radiol. 42(6):338-45. 
 - **Dick F**, Tierney AT, Lutti A, Josephs O, Sereno MI, Weiskopf N (2012) In vivo functional and myeloarchitectonic mapping of human primary auditory areas. J Neurosci. 32(46):16095-105. 
 - **Draganski B**, Ashburner J, Hutton C, Kherif F, Frackowiak R, Helms G, Weiskopf N (2011) Regional speciﬁcity of MRI contrast parameter changes in normal ageing revealed by voxel-based quantiﬁcation (VBQ). Neuroimage 55(4):1423–1434. 
-- **Ellerbrock I**, Mohammadi S (2018) Four *in vivo* g-ratio-weighted imaging methods: Comparability and repeatability at the group level. Human Brain Mapping. 
+- **Ellerbrock I**, Mohammadi S (2018) Four in vivo g-ratio-weighted imaging methods: Comparability and repeatability at the group level. *Hum Brain Mapp* 39(1):24-41 & Corrigendum in *Hum Brain Mapp* 39(3):1467.
 - **Ernst RR** and Anderson WA (1966) Application of Fourier Transform Spectroscopy to Magnetic Resonance. Review of Scientiﬁc Instruments 37:93–102. 
 - **Freund P**, Weiskopf N, Ashburner J, Wolf K, Sutter R, Altmann DR, Friston K, Thompson A, Curt A (2013) MRI investigation of the sensorimotor cortex and the corticospinal tract after acute spinal cord injury: a prospective longitudinal study. The Lancet Neurology 12(9):873–881. 
 - **Gomez J**, Barnett MA, Natu V, Mezer A, Palomero-Gallagher N, Weiner KS, Amunts K, Zilles K, Grill-Spector K (2017) Microstructural proliferation in human cortex is coupled with the development of face processing. Science 355(6320):68–71. 
@@ -32,15 +33,33 @@ neuroimaging experiments. *Sci Data*. **2016** Jun 21;3:160044.
 - **Helms G**, Dathe H, Kallenberg K, Dechent P (2008) High-resolution maps of magnetization transfer with inherent correction for RF inhomogeneity and T1 relaxation obtained from 3D FLASH MRI. Magnetic Resonance in Medicine 60(6):1396–1407. 
 - **Helms G**, Draganski B, Frackowiak R, Ashburner J, Weiskopf N (2009). Improved segmentation of deep brain grey matter structures using magnetization transfer (MT) parameter maps. NeuroImage 47(1):194–198. 
 - **Keller SS**, Gerdes JS, Mohammadi S, Kellinghaus C, Kugel H, Deppe K, Ringelstein EB, Evers S, Schwindt W, Deppe M (2012) Volume estimation of the thalamus using freesurfer and stereology: consistency between methods. Neuroinformatics. 10(4):341-50.
-- **Kleffner I, Deppe M, Mohammadi S, Schiffbauer H, Stupp N, Lohmann H, Young P, Ringelstein EB (2008) Diffusion tensor imaging demonstrates fiber impairment in Susac syndrome. Neurology. 70(19 Pt 2):1867-9.
-- **Lambert C, Lutti A, Helms G, Frackowiak R, Ashburner J (2013) Multiparametric brainstem segmentation using a modified multivariate mixture of Gaussians. Neuroimage Clin. 2:684-94.
-- **Lorio S, Lutti A, Kherif F, Ruef A, Dukart J, Chowdhury R, Frackowiak RS, Ashburner J, Helms G, Weiskopf N, Draganski B (2014) Disentangling in vivo the effects of iron content and atrophy on the ageing human brain. Neuroimage. 103:280-9.
+- **Kleffner I**, Deppe M, Mohammadi S, Schiffbauer H, Stupp N, Lohmann H, Young P, Ringelstein EB (2008) Diffusion tensor imaging demonstrates fiber impairment in Susac syndrome. Neurology. 70(19 Pt 2):1867-9.
+- **Lambert C**, Lutti A, Helms G, Frackowiak R, Ashburner J (2013) Multiparametric brainstem segmentation using a modified multivariate mixture of Gaussians. Neuroimage Clin. 2:684-94.
+- **Lorio S**, Lutti A, Kherif F, Ruef A, Dukart J, Chowdhury R, Frackowiak RS, Ashburner J, Helms G, Weiskopf N, Draganski B (2014) Disentangling in vivo the effects of iron content and atrophy on the ageing human brain. Neuroimage. 103:280-9.
 - **Lorio S**, Fresard S, Adaszewski S, Kherif F, Chowdhury R, Frackowiak RS, Ashburner J, Helms G, Weiskopf N, Lutti A, Draganski B (2016) New tissue priors for improved automated classification of subcortical brain structures on MRI. Neuroimage. 130:157-166.
-- **Lorio S, Kherif F, Ruef A, Melie-Garcia L, Frackowiak R, Ashburner J, Helms G, Lutti A, Draganski B (2016) Neurobiological origin of spurious brain morphological changes: A quantitative MRI study. Hum Brain Mapp. 37(5):1801-15.
+- **Lorio S**, Kherif F, Ruef A, Melie-Garcia L, Frackowiak R, Ashburner J, Helms G, Lutti A, Draganski B (2016) Neurobiological origin of spurious brain morphological changes: A quantitative MRI study. Hum Brain Mapp. 37(5):1801-15.
 - **Lutti A**, Hutton C, Weiskopf N (2009) Optimization of 3D EPI technique for radio frequency (B1) ﬁeld mapping at 3T. In: Proceedings 17th Scientiﬁc Meeting, International Society for Magnetic Resonance in Medicine, 2797.
- 
-- **Preibisch** and Deichmann, MRM 61:125-135 (2009)
+- **Lutti A**, Dick F, Sereno MI, Weiskopf N. Using high-resolution quantitative mapping of R1 as an index of cortical myelination. Neuroimage. 2014 Jun;93 Pt 2:176-88. 
+- **Lutti A**, Stadler J, Josephs O, Windischberger C, Speck O, Bernarding J, Hutton C, Weiskopf N (2012) Robust and fast whole brain mapping of the RF transmit field B1 at 7T. PLoS One. 7(3):e32379.
+- **Lutti A**, Hutton C, Finsterbusch J, Helms G, Weiskopf N (2010) Optimization and validation of methods for mapping of the radiofrequency transmit field at 3T. *Magn Reson Med* 64(1):229-38.
+- **Mezer A**, Rokem A, Berman S, Hastie T, Wandell BA (2016) Evaluating quantitative proton-density-mapping methods. *Hum Brain Mapp* 37(10):3623-35.
+- **Neeb H**, Zilles K, Shah NJ (2006). A new method for fast quantitative mapping of absolute water content in vivo. *Neuroimage.* 31(3):1156-68.
+- **Mohammadi S**, D'alonzo Ch, Ruthotto L, Polzehl J, Ellerbrock I, Callaghan MF, Weiskopf N, Tabelow K (2017) Simultaneous adaptive smoothing of relaxometry and quantitative magnetization transfer mapping. Preprint no. 2432, *WIAS*, Berlin, doi: 10.20347/WIAS.PREPRINT.2432
+- **Preibisch C**, Deichmann R (2009) Influence of RF spoiling on the stability and accuracy of T1 mapping based on spoiled FLASH with varying flip angles. *Magn Reson Med.* 61(1):125-35.
+- **Samson RS**, Ciccarelli O, Kachramanoglou C, Brightman L, Lutti A, Thomas DL, Weiskopf N, Wheeler-Kingshott CA (2013) Tissue- and column-specific measurements from multi-parameter mapping of the human cervical spinal cord at 3 T. *NMR Biomed.* 26(12):1823-30.
+- **Sereno MI**, Lutti A, Weiskopf N, Dick F (2013) Mapping the human cortical surface by combining quantitative T(1) with retinotopy. *Cereb Cortex.* 23(9):2261-8.
+- **Sinclair CD**, Samson RS, Thomas DL, Weiskopf N, Lutti A, Thornton JS, Golay X (2010) Quantitative magnetization transfer in in vivo healthy human skeletal muscle at 3T. *Magn Reson Med.* 64(6):1739-48.
+- **Tabelow K**, D’Alonzo C, Polzehl J, Callaghan MF, Ruthotto L, Weiskopf N, Mohammadi S (2016) How to achieve very high resolution quantitative MRI at 3T. In: *22nd Annual Meeting of the Organization for Human Brain Mapping*, Geneva, Switzerland. 
+- **Tabelow K**, D'alonzo Ch, Ruthotto L, Callaghan MF, Weiskopf N, Polzehl J, Mohammadi S (2017). Removing the estimation bias due to the noise floor in multi-parameter maps. *The International Society for Magnetic Resonance in Medicine (ISMRM) 25th Annual Meeting & Exhibition*, Honolulu, USA.
+- **Tofts PS** (2003) PD: Proton Density of Tissue Water. In: *Quantitative MRI of the Brain: Measuring Changes Caused by Disease*. Wiley & Sons, Chichester, UK, pp.85–110. 
+- **Trampel R**, Bazin PL, Pine K, Weiskopf N (2017) In-vivo magnetic resonance imaging (MRI) of laminae in the human cortex. *Neuroimage.* doi: 10.1016/j.neuroimage.2017.09.037.
+- **Volz S**, Nöth U, Deichmann R (2012) Correction of systematic errors in quantitative proton density mapping. *Magn Reson Med.* 68(1):74-85.
 - **Weiskopf N** and G Helms (2008) Multi-parameter mapping of the human brain at 1mm resolution in less than 20 minutes. In: Proceedings of ISMRM 16, Toronto, Canada. 2241. 
-- **Weiskopf N**, Lutti A, Helms G, Novak M, Ashburner J, Hutton C (2011) Uniﬁed segmentation based correction of R1 brain maps for RF transmit ﬁeld inhomogeneities (UNICORT). NeuroImage 54(3), 2116–2124. 
-- **Weiskopf N**, Suckling J, Williams G, Correia MM, Inkster B, Tait R, Ooi C, Bullmore ET, Lutti A (2013) Quantitative multi-parameter mapping of R1, PD*, MT, and R2* at 3T: a multi-center validation. Frontiers in Neuroscience 7, 95.
-- **Weiskopf N**, Callaghan MF, Josephs O, Lutti A, Mohammadi S (2014) Estimating the apparent transverse relaxation time (R2*) from images with diﬀerent contrasts (ESTATICS) reduces motion artifacts. Frontiers in Neuroscience 8, 278.
+- **Weiskopf N**, Lutti A, Helms G, Novak M, Ashburner J, Hutton C (2011) Uniﬁed segmentation based correction of R1 brain maps for RF transmit ﬁeld inhomogeneities (UNICORT). *Neuroimage* 54(3):2116–2124. 
+- **Weiskopf N**, Suckling J, Williams G, Correia MM, Inkster B, Tait R, Ooi C, Bullmore ET, Lutti A (2013) Quantitative multi-parameter mapping of R1, PD*, MT, and R2* at 3T: a multi-center validation. *Frontiers in Neuroscience* 7:95.
+- **Weiskopf N**, Callaghan MF, Josephs O, Lutti A, Mohammadi S (2014) Estimating the apparent transverse relaxation time (R2*) from images with diﬀerent contrasts (ESTATICS) reduces motion artifacts. *Frontiers in Neuroscience* 8:278.
+- **Weiskopf N**, Mohammadi S, Lutti A, Callaghan MF (2015) Advances in MRI-based computational neuroanatomy: from morphometry to in-vivo histology. *Curr Opin Neurol.* 28(4):313-22.
+- **Wheeler-Kingshott CA**, Stroman PW, Schwab JM, Bacon M, Bosma R, Brooks J, Cadotte DW, Carlstedt T, Ciccarelli O, Cohen-Adad J, Curt A, Evangelou N, Fehlings MG, Filippi M, Kelley BJ, Kollias S, Mackay A, Porro CA, Smith S, Strittmatter SM, Summers P, Thompson AJ, Tracey I (2014) The current state-of-the-art of spinal cord imaging: applications. *Neuroimage.* 84:1082-93.
+- **Woollett K**, Glensman J, Maguire EA (2008) Non-spatial expertise and hippocampal gray matter volume in humans. *Hippocampus.* 18(10):981-4.
+- **Yarnykh VL** (2007) Actual flip-angle imaging in the pulsed steady state: a method for rapid three-dimensional mapping of the transmitted radiofrequency field. *Magn Reson Med.* 57(1):192-200.
+- **Yeatman JD**, Wandell BA, Mezer AA (2014) Lifespan maturation and degeneration of human brain white matter. *Nat Commun.* 5:4932.
