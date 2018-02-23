@@ -2,12 +2,24 @@
 
 # References
 
+- **Arn L**, Castella R, Dupuis E, Draganski B, Lutti A (2016) Online adjustment of MRI acquisitions for optimal prospective motion correction of neuroimaging data. In: 22nd Annual Meeting of the Organization for Human Brain Mapping.
 - **Ashburner J** and KJ Friston (2005) Uniﬁed segmentation. NeuroImage 26.3, pp. 839 –851.
 - **Balteau E**, Leutritz T, Weiskopf N, Reimer E, Lutti A, Callaghan MF, Mohammadi S, Tabelow K. Evaluating T2* bias impact and correction strategies in quantitative proton density mapping. *Proceedings of the Joint Annual Meeting ISMRM-ESMRMB* 2018, Paris.
 - **Balteau E**, Leutritz T, Lutti A, Callaghan MF, Draganski D, Phillips C, Reimer E, Ruthotto L, Seif M, Weiskopf N, Ziegler G, Mohammadi S, Tabelow K. The hMRI analysis toolbox for quantitative MRI and *in vivo* histology using MRI (hMRI). *Proceedings of the Joint Annual Meeting ISMRM-ESMRMB* 2018, Paris.
-- **Callaghan MF**, Mohammadi S, Weiskopf N (2016) Synthetic quantitative MRI through relaxometry modelling. NMR Biomed 29(12):1729–1738. 
+- **Bonnici H**, Chadwick M, Kumaran D, Hassabis D, Weiskopf N, Maguire E (2012) Multi-voxel pattern analysis in human hippocampal subﬁelds. Frontiers in Human Neuroscience 6, 290. 
 - **Callaghan MF**, Freund P, Draganski B, Anderson E, Cappelletti M, Chowdhury R, Diedrichsen J, Fitzgerald THB, Smittenaar P, Helms G, Lutti A, Weiskopf N (2014) Widespread agerelated diﬀerences in the human brain microstructure revealed by quantitative magnetic resonance imaging. Neurobiol Aging 35(8):1862–1872. 
-- **Callaghan MF**, Helms G, Lutti A, Mohammadi S, Weiskopf N (2015) A general linear relaxometry model of R1 using imaging data. Magn Reson Med 73(3):1309–1314.
+- **Callaghan MF**, Helms G, Lutti A, Mohammadi S, Weiskopf N (2015a) A general linear relaxometry model of R1 using imaging data. Magn Reson Med 73(3):1309–1314.
+- **Callaghan MF**, Josephs O, Herbst M, Zaitsev M, Todd N, Weiskopf N (2015b) An evaluation of prospective motion correction (PMC) for high resolution quantitative MRI. Frontiers in Neuroscience 9, 97.
+- **Callaghan MF**, Mohammadi S, Weiskopf N (2016) Synthetic quantitative MRI through relaxometry modelling. NMR Biomed 29(12):1729–1738. 
+- **Castella R**, Dupuis E, Draganski B, Lutti A (2016) Predicting the levels of motion artefacts in R1 maps from real-time measures of head motion. In: 22nd Annual Meeting of the Organization for Human Brain Mapping. 
+- **Chung S**, Kim D, Breton E, Axel L (2010) Rapid B1+ mapping using a preconditioning RF pulse with TurboFLASH readout. Magn Reson Med. 64(2):439-46. 
+- **Deppe M**, Duning T, Mohammadi S, Schwindt W, Kugel H, Knecht S, Ringelstein EB (2007) Diffusion-tensor imaging at 3 T: detection of white matter alterations in neurological patients on the basis of normal values. Invest Radiol. 42(6):338-45. 
+- **Dick F**, Tierney AT, Lutti A, Josephs O, Sereno MI, Weiskopf N (2012) In vivo functional and myeloarchitectonic mapping of human primary auditory areas. J Neurosci. 32(46):16095-105. 
+- **Draganski B**, Ashburner J, Hutton C, Kherif F, Frackowiak R, Helms G, Weiskopf N (2011) Regional speciﬁcity of MRI contrast parameter changes in normal ageing revealed by voxel-based quantiﬁcation (VBQ). Neuroimage 55(4):1423–1434. 
+- **Ellerbrock I**, Mohammadi S (2018) Four *in vivo* g-ratio-weighted imaging methods: Comparability and repeatability at the group level. Human Brain Mapping. 
+- **Ernst RR** and Anderson WA (1966) Application of Fourier Transform Spectroscopy to Magnetic Resonance. Review of Scientiﬁc Instruments 37:93–102. 
+- **Freund P**, Weiskopf N, Ashburner J, Wolf K, Sutter R, Altmann DR, Friston K, Thompson A, Curt A (2013) MRI investigation of the sensorimotor cortex and the corticospinal tract after acute spinal cord injury: a prospective longitudinal study. The Lancet Neurology 12(9):873–881. 
+- **Gomez J**, Barnett MA, Natu V, Mezer A, Palomero-Gallagher N, Weiner KS, Amunts K, Zilles K, Grill-Spector K (2017) Microstructural proliferation in human cortex is coupled with the development of face processing. Science 355(6320):68–71. 
 - **Gorgolewski KJ**, Auer T, Calhoun VD, Craddock RC, Das S, Duff EP, Flandin G, Ghosh SS, Glatard T, 
 Halchenko YO, Handwerker DA, Hanke M, Keator D, Li X, Michael Z, Maumet C, Nichols BN, Nichols 
 TE, Pellman J, Poline JB, Rokem A, Schaefer G, Sochat V, Triplett W, Turner JA, Varoquaux G, 
