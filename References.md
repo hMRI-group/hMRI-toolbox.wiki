@@ -25,11 +25,20 @@ Halchenko YO, Handwerker DA, Hanke M, Keator D, Li X, Michael Z, Maumet C, Nicho
 TE, Pellman J, Poline JB, Rokem A, Schaefer G, Sochat V, Triplett W, Turner JA, Varoquaux G, 
 Poldrack RA. The brain imaging data structure, a format for organizing and describing outputs of
 neuroimaging experiments. *Sci Data*. **2016** Jun 21;3:160044.
+- **Grabher P**, Callaghan MF, Ashburner J, Weiskopf N, Thompson AJ, Curt A, Freund P (2015) Tracking sensory system atrophy and outcome prediction in spinal cord injury. Ann Neurol. 78(5):751-61.
 - **Helms G** (2015). Correction for residual eﬀects of B1+ inhomogeniety on MT saturation in FLASH based multi-parameter mapping of the brain. In: Proc. Intl. Soc. Mag. Reson. Med. Vol. 23.
 - **Helms G**, Dathe H, Dechent P (2008) Quantitative FLASH MRI at 3T Using a Rational Approximation of the Ernst Equation. Magnetic Resonance in Medicine 59:667–672. 
 - **Helms G**, Hagberg GE (2003) Quantiﬁcation of magnetization transfer by sampling the transient signal using MT-prepared single-shot EPI. Concepts in Magnetic Resonance Part A 19A(2):149–152. 
 - **Helms G**, Dathe H, Kallenberg K, Dechent P (2008) High-resolution maps of magnetization transfer with inherent correction for RF inhomogeneity and T1 relaxation obtained from 3D FLASH MRI. Magnetic Resonance in Medicine 60(6):1396–1407. 
 - **Helms G**, Draganski B, Frackowiak R, Ashburner J, Weiskopf N (2009). Improved segmentation of deep brain grey matter structures using magnetization transfer (MT) parameter maps. NeuroImage 47(1):194–198. 
+- **Keller SS**, Gerdes JS, Mohammadi S, Kellinghaus C, Kugel H, Deppe K, Ringelstein EB, Evers S, Schwindt W, Deppe M (2012) Volume estimation of the thalamus using freesurfer and stereology: consistency between methods. Neuroinformatics. 10(4):341-50.
+- **Kleffner I, Deppe M, Mohammadi S, Schiffbauer H, Stupp N, Lohmann H, Young P, Ringelstein EB (2008) Diffusion tensor imaging demonstrates fiber impairment in Susac syndrome. Neurology. 70(19 Pt 2):1867-9.
+- **Lambert C, Lutti A, Helms G, Frackowiak R, Ashburner J (2013) Multiparametric brainstem segmentation using a modified multivariate mixture of Gaussians. Neuroimage Clin. 2:684-94.
+- **Lorio S, Lutti A, Kherif F, Ruef A, Dukart J, Chowdhury R, Frackowiak RS, Ashburner J, Helms G, Weiskopf N, Draganski B (2014) Disentangling in vivo the effects of iron content and atrophy on the ageing human brain. Neuroimage. 103:280-9.
+- **Lorio S**, Fresard S, Adaszewski S, Kherif F, Chowdhury R, Frackowiak RS, Ashburner J, Helms G, Weiskopf N, Lutti A, Draganski B (2016) New tissue priors for improved automated classification of subcortical brain structures on MRI. Neuroimage. 130:157-166.
+- **Lorio S, Kherif F, Ruef A, Melie-Garcia L, Frackowiak R, Ashburner J, Helms G, Lutti A, Draganski B (2016) Neurobiological origin of spurious brain morphological changes: A quantitative MRI study. Hum Brain Mapp. 37(5):1801-15.
+- **Lutti A**, Hutton C, Weiskopf N (2009) Optimization of 3D EPI technique for radio frequency (B1) ﬁeld mapping at 3T. In: Proceedings 17th Scientiﬁc Meeting, International Society for Magnetic Resonance in Medicine, 2797.
+ 
 - **Preibisch** and Deichmann, MRM 61:125-135 (2009)
 - **Weiskopf N** and G Helms (2008) Multi-parameter mapping of the human brain at 1mm resolution in less than 20 minutes. In: Proceedings of ISMRM 16, Toronto, Canada. 2241. 
 - **Weiskopf N**, Lutti A, Helms G, Novak M, Ashburner J, Hutton C (2011) Uniﬁed segmentation based correction of R1 brain maps for RF transmit ﬁeld inhomogeneities (UNICORT). NeuroImage 54(3), 2116–2124. 
