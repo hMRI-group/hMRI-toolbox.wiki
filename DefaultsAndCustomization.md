@@ -142,26 +142,31 @@ hmri_def.local_defaults = {fullfile(fileparts(mfilename('fullpath')),'local','hm
 - **qMRI_maps_thresh.MTR_synt** [*50*] - for MTR_synth maps.
 - **qMRI_maps_thresh.MT** [**5**] - for MT maps in [p.u.]. 
 
-% MPM acquisition parameters and RF spoiling correction parameters
-%--------------------------------------------------------------------------
-% these value are initialised with defaults (v2k protocol - Prisma) for the
+% Imperfect RF spoiling correction 
+
+The correction parameters used in ```hmri_create_MTProt.m``` to correct for imperfect RF spoiling are based on [[Preibisch and Deichmann, 2009](References)]. The correction requires that a B1+ be available. The correction parameters used in the hMRI toolbox have been calculated using the code supplied by R. Deichmann assuming T2 = 64 ms at 3T. 
+
+The correction values P2_a and P2_b given in this section have been precalculated for a range of acquisition parameters most commonly found in our MPM protocols (namely the Echo Times (TE), Repetition Times (TR) and Flip Angles (FA) of the respective multi-echo FLASH acquisitions). In future versions, the calculation will be more generally extended to other sets of acquisition parameters. Currently, no RF spoiling correction will be applied if no matching is found between the MPM acquisition parameters and the parameters sets defined below. Please [contact](Contacts)-us if you wish to correct for imperfect spoiling effects and your acquisition parameters are not one of the standard ones defined below. 
+
+TRs and FAs These value are initialised with defaults (v2k protocol - Prisma) for the
 % first pass through this script only. They're updated at run-time with
 % actual acquisition values (see hmri_MTProt.m).
 % The coefficients for R.Deichmann steady state correction are also
 % determined and stored as part of the defaults parameters for the current
 % processing so they can be stored for reccord.
 
-% Default MPMacq values to begin with
-hmri_def.MPMacq.TE_mtw = 2.34;
-hmri_def.MPMacq.TE_t1w = 2.34;
-hmri_def.MPMacq.TE_pdw = 2.34;
-hmri_def.MPMacq.TR_mtw = 24.5;
-hmri_def.MPMacq.TR_t1w = 24.5;   % <-
-hmri_def.MPMacq.TR_pdw = 24.5;   % <-
-hmri_def.MPMacq.fa_mtw = 6;
-hmri_def.MPMacq.fa_t1w = 21;     % <-
-hmri_def.MPMacq.fa_pdw = 6;      % <-
-hmri_def.MPMacq.tag    = 'v2k';
+% Default MPM acquisition parameters (*v2k protocol*, Prisma). These values are updated at runtime in ```hmri_create_MTProt.m``` in order to choose the right RF spoiling correction parameters. The acquisition parameters include the (first) Echo Times (TE) - assuming equidistant echoes in the multi-echo acquisition, Repetition Times (TR) and Flip Angles (FA) of the respective multi-echo FLASH acquisitions:
+
+- **MPMacq.TE_mtw** [*2.34*] - in ms
+- **MPMacq.TE_t1w** [*2.34*] - in ms
+- **MPMacq.TE_pdw** [*2.34*] - in ms
+- **MPMacq.TR_mtw** [*24.5*] - in ms
+- **MPMacq.TR_t1w** [*24.5*] - in ms
+- **MPMacq.TR_pdw** [*24.5*] - in ms
+- **MPMacq.fa_mtw** [*6*] - in deg
+- **MPMacq.fa_t1w** [*21*] - in deg
+- **MPMacq.fa_pdw** [*6*] - in deg
+- **MPMacq.tag** [*v2k*] - tag for the protocol (default is the v2k protocol)
 
 % Defining the MPMacq paramters distinguishing the different protocols
 %--------------------------------------------------------------------------
