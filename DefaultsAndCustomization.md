@@ -125,9 +125,9 @@ All defaults for B1 map calculation are defined in hMRI/config/hmri_b1_standard_
  
 #### THRESHOLD VALUES FOR qMRI MAPS
 
-- **qMRI_maps_thresh.R1** [*2000*] - for R1 maps. NOTE: threshold given in s-1 **x1000**.
+- **qMRI_maps_thresh.R1** [*2000*] - for R1 maps. NOTE: threshold given in s-1 **x1000** (i.e. 2 s-1 here).
 - **qMRI_maps_thresh.A** [*10^5*] - for A maps, i.e. PD maps before BiasField correction and calibration. NOTE: this value is acquisition-dependent. On different scanners, the threshold might need to be adapted. Values in A maps must be properly thresholded for the map calculation to proceed reliably. As a rule of thumb, a value of ... can be used.
-- **qMRI_maps_thresh.R2s** [*10*] - for R2* maps. NOTE: threshol given in s-1 **x1000**.
+- **qMRI_maps_thresh.R2s** [*10*] - for R2* maps. NOTE: threshold given in s-1 **/1000** (i.e. 10000 s-1 here).
 - **qMRI_maps_thresh.MTR** [*50*] - for MTR maps.
 - **qMRI_maps_thresh.MTR_synt** [*50*] - for MTR_synth maps.
 - **qMRI_maps_thresh.MT** [**5**] - for MT maps in [p.u.]. 
