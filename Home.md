@@ -22,7 +22,7 @@ A simple tool to reorient all images towards the MNI space prior to map creation
 Tools to create quantitative and semi-quantitative R1, R2*, MT and PD maps.  
     
 **[PROCESSING](Processing)**     
-...      
+Spatial and statistical processing of the quantitative and semi-quantitative maps.      
 
 **[DEFAULTS & CUSTOMIZATION](DefaultsAndCustomization)**     
 Description of the default acquisition and processing parameters provided with the toolbox, 
@@ -32,7 +32,7 @@ how to customise them and when!
 A list of help information from each and every script in the toolbox.
 
 **[REFERENCES](References)**      
-A list of bibliographical references of interest for the hMRI toolbox.
+Bibliographical references of interest for the hMRI toolbox.
 
 **[CONTACT](Contact)**      
 For bug reporting...
