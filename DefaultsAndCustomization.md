@@ -110,9 +110,7 @@ hmri_def.local_defaults = {fullfile(fileparts(mfilename('fullpath')),'local','hm
 - **fullOLS** [*true*] - define the OLS fit as default. OLS fit at TE=0 is used instead of averaged contrast images for the map calculation
 - **interp** [*3*] - define a coherent interpolation factor used all through the map creation process. Default is 3, but if you want to keep SNR and resolution as close as possible to the original ones, it is recommended to use sinc interpolation (e.g. [*-7*])
 
-%--------------------------------------------------------------------------
 % PD maps processing parameters
-%--------------------------------------------------------------------------
 
 - **PDproc.PDmap** [*true*] - flag to proceed calculating a Proton Density map. Requires a B1 map. Will be automatically set to *false* if no B1 map is available
 - **PDproc.WBMaskTh** [*0.1*] - threshold for calculation of whole-brain mask from TPMs. Used to correct for Receiving B1 field inhomogeneities in PD maps.
@@ -122,36 +120,28 @@ hmri_def.local_defaults = {fullfile(fileparts(mfilename('fullpath')),'local','hm
 - **PDproc.nr_echoes_forA** [*6*] - number of PD-weighted echoes to be used to calculate the PD map. In order to minimize R2* bias on the PD estimates and gain in robustness for bias-field correction, the number of echoes should be minimum ("average" calculated over the first echo only) for PD calculation. However, with T2*-weighting bias correction (see below), a higher number of echoes is preferred in order to provide good SNR [[Balteau *et al*. 2018](References)].
 - **PDproc.T2scorr** [*true*] - correct the A map for T2*-weighting bias before PD map calculation.
 
-%--------------------------------------------------------------------------
 % RF sensitivity bias correction
-%--------------------------------------------------------------------------
-hmri_def.RFsens.smooth_kernel = 12;
 
-%--------------------------------------------------------------------------
-% quantitative maps: quality evaluation and realignment to MNI
-%--------------------------------------------------------------------------
-% creates a matlab structure containing markers of data quality
-hmri_def.qMRI_maps.QA          = 1; 
-% realigns qMRI maps to MNI: the following parameter corresponds to the
-% realignment implemented as part of the map calculation (see
-% hmri_create_MTProt.m). Left here for backward compatibility while it is
-% recommended to rather reorient all images prior any processing using the
-% Auto-Reorient module provided with the toolbox (type "help
-% hmri_autoreorient" for details or open the SPM > Tools > hMRI Tools >
-% Auto-Reorient module in the Batch GUI).
-hmri_def.qMRI_maps.ACPCrealign = 0; 
+- **RFsens.smooth_kernel** [*12*] - smoothing kernel applied to the sensitivity maps used for RF sensitivity correction.
 
-%--------------------------------------------------------------------------
+
+% markers of data quality
+
+- **qMRI_maps.QA** [*true*] - generate quality evaluation data
+
+% realignment to MNI
+
+- **qMRI_maps.ACPCrealign** [*false*] - to realign qMRI maps to MNI. This parameter is kept for backward compatibility. It corresponds to the realignment implemented as part of the map calculation (see ```hmri_create_MTProt.m```). It is recommended to rather reorient all images prior any processing using the Auto-Reorient module provided with the toolbox (type ```help hmri_autoreorient``` for details or open the SPM > Tools > hMRI Tools > Auto-Reorient module in the Batch GUI).
+ 
 % Threshold values for qMRI maps
-%--------------------------------------------------------------------------
-hmri_def.qMRI_maps_thresh.R1       = 2000;
-hmri_def.qMRI_maps_thresh.A        = 10^5;
-hmri_def.qMRI_maps_thresh.R2s      = 10;
-hmri_def.qMRI_maps_thresh.MTR      = 50;
-hmri_def.qMRI_maps_thresh.MTR_synt = 50;
-hmri_def.qMRI_maps_thresh.MT       = 5; 
 
-%--------------------------------------------------------------------------
+- **qMRI_maps_thresh.R1** [*2000*] - for R1 maps. NOTE: threshold given in s-1 **x1000**.
+- **qMRI_maps_thresh.A** [*10^5*] - for A maps, i.e. PD maps before BiasField correction and calibration. NOTE: this value is acquisition-dependent. On different scanners, the threshold might need to be adapted. Values in A maps must be properly thresholded for the map calculation to proceed reliably. As a rule of thumb, a value of ... can be used.
+- **qMRI_maps_thresh.R2s** [*10*] - for R2* maps. NOTE: threshol given in s-1 **x1000**.
+- **qMRI_maps_thresh.MTR** [*50*] - for MT ratio maps.
+- **qMRI_maps_thresh.MTR_synt** [*50*] - for MTR_synth maps.
+- **qMRI_maps_thresh.MT** [**5**] - for MT maps in [p.u.]. 
+
 % MPM acquisition parameters and RF spoiling correction parameters
 %--------------------------------------------------------------------------
 % these value are initialised with defaults (v2k protocol - Prisma) for the
