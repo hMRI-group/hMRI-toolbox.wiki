@@ -70,12 +70,12 @@ In the ```Create hMRI maps``` module of the SPM Batch GUI, select the ```B1 type
 All parameters are stored in a global variable ```hmri_def``` which
 is a structure containing the fields described below. Default values can easily be retrieved using [```hmri_get_defaults.m```](../blob/master/hmri_get_defaults.m). Most fields are listed below as **name** [*default value*] - description.
 
-[General use parameters](#general-use-parameters)    
+[Global parameters](#global-parameters)    
 [B1 mapping processing parameters](#b1-mapping-processing-parameters)     
 [Create hMRI maps parameters](#create-hmri-maps-parameters)     
 [Process hMRI maps parameters](#process-hmri-maps-parameters)     
 
-### General use parameters 
+### Global parameters 
 
 These parameters are generally used across all the hMRI modules.
 
@@ -104,8 +104,61 @@ These parameters are generally used across all the hMRI modules.
 
 ### B1 mapping processing parameters 
 
-All defaults for B1 map calculation are defined in [hMRI/config/hmri_b1_standard_defaults.m](../blob/master/config/hmri_b1_standard_defaults.m). See examples of local customization in the hMRI/config/local folder.
+Relevant default parameters are listed below for each type of B1 mapping input. Please refer to [hMRI/config/hmri_b1_standard_defaults.m](../blob/master/config/hmri_b1_standard_defaults.m) for a complete list. See below for [examples](#examples) of B1 local defaults customization based on the [```hmri_b1_local_defaults.m```](../blob/master/config/local/hmri_b1_local_defaults.m) template.
 
+NOTE: For acquisition parameters, default values are a fallback solution for B1 data processing when no metadata are available. Use of metadata is recommended to retrieve site- & protocol-specific parameters and ensure appropriate data handling and processing.
+
+#### i3D_EPI - EPI spin-echo (SE)/stimulated-echo (STE) method [[Lutti *et al.* 2009 & 2012](References)].
+
+- B0 & B1 processing parameters - **hmri_def.b1map.i3D_EPI.b1proc**    
+    - **T1** [*1192*]: average brain T1 [ms]. Default value is strictly valid at 3T only.
+    - **eps** [*0.0001*]
+    - **Nonominalvalues** [*5*]: number of nominal flip angle values used for parameter estimation
+    - **HZTHRESH** [*110*]: threshold in Hz. Areas of high potential distortions due to B0 field inhomogeneities are masked out the final B1 map. The threshold must be increased on scanners with reduced field homogeneity.
+    - **SDTHRESH** [*5*]
+    - **ERODEB1** [*1*]: erosion.
+    - **PADB1** [*3*]: padding.
+    - **B1FWHM** [*8*]: smoothing kernel in mm.
+    - **match_vdm** [*1*]: for distortion correction.
+    - **b0maskbrain** [*1*]: apply brain mask for distortion correction.
+
+- B1 acquisition parameters - **hmri_def.b1map.i3D_EPI.b1acq**      
+    - **beta** [*115:-5:65*]: range of nominal flip angles used.
+    - **TM** [*31.2*]: mixing time (stimulated echo).
+    - **tert** [*540e-3*24*]: total EPI readout time (EchoSpacing * numberPElines).
+    - **blipDIR** [*1*]: sign of blip-encoded k-space sampling (phase encoding direction).
+
+- B0 acquisition parameters - **hmri_def.b1map.i3D_EPI.b0acq**     
+    - **shortTE** [*10*]: shortest echo time in ms
+    - **longTE** [*12.46*]: longest echo time in ms
+
+#### i3D_AFI - Actual Flip Angle Imaging (AFI) method [[Yarnykh *et al.* 2007](References)]
+
+- **TR2TR1ratio** [*5*]: ratio between the two TRs used to acquire the data (acquisition parameter). 
+- **alphanom** [*60*]: nominal flip angle (acquisition parameter).
+
+#### tfl_b1_map - TFL B1 mapping [[Chung *et al.* 2010](References)]
+
+No relevant parameters.
+            
+#### rf_map - SE/STE method from a service sequence by Siemens
+   
+No relevant parameters.
+
+#### pre-processed B1 - any precalculated B1 map 
+
+No relevant parameters.
+
+#### UNICORT approach [[Weiskopf *et al.* 2011](References)]
+
+- Processing parameters - **hmri_def.b1map.UNICORT.procpar**    
+    - **reg** = 10^-3
+    - **FWHM** = 60
+    - **thr** = 5
+             
+#### no_B1_correction
+
+No relevant parameters.
 
 ### Create hMRI maps parameters 
  
@@ -252,12 +305,15 @@ The recommended Tissue Probability Maps (TPM) for segmentation in the Process hM
 
 ## Examples
 
-Below are provided two examples illustrating how the toolbox can be customized, croncretely.
+Below are provided two examples illustrating how the toolbox can be customized, concretely.
 
-### Customization of ```config/local/hmri_local_defaults.m```
+### Global parameters customization 
 
-In the following example, ...
+In the following example, we show how some parameters from ```config/local/hmri_local_defaults.m``` can be customized and used during processing.
 
-### Customization of ```config/local/hmri_b1_local_defaults.m```
+...
 
-In the second example, ...
+### B1 mapping parameters customization 
+
+In the second example, we use ```config/local/hmri_b1_local_defaults.m``` to process data where no metadata are available.
+
