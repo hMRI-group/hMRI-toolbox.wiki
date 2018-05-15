@@ -315,5 +315,5 @@ In the following example, we show how some parameters from ```config/local/hmri_
 
 ### B1 mapping parameters customization 
 
-In the second example, we use ```config/local/hmri_b1_local_defaults.m``` to process data where no metadata are available.
+In the second example, we customize ```config/local/hmri_b1_local_defaults.m``` to process data where no metadata are available.
 
