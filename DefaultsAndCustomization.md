@@ -48,7 +48,7 @@ Parameters defined in the template ```hmri_local_defaults.m``` are identical to 
 
 Make a copy of the template with a suffix that is meaningful (e.g. ```config/local/hmri_local_defaults_mystudy.m```) and modify it according to your needs and objectives. It is recommended to delete all unchanged entries and keep the modified parameters only, to improve readability (one can more easily see what parameters are specific to a given study or data processing).
 
-In the SPM Batch GUI, select the ```Configure toolbox``` module first. It must be in first position before any other module from the hMRI toolbox. Select your customised default file. Standard defaults from ```hmri_defaults.m``` will be used except for the ones you modified, which will overwrite the standard ones. 
+In the SPM Batch GUI, select the ```Configure toolbox``` module first. It must be in first position before any other module from the hMRI toolbox. Select your customised default file. Standard defaults from ```hmri_defaults.m``` will be used except for the ones you modified, which will overwrite the standard ones. Then select ```Create hMRI maps``` or ```Process hMRI maps```. A different default file can be used for map creation and for map processing. The ```Configure toolbox``` module can be inserted both before the ```Create hMRI maps``` and ```Process hMRI maps``` modules, with a different customised default file for each module.
 
 ### Customize B1 mapping acquisition and processing parameters
 
@@ -79,7 +79,7 @@ is a structure containing the fields described below. Default values can easily 
 
 These parameters are generally used across all the hMRI modules.
 
-- **centre** [*centre*] - to specify the research centre - to be customized in the local configuration file. Not mandatory but saved with the defaults used for a given data processing. Therefore might come handy to trace the origin of a given set of generated maps.
+- **centre** [*centre*] - to specify the research centre - to be customized in the local configuration file. Not mandatory but saved with the defaults used for a given data processing. Therefore comes handy to trace the origin of a given set of generated maps.
 
 - **local_defaults** [*hMRI/config/local/hmri_local_defaults.m*] - customised defaults file location. Not mandatory.
 
@@ -88,8 +88,8 @@ These parameters are generally used across all the hMRI modules.
 - **json** - format for JSON metadata given as a structure
    - ```extended``` [*false*]: true if metadata stored as extended header field in the nifti image. 
    - ```separate``` [*true*]: true if metadata stored as separate JSON file with same name as corresponding nifti image
-   - ```anonym``` [*none*]
-   - ```overwrite``` [*true*]
+   - ```anonym``` [*basic*]: during DICOM to NIFTI conversion, patient ID (presumably not containing patient confidential data), age (years at the time of the data acquisition), sex, size and weight are kept; patient name, date of birth and DICOM filename (often containing the patient name) are removed (see [```anonymise_metadata.m```](../blob/master/spm12/metadata/anonymise_metadata.m) for details). **!!! IMPORTANT WARNING: EFFECTIVE ANONYMISATION IS NOT GUARANTEED !!!** *The anonymisation implemented here depends on the structure and content of the DICOM header and might not be effective in many cases.*
+   - ```overwrite``` [*true*]: existing metadata will be overwritten (see [```set_metadata.m```](../blob/master/spm12/metadata/set_metadata.m) for details).
    - ```indent``` [*'\t'*]: the way JSON text is formatted (tab separated)
  
 - **TPM** [*hMRI/tpm/eTPM.nii*] - recommended set of Tissue Probability Maps for segmentation and spatial processing.
@@ -99,23 +99,23 @@ These parameters are generally used across all the hMRI modules.
 - **segment** - default parameters for segmentation. This field is effectively the job to be handed to spm_preproc_run.    
     By default, parameters are set to     
     - create tissue class images (c*) in the native space of the source image (tissue(*).native = [1 0]) for tissue classes 1-5
-    - save both BiasField and BiasCorrected volume (channel.write = [1 1])
+    - save both BiasField and BiasCorrected volumes (channel.write = [1 1])
     - recommended values from SPM12 (October 2017)
 
 ### B1 mapping processing parameters 
 
-All defaults for B1 map calculation are defined in hMRI/config/hmri_b1_standard_defaults.m. See examples of local customization in the hMRI/config/local folder.
+All defaults for B1 map calculation are defined in [hMRI/config/hmri_b1_standard_defaults.m](../blob/master/config/hmri_b1_standard_defaults.m). See examples of local customization in the hMRI/config/local folder.
 
 
 ### Create hMRI maps parameters 
  
 #### GENERAL R1/PD/R2s/MT MAP CREATION PARAMETERS
 
-- **R2sOLS** [*true*] - create an Ordinary Least Squares (OLS) R2* map?
-- **fullOLS** [*true*] - define the OLS fit as default. OLS fit at TE=0 is used instead of averaged contrast images for the map calculation
-- **interp** [*3*] - define a coherent interpolation factor used all through the map creation process. Default is 3, but if you want to keep SNR and resolution as close as possible to the original ones, it is recommended to use sinc interpolation (e.g. [*-7*])
+- **R2sOLS** [*true*] - create an Ordinary Least Squares (OLS) R2* map.
+- **fullOLS** [*true*] - define the OLS fit as default. OLS fit at TE=0 is used instead of averaged contrast images for the map calculation.
+- **interp** [*3*] - define a coherent interpolation factor used all through the map creation process. Default is 3, but if you want to keep SNR and resolution as close as possible to the original ones, it is recommended to use sinc interpolation (e.g. [*-7*]).
 
-- **qMRI_maps.QA** [*true*] - generate quality evaluation data
+- **qMRI_maps.QA** [*true*] - generate quality evaluation data.
 
 - **qMRI_maps.ACPCrealign** [*false*] - to realign qMRI maps to MNI. This parameter is kept for backward compatibility. It corresponds to the realignment implemented as part of the map calculation (see ```hmri_create_MTProt.m```). It is recommended to rather reorient all images prior any processing using the Auto-Reorient module provided with the toolbox (type ```help hmri_autoreorient``` for details or open the SPM > Tools > hMRI Tools > Auto-Reorient module in the Batch GUI).
 
@@ -126,7 +126,7 @@ All defaults for B1 map calculation are defined in hMRI/config/hmri_b1_standard_
 #### THRESHOLD VALUES FOR qMRI MAPS
 
 - **qMRI_maps_thresh.R1** [*2000*] - for R1 maps. NOTE: threshold given in s-1 **x1000** (i.e. 2 s-1 here).
-- **qMRI_maps_thresh.A** [*10^5*] - for A maps, i.e. PD maps before BiasField correction and calibration. NOTE: this value is acquisition-dependent. On different scanners, the threshold might need to be adapted. Values in A maps must be properly thresholded for the map calculation to proceed reliably. As a rule of thumb, a value of ... can be used.
+- **qMRI_maps_thresh.A** [*10^5*] - for A maps, i.e. PD maps before BiasField correction and calibration. NOTE: this value is acquisition-dependent. On different scanners, the threshold might need to be adapted. Values in A maps must be properly thresholded for the map calculation to proceed reliably. As a rule of thumb, a value of 10x the maximum brain intensity in the A map can be used.
 - **qMRI_maps_thresh.R2s** [*10*] - for R2* maps. NOTE: threshold given in s-1 **/1000** (i.e. 10000 s-1 here).
 - **qMRI_maps_thresh.MTR** [*50*] - for MTR maps.
 - **qMRI_maps_thresh.MTR_synt** [*50*] - for MTR_synth maps.
@@ -140,13 +140,13 @@ All defaults for B1 map calculation are defined in hMRI/config/hmri_b1_standard_
 - **PDproc.biasreg** [*10^(-5)*] - segmentation parameter (see Unified Segmentation in SPM12)
 - **PDproc.biasfwhm** [*50*] - segmentation parameter (see Unified Segmentation in SPM12)
 - **PDproc.nr_echoes_forA** [*6*] - number of PD-weighted echoes to be used to calculate the PD map. In order to minimize R2* bias on the PD estimates and gain in robustness for bias-field correction, the number of echoes should be minimum ("average" calculated over the first echo only) for PD calculation. However, with T2*-weighting bias correction (see below), a higher number of echoes is preferred in order to provide good SNR [[Balteau *et al*. 2018](References)].
-- **PDproc.T2scorr** [*true*] - correct the A map for T2*-weighting bias before PD map calculation.
+- **PDproc.T2scorr** [*true*] - to correct the A map for T2*-weighting bias before PD map calculation. Not necessary if the fullOLS option is enabled [[Balteau *et al*. 2018](References)].
 
 #### IMPERFECT RF SPOILING CORRECTION
 
 The correction parameters used in ```hmri_create_MTProt.m``` to correct for imperfect RF spoiling in R1 map calculation are based on [[Preibisch and Deichmann, 2009](References)]. The correction requires that a B1+ be available (on top of PD- and T1-weighted images). The correction parameters used in the hMRI toolbox have been calculated using the code supplied by R. Deichmann assuming T2 = 64 ms at 3T. 
 
-The correction values P2_a and P2_b given in this section have been precalculated for a range of acquisition parameters most commonly found in our MPM protocols (namely the Echo Times (TE), Repetition Times (TR) and Flip Angles (FA) of the respective multi-echo FLASH acquisitions). In future versions, the calculation will be more generally extended to other sets of acquisition parameters. Currently, no RF spoiling correction will be applied if no matching is found between the MPM acquisition parameters and the parameters sets defined below. Please [contact](Contacts)-us if you wish to correct for imperfect spoiling effects and your acquisition parameters are not one of the standard ones defined below. 
+The correction values P2_a and P2_b given in this section have been precalculated for a range of acquisition parameters most commonly found in our MPM protocols (namely the Echo Times (TE), Repetition Times (TR) and Flip Angles (FA) of the respective multi-echo FLASH acquisitions). In future versions, the calculation will be more generally extended to other sets of acquisition parameters. Currently, no RF spoiling correction will be applied if no matching is found between the MPM acquisition parameters and the parameters sets defined below. Please [contact](Contacts)-us if you wish to correct for imperfect spoiling effects and your acquisition parameters are not among the standard ones defined below. 
 
 #### Default MPM acquisition parameters (*v2k protocol*, Prisma)
 
