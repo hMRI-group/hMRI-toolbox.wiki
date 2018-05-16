@@ -312,11 +312,22 @@ Below are provided examples illustrating how the toolbox can be customized, conc
 
 ### Global parameters customization 
 
-In the following example, we show how some parameters from ```config/local/hmri_local_defaults.m``` can be customized and used during processing.
+In the following example, we show how some parameters from ```config/local/hmri_local_defaults.m``` can be customized and used during processing. The customized (and commented) [```hmri_local_default_example.m```](../blob/examples/examples/hmri_local_default_example.m) has been added to the [```examples```](../blob/examples) branch of the repository.
 
-...
+The parameters in the example file can be modified and tried out together or separately. Comments in the example file will guide you to chose and compare the effect of various parameters. The following steps describe how to make the customized default values effective.
+
+- in the SPM12 batch GUI, select SPM > Tools > hMRI Tools > Configure toolbox.
+- under ```Defaults parameters```, select ```Customised```.
+- under ```Customised```, select the example file (modified or not).
+- select SPM > Tools > hMRI Tools > Create hMRI maps.
+- see the [map creation step-by-step example](MapCreation#example) to fill in the fields for this module.
+- save and run the batch.
+
+For comparison, the same batch can be run:   
+- by changing default values in the customized local file [```hmri_local_default_example.m```](../blob/examples/examples/hmri_local_default_example.m);
+- by selecting ```Standard``` instead of ```Customised``` under ```Defaults parameters``` in the ```Configure toolbox``` module.
+
 
 ### B1 mapping parameters customization 
 
-In the second example, we customize ```config/local/hmri_b1_local_defaults.m``` to process data where no metadata are available.
-
+In the second example, we customize ```config/local/hmri_b1_local_defaults.m```. For B1 mapping protocols using a 3D-EPI readout with acquisition of SE/STE images ([Lutti *et al.* 2009](References)), acquisition parameters are not retrieved in a consistent way across sequences. Therefore, even if metadata are available, the toolbox might not be able to retrieve the required parameters. In that case, as well as when no metadata are available at all, the map creation will rely on default parameters to proceed and a customised B1 mapping default file will be needed.
