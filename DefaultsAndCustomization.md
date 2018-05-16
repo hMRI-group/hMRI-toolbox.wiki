@@ -44,7 +44,7 @@ basic parameters and advanced parameters, and to the [list](#list-of-parameters)
 The standard default parameters are defined in 
 [```config/hmri_defaults.m```](../blob/master/config/hmri_defaults.m) and the corresponding template 
 file for customization is [```config/local/hmri_local_defaults.m```](../blob/master/config/local/hmri_local_defaults.m).
-Parameters defined in the template ```hmri_local_defaults.m``` are identical to the ones defined in ```hmri_defaults.m```. 
+Parameters defined in the template [```config/local/hmri_local_defaults.m```](../blob/master/config/local/hmri_local_defaults.m) are identical to the ones defined in [```config/hmri_defaults.m```](../blob/master/config/hmri_defaults.m). 
 
 Make a copy of the template with a suffix that is meaningful (e.g. ```config/local/hmri_local_defaults_mystudy.m```) and modify it according to your needs and objectives. It is recommended to delete all unchanged entries and keep the modified parameters only, to improve readability (one can more easily see what parameters are specific to a given study or data processing).
 
@@ -57,9 +57,11 @@ B1 mapping and B1 bias correction parameters can be customized for three types o
 - 3D_EPI
 - UNICORT
 
+Most of the time, no customization is required for B1 mapping parameters. However, when required, the customization comes handy e.g. to handle data without available metadata. Such an [example](#examples) is provided at the bottom of this page.
+
 The standard default parameters for B1 mapping acquisition are defined in 
 [```config/hmri_b1_standard_defaults.m```](../blob/master/config/hmri_b1_standard_defaults.m) and the corresponding template file for customization is [```config/local/hmri_b1_local_defaults.m```](../blob/master/config/local/hmri_b1_local_defaults.m).
-Parameters defined in the template ```hmri_b1_local_defaults.m``` are identical to the ones defined in ```hmri_b1_standard_defaults.m```. 
+Parameters defined in the template [```config/local/hmri_b1_local_defaults.m```](../blob/master/config/local/hmri_b1_local_defaults.m) are identical to the ones defined in [```config/hmri_b1_standard_defaults.m```](../blob/master/config/hmri_b1_standard_defaults.m). 
 
 Make a copy of the template with a suffix that is meaningful (e.g. ```config/local/hmri_b1_local_defaults_myB1protocol.m```) and modify it according to your needs and objectives. It is recommended to delete all unchanged entries and keep the modified parameters only, to improve readability (one can more easily see what parameters are specific to the customized B1 protocol).
 
@@ -104,11 +106,11 @@ These parameters are generally used across all the hMRI modules.
 
 ### B1 mapping processing parameters 
 
-Relevant default parameters are listed below for each type of B1 mapping input. Please refer to [hMRI/config/hmri_b1_standard_defaults.m](../blob/master/config/hmri_b1_standard_defaults.m) for a complete list. See below for [examples](#examples) of B1 local defaults customization based on the [```hmri_b1_local_defaults.m```](../blob/master/config/local/hmri_b1_local_defaults.m) template.
+Relevant default parameters are listed below for each type of B1 mapping input. Please refer to [hMRI/config/hmri_b1_standard_defaults.m](../blob/master/config/hmri_b1_standard_defaults.m) for a complete list. See further below for [examples](#examples) of B1 local defaults customization based on the [```hmri_b1_local_defaults.m```](../blob/master/config/local/hmri_b1_local_defaults.m) template.
 
 NOTE: For acquisition parameters, default values are a fallback solution for B1 data processing when no metadata are available. Use of metadata is recommended to retrieve site- & protocol-specific parameters and ensure appropriate data handling and processing.
 
-#### i3D_EPI - EPI spin-echo (SE)/stimulated-echo (STE) method [[Lutti *et al.* 2009 & 2012](References)].
+#### i3D_EPI - EPI SPIN-ECHO (SE)/STIMULATED-ECHO (STE) METHOD [[Lutti *et al.* 2009 & 2012](References)].
 
 - B0 & B1 processing parameters - **hmri_def.b1map.i3D_EPI.b1proc**    
     - **T1** [*1192*]: average brain T1 [ms]. Default value is strictly valid at 3T only.
@@ -132,22 +134,24 @@ NOTE: For acquisition parameters, default values are a fallback solution for B1 
     - **shortTE** [*10*]: shortest echo time in ms
     - **longTE** [*12.46*]: longest echo time in ms
 
-#### i3D_AFI - Actual Flip Angle Imaging (AFI) method [[Yarnykh *et al.* 2007](References)]
+#### i3D_AFI - ACTUAL FLIP ANGLE IMAGING (AFI) METHOD [[Yarnykh *et al.* 2007](References)]
 
 - **TR2TR1ratio** [*5*]: ratio between the two TRs used to acquire the data (acquisition parameter). 
 - **alphanom** [*60*]: nominal flip angle (acquisition parameter).
 
-#### tfl_b1_map - TFL B1 mapping [[Chung *et al.* 2010](References)]
+#### TFL_B1_MAP [[Chung *et al.* 2010](References)]
 
-No relevant parameters.
+No parameters relevant for customization.
             
-#### rf_map - SE/STE method from a service sequence by Siemens
+#### RF_MAP - SE/STE METHOD FROM A SERVICE SEQUENCE BY SIEMENS
    
-No relevant parameters.
+No parameters relevant for customization.
 
-#### pre-processed B1 - any precalculated B1 map 
+#### PRE-PROCESSED B1
 
-No relevant parameters.
+Any B1 map precalculated using one of the above methods or another method can be used as pre-processed B1 input.
+
+No parameters relevant for customization.
 
 #### UNICORT approach [[Weiskopf *et al.* 2011](References)]
 
@@ -158,7 +162,7 @@ No relevant parameters.
              
 #### no_B1_correction
 
-No relevant parameters.
+No parameters relevant for customization.
 
 ### Create hMRI maps parameters 
  
