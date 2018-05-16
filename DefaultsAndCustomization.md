@@ -87,7 +87,7 @@ These parameters are generally used across all the hMRI modules.
 
 - **cleanup** [*true*] - cleanup temporary directories created during processing (e.g. ```B1Calc```, ```RFSens```, ```MapCreation```) to keep the only ```Results``` directory and ```Supplementary``` subdirectory with relevant results. Set it to *false* if you wish to inspect intermediate steps e.g. for debugging purpose or to track unexpected results back to the original data.
 
-- **json** - format for JSON metadata given as a structure
+- **json** - format for JSON metadata, defined as a structure
    - ```extended``` [*false*]: true if metadata stored as extended header field in the nifti image. 
    - ```separate``` [*true*]: true if metadata stored as separate JSON file with same name as corresponding nifti image
    - ```anonym``` [*basic*]: during DICOM to NIFTI conversion, patient ID (presumably not containing patient confidential data), age (years at the time of the data acquisition), sex, size and weight are kept; patient name, date of birth and DICOM filename (often containing the patient name) are removed (see [```anonymise_metadata.m```](../blob/master/spm12/metadata/anonymise_metadata.m) for details). **!!! IMPORTANT WARNING: EFFECTIVE ANONYMISATION IS NOT GUARANTEED !!!** *The anonymisation implemented here depends on the structure and content of the DICOM header and might not be effective in many cases.*
@@ -106,7 +106,7 @@ These parameters are generally used across all the hMRI modules.
 
 ### B1 mapping processing parameters 
 
-Relevant default parameters are listed below for each type of B1 mapping input. Please refer to [hMRI/config/hmri_b1_standard_defaults.m](../blob/master/config/hmri_b1_standard_defaults.m) for a complete list. See further below for [examples](#examples) of B1 local defaults customization based on the [```hmri_b1_local_defaults.m```](../blob/master/config/local/hmri_b1_local_defaults.m) template.
+Relevant default parameters are listed below for each type of B1 mapping input. Please refer to [```hMRI/config/hmri_b1_standard_defaults.m```](../blob/master/config/hmri_b1_standard_defaults.m) for a complete list. See further below for [examples](#examples) of B1 local defaults customization based on the [```hmri_b1_local_defaults.m```](../blob/master/config/local/hmri_b1_local_defaults.m) template.
 
 NOTE: For acquisition parameters, default values are a fallback solution for B1 data processing when no metadata are available. Use of metadata is recommended to retrieve site- & protocol-specific parameters and ensure appropriate data handling and processing.
 
@@ -141,17 +141,11 @@ NOTE: For acquisition parameters, default values are a fallback solution for B1 
 
 #### TFL_B1_MAP [[Chung *et al.* 2010](References)]
 
-No parameters relevant for customization.
+- No parameter relevant for customization.
             
 #### RF_MAP - SE/STE METHOD FROM A SERVICE SEQUENCE BY SIEMENS
    
-No parameters relevant for customization.
-
-#### PRE-PROCESSED B1
-
-Any B1 map precalculated using one of the above methods or another method can be used as pre-processed B1 input.
-
-No parameters relevant for customization.
+- No parameter relevant for customization.
 
 #### UNICORT approach [[Weiskopf *et al.* 2011](References)]
 
@@ -159,17 +153,22 @@ No parameters relevant for customization.
     - **reg** = 10^-3
     - **FWHM** = 60
     - **thr** = 5
-             
-#### no_B1_correction
 
-No parameters relevant for customization.
+#### PRE-PROCESSED B1
+
+- Any B1 map precalculated using one of the above methods or another method can be used as pre-processed B1 input.
+- No parameter relevant for customization.
+             
+#### NO B1 BIAS CORRECTION
+
+- No parameters relevant for customization.
 
 ### Create hMRI maps parameters 
  
 #### GENERAL R1/PD/R2s/MT MAP CREATION PARAMETERS
 
 - **R2sOLS** [*true*] - create an Ordinary Least Squares (OLS) R2* map.
-- **fullOLS** [*true*] - define the OLS fit as default. OLS fit at TE=0 is used instead of averaged contrast images for the map calculation.
+- **fullOLS** [*true*] - define the OLS fit as default. OLS fit at TE=0 is used instead of averaged contrast images for the map calculation. This is the recommended method to get rid of any R2* bias in the maps.
 - **interp** [*3*] - define a coherent interpolation factor used all through the map creation process. Default is 3, but if you want to keep SNR and resolution as close as possible to the original ones, it is recommended to use sinc interpolation (e.g. [*-7*]).
 
 - **qMRI_maps.QA** [*true*] - generate quality evaluation data.
@@ -178,7 +177,7 @@ No parameters relevant for customization.
 
 #### RF SENSITIVITY BIAS CORRECTION
 
-- **RFsens.smooth_kernel** [*12*] - smoothing kernel applied to the sensitivity maps used for RF sensitivity correction.
+- **RFsens.smooth_kernel** [*12*] - smoothing kernel applied to the sensitivity maps used for RF sensitivity correction (when RF sensitivity mapping data have been acquired).
  
 #### THRESHOLD VALUES FOR qMRI MAPS
 
@@ -309,7 +308,7 @@ The recommended Tissue Probability Maps (TPM) for segmentation in the Process hM
 
 ## Examples
 
-Below are provided two examples illustrating how the toolbox can be customized, concretely.
+Below are provided examples illustrating how the toolbox can be customized, concretely.
 
 ### Global parameters customization 
 
