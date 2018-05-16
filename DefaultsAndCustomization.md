@@ -308,7 +308,7 @@ The recommended Tissue Probability Maps (TPM) for segmentation in the Process hM
 
 ## Examples
 
-Below are provided examples illustrating how the toolbox can be customized, concretely.
+Below are provided examples illustrating how the toolbox can be customized, concretely. They are based on the sample dataset available [here][sample-dataset-zip-to-download]. All examples provided in the Wiki are available in the ```hMRI\examples``` directory (currently on the examples branch of the repository only).
 
 ### Global parameters customization 
 
@@ -331,3 +331,6 @@ For comparison, the same batch can be run:
 ### B1 mapping parameters customization 
 
 In the second example, we customize ```config/local/hmri_b1_local_defaults.m```. For B1 mapping protocols using a 3D-EPI readout with acquisition of SE/STE images ([Lutti *et al.* 2009](References)), acquisition parameters are not retrieved in a consistent way across sequences. Therefore, even if metadata are available, the toolbox might not be able to retrieve the required parameters. In that case, as well as when no metadata are available at all, the map creation will rely on default parameters to proceed and a customised B1 mapping default file will be needed.
+
+
+[sample-dataset-zip-to-download]: http://hmri.info
