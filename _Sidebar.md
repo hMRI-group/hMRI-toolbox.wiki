@@ -4,7 +4,8 @@
 **[AUTO-REORIENT](AutoReorient)**     
 **[MAP CREATION](MapCreation)**     
 **[PROCESSING](Processing)**     
-**[DEFAULTS & CUSTOMIZATION](DefaultsAndCustomization)**     
+**[DEFAULTS & CUSTOMIZATION](DefaultsAndCustomization)**    
+**[DEMO DATASET](HmriDemoDataset)**       
 **[HELP](HelpScripts)**     
 **[REFERENCES](References)**      
 **[CONTACT](Contact)**      
