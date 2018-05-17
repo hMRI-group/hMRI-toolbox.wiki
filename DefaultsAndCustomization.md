@@ -308,7 +308,7 @@ The recommended Tissue Probability Maps (TPM) for segmentation in the Process hM
 
 ## Examples
 
-Below are provided examples illustrating how the toolbox can be customized, concretely. They are based on the hMRI sample dataset, available [here][hMRI-dataset-zip-to-download]. All examples provided in the Wiki are available in the ```hMRI\examples``` directory (currently on the examples branch of the repository only).
+Below are provided examples illustrating how the toolbox can be customized, concretely. They are based on the hMRI sample dataset, available [here][hMRI-dataset-zip-to-download]. All examples provided in the Wiki are available in the [```hMRI\examples```](../tree/examples/examples) directory (currently on the [examples](../tree/examples) branch of the repository only).
 
 ### Global parameters customization 
 
