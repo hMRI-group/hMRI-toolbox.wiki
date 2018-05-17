@@ -47,12 +47,10 @@ the toolbox repository within that directory:
 
 This tutorial is based on the hMRI demo dataset available [here][hMRI-dataset-zip-to-download]. Examples can also be found in the [`hMRI/examples`](../blob/examples/examples) directory (on the [`examples`](../blob/examples) branch of the hMRI repository). 
 
-### List of available examples:    
+#### LIST OF AVAILABLE EXAMPLES:    
 - [Map creation step-by-step example](MapCreation#tutorial)
 - [Toolbox configuration and customization examples](DefaultsAndCustomization#examples)
-This tutorial takes you through every step to process the demo data set provided with the toolbox.    
 
-*In progress...*
 
 ## Known issues
 
