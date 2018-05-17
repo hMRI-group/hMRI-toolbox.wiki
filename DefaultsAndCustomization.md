@@ -354,4 +354,4 @@ Relevant aspects to compare:
 - other quantitative maps (MT, PD, R1) will also slightly differ in **variant 1** as compared to **variant 2** and the **B1 customization example**.
 
 
-[hMRI-dataset-zip-to-download]: http://hmri.info
+[hMRI-dataset-zip-to-download]: HmriDemoDataset
