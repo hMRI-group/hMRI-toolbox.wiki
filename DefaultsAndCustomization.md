@@ -308,7 +308,7 @@ The recommended Tissue Probability Maps (TPM) for segmentation in the Process hM
 
 ## Examples
 
-Below are provided examples illustrating how the toolbox can be customized, concretely. They are based on the hMRI sample dataset, available [here][hMRI-sample-dataset-zip-to-download]. All examples provided in the Wiki are available in the ```hMRI\examples``` directory (currently on the examples branch of the repository only).
+Below are provided examples illustrating how the toolbox can be customized, concretely. They are based on the hMRI sample dataset, available [here][hMRI-dataset-zip-to-download]. All examples provided in the Wiki are available in the ```hMRI\examples``` directory (currently on the examples branch of the repository only).
 
 ### Global parameters customization 
 
@@ -334,7 +334,7 @@ For comparison, the same batch can be run:
 
 B1 mapping parameters, especially for the 3D-EPI SE/STE ([Lutti *et al.* 2009 & 2012](References)) and 3D-AFI ([Yarnykh *et al.* 2007](References)) types of data acquisition, are more likely to require customization in order to account for local parameters and generate the B1 map output correctly. Many different sequences and protocols are available to generate sur B1 mapping data, and acquisition parameters cannot be retrieved in a consistent way across sequences. As a result, even if metadata are available, the toolbox might not be able to retrieve the required parameters. In that case, as well as when no metadata are available at all, the map creation will rely on default parameters to process the data and a customised B1 mapping default file will be needed. If you are unsure of the rightness of the parameters used to process B1 mapping data, please refer to the history of messages and warnings output in the Matlab command window during processing. In particular, pay attention to messages warning you against not found parameters and the usage of default parameters instead.  
 
-To illustrate such case, in this second example, we customize ```config/local/hmri_b1_local_defaults.m``` to match the acquisition parameters corresponding to the 3D-EPI SE/STE B1 mapping protocol used in the [hMRI sample dataset][hMRI-sample-dataset-zip-to-download]. The customized (and commented) [```hmri_b1_local_defaults_example_1.m```](../blob/examples/examples/hmri_b1_local_defaults_example_1.m) has been added to the [```examples```](../blob/examples) branch of the repository.
+To illustrate such case, in this second example, we customize ```config/local/hmri_b1_local_defaults.m``` to match the acquisition parameters corresponding to the 3D-EPI SE/STE B1 mapping protocol used in the [hMRI sample dataset][hMRI-dataset-zip-to-download]. The customized (and commented) [```hmri_b1_local_defaults_example_1.m```](../blob/examples/examples/hmri_b1_local_defaults_example_1.m) has been added to the [```examples```](../blob/examples) branch of the repository.
 
 To run the **B1 customization example**:      
 - Make a fresh copy of the hMRI sample dataset.
@@ -354,4 +354,4 @@ Relevant aspects to compare:
 - other quantitative maps (MT, PD, R1) will also slightly differ in **variant 1** as compared to **variant 2** and the **B1 customization example**.
 
 
-[hMRI-sample-dataset-zip-to-download]: http://hmri.info
+[hMRI-dataset-zip-to-download]: http://hmri.info
