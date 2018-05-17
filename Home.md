@@ -28,6 +28,9 @@ Spatial and statistical processing of the quantitative and semi-quantitative map
 Description of the default acquisition and processing parameters provided with the toolbox, 
 how to customise them and when!
 
+**[DEMO DATASET](HmriDemoDataset)**     
+A demo dataset is available for download and used in the tutorial and examples.
+
 **[HELP](HelpScripts)**     
 A list of help information from each and every script in the toolbox.
 
