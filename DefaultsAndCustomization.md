@@ -322,7 +322,7 @@ The parameters in the example file can be modified and tried out together or sep
 - under ```Defaults parameters```, select ```Customised```.
 - under ```Customised```, select the example file (modified or not).
 - select SPM > Tools > hMRI Tools > Create hMRI maps.
-- see the [map creation step-by-step example](MapCreation#example) to fill in the fields for this module.
+- see the [map creation step-by-step example](MapCreation#tutorial) to fill in the fields for this module.
 - save and run the batch.
 
 For comparison, the same batch can be run:   
@@ -340,13 +340,13 @@ To run the **B1 customization example**:
 - Make a fresh copy of the hMRI sample dataset.
 - Delete all the *.json files associated to the B1 and B0 mapping files (in the ... and ... directories respectively). That way, no metadata are available to process B1 mapping data. Default values will be used.
 - In the SPM12 batch GUI, select SPM > Tools > hMRI Tools > Create hMRI maps.
-- See the [map creation step-by-step example](MapCreation#example) to fill in the fields for this module.
+- See the [map creation step-by-step example](MapCreation#tutorial) to fill in the fields for this module.
 - In ```B1 bias correction``` > ```Processing parameters```, select ```Customised B1 default file```, then select the customised [```hmri_b1_local_defaults_example_1.m```](../blob/examples/examples/hmri_b1_local_defaults_example_1.m).
 - Save the batch and run the map creation module.
 
 For comparison, you can:    
 - **variant 1**: Run the same batch but change ```B1 bias correction``` > ```Processing parameters``` back to ```Use metadata or standard defaults```. 
-- **variant 2**: Run `Create hMRI maps` exactly as described in the [map creation step-by-step example](MapCreation#example) (including all metadata *.json files).
+- **variant 2**: Run `Create hMRI maps` exactly as described in the [map creation step-by-step example](MapCreation#tutorial) (including all metadata *.json files).
 
 Relevant aspects to compare:    
 - B1 processing parameters displayed in the Matlab command window (or in the output `Results/Supplementary/MPM_map_creation_b1map_params.json` file). Parameters should be identical for **variant 2** and for the above **B1 customization example**. For **variant 1**, parameters should differ. Moreover, warnings in the Matlab command window tell you about the metadata not found for the B1 protocol and the fact that defaults will be used. SInce the standard defaults are use this time instead of the customised ones, incorrect parameters have been used to generate the B1 map.
