@@ -65,4 +65,4 @@ Here is how to proceed:
 
 
 
-[hMRI-dataset-zip-to-download]: http://hmri.info
+[hMRI-dataset-zip-to-download]: HmriDemoDataset
