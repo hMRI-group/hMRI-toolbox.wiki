@@ -354,13 +354,4 @@ Relevant aspects to compare:
 - other quantitative maps (MT, PD, R1) will also slightly differ in **variant 1** as compared to **variant 2** and the **B1 customization example**.
 
 
-
-
-[map creation step-by-step example](MapCreation#example)
-
-
-Check and compare the B1 processing parameters displayed in the Matlab command window (or in the output `Results/Supplementary/MPM_map_creation_b1map_params.json` file) with the ones obtained with the customised B1 default file. Compare B1 maps (saved in `Results/Supplementary`)
- save and run the batch.
-
-
 [hMRI-sample-dataset-zip-to-download]: http://hmri.info
