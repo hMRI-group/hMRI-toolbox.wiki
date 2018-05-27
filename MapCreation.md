@@ -13,7 +13,7 @@
 [OUTPUT FILES](#output-files)       
 [BATCH OPTIONS](#batch-options)   
 [SETTING UP LOCAL DEFAULTS](#setting-up-local-defaults)   
-[TUTORIAL](#tutorial)     
+[EXAMPLE](#example)     
 
 ## Introduction
 
