@@ -36,7 +36,7 @@ Templates for customised default files are stored in the [```config/local```](..
 and can be modified and saved with meaningful names by the user.
 Note that some parameters should only be modified by advanced users 
 who are aware of the underlying theory and implementation of the toolbox.
-The user can refer to the [```hmri_local_defaults.m```](../blob/master/config/local/hmri_local_defaults.m) help where parameters are divided within 
+The user can refer to the [```hmri_local_defaults.m```](../blob/master/config/local/hmri_local_defaults.m) help where parameters are divided between
 basic parameters and advanced parameters, and to the [list](#list-of-parameters) below.
 
 ### Customize global parameters
@@ -57,7 +57,7 @@ B1 mapping and B1 bias correction parameters can be customized for three types o
 - 3D_EPI
 - UNICORT
 
-Most of the time, no customization is required for B1 mapping parameters. However, when required, the customization comes handy e.g. to handle data without available metadata. Such an [example](#examples) is provided at the bottom of this page.
+Most of the time, no customization is required for B1 mapping parameters. However, when required, the customization comes handy e.g. to handle data without available metadata (this includes data from a B1 mapping protocol unknown from the toolbox). Such an [example](#examples) is provided at the bottom of this page.
 
 The standard default parameters for B1 mapping acquisition are defined in 
 [```config/hmri_b1_standard_defaults.m```](../blob/master/config/hmri_b1_standard_defaults.m) and the corresponding template file for customization is [```config/local/hmri_b1_local_defaults.m```](../blob/master/config/local/hmri_b1_local_defaults.m).
@@ -87,10 +87,10 @@ These parameters are generally used across all the hMRI modules.
 
 - **cleanup** [*true*] - cleanup temporary directories created during processing (e.g. ```B1Calc```, ```RFSens```, ```MapCreation```) to keep the only ```Results``` directory and ```Supplementary``` subdirectory with relevant results. Set it to *false* if you wish to inspect intermediate steps e.g. for debugging purpose or to track unexpected results back to the original data.
 
-- **json** - format for JSON metadata, defined as a structure
+- **json** - format for JSON metadata, defined as a structure:
    - ```extended``` [*false*]: true if metadata stored as extended header field in the nifti image. 
    - ```separate``` [*true*]: true if metadata stored as separate JSON file with same name as corresponding nifti image
-   - ```anonym``` [*basic*]: during DICOM to NIFTI conversion, patient ID (presumably not containing patient confidential data), age (years at the time of the data acquisition), sex, size and weight are kept; patient name, date of birth and DICOM filename (often containing the patient name) are removed (see [```anonymise_metadata.m```](../blob/master/spm12/metadata/anonymise_metadata.m) for details). **!!! IMPORTANT WARNING: EFFECTIVE ANONYMISATION IS NOT GUARANTEED !!!** *The anonymisation implemented here depends on the structure and content of the DICOM header and might not be effective in many cases.*
+   - ```anonym``` [*basic*]: during DICOM to NIFTI conversion, patient ID (presumably not containing patient confidential data), age (years at the time of the data acquisition), sex, size and weight are kept; patient name, date of birth and DICOM filename (often containing the patient name) are removed (see [```anonymise_metadata.m```](../blob/master/spm12/metadata/anonymise_metadata.m) for details). **IMPORTANT WARNING: EFFECTIVE ANONYMISATION IS NOT GUARANTEED !!!** *The anonymisation implemented depends on the structure and content of the DICOM header and might not be effective in many cases.*
    - ```overwrite``` [*true*]: existing metadata will be overwritten (see [```set_metadata.m```](../blob/master/spm12/metadata/set_metadata.m) for details).
    - ```indent``` [*'\t'*]: the way JSON text is formatted (tab separated)
  
@@ -127,7 +127,7 @@ NOTE: For acquisition parameters, default values are a fallback solution for B1 
 - B1 acquisition parameters - **hmri_def.b1map.i3D_EPI.b1acq**      
     - **beta** [*115:-5:65*]: range of nominal flip angles used.
     - **TM** [*31.2*]: mixing time (stimulated echo).
-    - **tert** [*540e-3*24*]: total EPI readout time (EchoSpacing * numberPElines).
+    - **tert** [*540e-3 x 24*]: total EPI readout time (EchoSpacing * numberPElines).
     - **blipDIR** [*1*]: sign of blip-encoded k-space sampling (phase encoding direction).
 
 - B0 acquisition parameters - **hmri_def.b1map.i3D_EPI.b0acq**     
@@ -286,7 +286,7 @@ NOTE: Correction parameters below were determined via Bloch-Torrey simulations b
 - **rfcorr.v3star.tag** = 'v3star protocol';
 - **rfcorr.v3star.P2_a** = [57.427573706259864,-79.300742898810441,39.218584751863879];
 - **rfcorr.v3star.P2_b** = [-0.121114060111119,0.121684347499374,0.955987357483519];
-- **rfcorr.v3star.RFCorr** [*true]
+- **rfcorr.v3star.RFCorr** [*true*]
 
 ##### Unknown protocol
 
@@ -322,25 +322,25 @@ The parameters in the example file can be modified and tried out together or sep
 - under ```Defaults parameters```, select ```Customised```.
 - under ```Customised```, select the example file (modified or not).
 - select SPM > Tools > hMRI Tools > Create hMRI maps.
-- see the [map creation step-by-step example](MapCreation#tutorial) to fill in the fields for this module.
+- see the [map creation step-by-step example](MapCreation#example) to fill in the fields for this module.
 - save and run the batch.
 
 For comparison, the same batch can be run:   
-- by changing default values in the customized local file [```hmri_local_default_example_1.m```](../tree/examples/examples/hmri_local_default_example_1.m);
-- by selecting ```Standard``` instead of ```Customised``` under ```Defaults parameters``` in the ```Configure toolbox``` module.
+- with modified default values in the customized local file [```hmri_local_default_example_1.m```](../tree/examples/examples/hmri_local_default_example_1.m);
+- with ```Standard``` instead of ```Customised``` under ```Defaults parameters``` in the ```Configure toolbox``` module.
 
 
 ### B1 mapping parameters customization 
 
-B1 mapping parameters, especially for the 3D-EPI SE/STE ([Lutti *et al.* 2009 & 2012](References)) and 3D-AFI ([Yarnykh *et al.* 2007](References)) types of data acquisition, are more likely to require customization in order to account for local parameters and generate the B1 map output correctly. Many different sequences and protocols are available to generate sur B1 mapping data, and acquisition parameters cannot be retrieved in a consistent way across sequences. As a result, even if metadata are available, the toolbox might not be able to retrieve the required parameters. In that case, as well as when no metadata are available at all, the map creation will rely on default parameters to process the data and a customised B1 mapping default file will be needed. If you are unsure of the rightness of the parameters used to process B1 mapping data, please refer to the history of messages and warnings output in the Matlab command window during processing. In particular, pay attention to messages warning you against not found parameters and the usage of default parameters instead.  
+B1 mapping parameters, especially for the 3D-EPI SE/STE ([Lutti *et al.* 2009 & 2012](References)) and 3D-AFI ([Yarnykh *et al.* 2007](References)) types of data acquisition, are more likely to require customization in order to account for local parameters and generate the B1 map output correctly. Many different sequences and protocols are available to generate such B1 mapping data, and acquisition parameters cannot be retrieved in a consistent way across sequences. As a result, even if metadata are available, the toolbox might not be able to retrieve the required parameters. In that case, as well as when no metadata are available at all, the map creation will rely on default parameters to process the data and a customised B1 mapping default file will be needed. If you are unsure of the rightness of the parameters used to process B1 mapping data, please refer to the history of messages and warnings output in the Matlab command window during processing. In particular, pay attention to messages warning you about "parameters not found" and the usage of default parameters instead.  
 
 To illustrate such case, in this second example, we customize ```config/local/hmri_b1_local_defaults.m``` to match the acquisition parameters corresponding to the 3D-EPI SE/STE B1 mapping protocol used in the [hMRI sample dataset][hMRI-dataset-zip-to-download]. The customized (and commented) [```hmri_b1_local_defaults_example_1.m```](../tree/examples/examples/hmri_b1_local_defaults_example_1.m) has been added to the [```examples```](../tree/examples) branch of the repository.
 
 To run the **B1 customization example**:      
 - Make a fresh copy of the hMRI sample dataset.
-- Delete all the *.json files associated to the B1 and B0 mapping files (in the ... and ... directories respectively). That way, no metadata are available to process B1 mapping data. Default values will be used.
+- Delete all the *.json files associated to the B1 and B0 mapping files (in the ```mfc_seste_b1map_v1e_0004```, ```gre_field_mapping_1acq_rl_0005``` and ```gre_field_mapping_1acq_rl_0006``` directories). That way, no metadata are available to process B1 mapping data. Default values will be used.
 - In the SPM12 batch GUI, select SPM > Tools > hMRI Tools > Create hMRI maps.
-- See the [map creation step-by-step example](MapCreation#tutorial) to fill in the fields for this module.
+- See the [map creation step-by-step example](MapCreation#example) to fill in the fields for this module.
 - In ```B1 bias correction``` > ```Processing parameters```, select ```Customised B1 default file```, then select the customised [```hmri_b1_local_defaults_example_1.m```](../tree/examples/examples/hmri_b1_local_defaults_example_1.m).
 - Save the batch and run the map creation module.
 
