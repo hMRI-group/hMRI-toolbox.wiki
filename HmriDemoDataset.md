@@ -2,7 +2,7 @@
 
 # hMRI demo dataset 
 
-Before using the hMRI toolbox, please read the [README.md](../blob/master/README.md) and [LICENSE](../blob/master/LICENSE) files.
+The hMRI demo dataset...
 
 ## Content    
 
