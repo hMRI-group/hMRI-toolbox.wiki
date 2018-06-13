@@ -113,6 +113,30 @@ See [[Helms *et al.* 2008a](References)] and [[Helms *et al.* 2008b](References)
 
 How are organised the output? What output files shall I expect according to a given acquisition and processing parameter set? Cleanup option...
 
+By default, the estimated quantitative maps are output into a `Results` subdirectory within the folder of the first PD-weighted echo. Alternatively, a user-defined folder for the output of the toolbox can be selected where the `Results` directory will be created. The main estimated qMRI maps are saved in the specified output directory while supplementary files are output in the `Results/Supplementary` subfolder. The basename for all qMRI maps is derived from the first echo of the PD-weighted image series, see below for a brief description. If the data are reprocessed, a new sub-folder is created.
+
+### Example
+*Output files from the Create hMRI maps module using the SE/STE B1 mapping and per-contrast RF sensitivity bias correction.*
+
+- **`Results` directory > Description**    
+    `<firstPDfileName>_MT.[nii|json]` > Estimated magnetization transfer map in p.u.    
+    `<firstPDfileName>\_PD.[nii|json]` & Estimated proton density PD map in p.u.    
+    `<firstPDfileName>\_R1.[nii|json]` & Estimated longitudinal relaxation rate R1 map in s-1    
+    `<firstPDfileName>\_R2s\_OLS.[nii|json]` & Estimated transversal relaxation rate R2* map in s-1 (ESTATICS)    
+
+- **`Results/Supplementary` directory > Description**    
+    hMRI_map_creation_rfsens_params.json > RF sensitivity bias correction parameters (measured sensitivity maps)    
+    hMRI_map_creation_b1map_params.json > B1 transmit map estimation: acquisition and processing parameters    
+    hMRI_map_creation_job_create_maps.json > Create hMRI maps: acquisition and processing parameters    
+    hMRI_map_creation_mpm_params.json > Acquisition and processing parameters used for the current job    
+    hMRI_map_creation_quality_assessment.json > Quality assessement results    
+    `<firstSESTEfileName>_B1map.[nii|json]` > Estimated B1 bias field *f_T* map (p.u.)    
+    `<firstSESTEfileName>_B1ref.[nii|json]` > Anatomical reference for B1 bias field correction    
+    `<firstPDfileName>_MTw_OLSfit_TEzero.[nii|json]` > MTw echoes extrapolated to TE=0    
+    `<firstPDfileName>_PDw_OLSfit_TEzero.[nii|json]` > PDw echoes extrapolated to TE=0    
+    `<firstPDfileName>_R2s.[nii|json]` > Estimated R2* map from simple exponential fit (PDw echoes)    
+    `<firstPDfileName>_T1w_OLSfit_TEzero.[nii|json]` > T1w echoes extrapolated to TE=0    
+
 ## Batch options
 
 Help on batch options is automatically generated from the toolbox config files. The information is collected in the [HELP](HelpScripts#create-maps) section of the wiki.
