@@ -118,18 +118,18 @@ By default, the estimated quantitative maps are output into a `Results` subdirec
 ### Example
 *Output files from the Create hMRI maps module using the SE/STE B1 mapping and per-contrast RF sensitivity bias correction.*
 
-#### `Results` directory > Description      
+#### `Results directory` > Description      
 `<firstPDfileName>_MT.[nii|json]` > Estimated magnetization transfer map in p.u.    
 `<firstPDfileName>\_PD.[nii|json]` > Estimated proton density PD map in p.u.    
 `<firstPDfileName>\_R1.[nii|json]` > Estimated longitudinal relaxation rate R1 map in s-1    
 `<firstPDfileName>\_R2s\_OLS.[nii|json]` > Estimated transversal relaxation rate R2* map in s-1 (ESTATICS)    
 
-#### `Results/Supplementary` directory > Description     
-hMRI_map_creation_rfsens_params.json > RF sensitivity bias correction parameters (measured sensitivity maps)    
-hMRI_map_creation_b1map_params.json > B1 transmit map estimation: acquisition and processing parameters    
-hMRI_map_creation_job_create_maps.json > Create hMRI maps: acquisition and processing parameters    
-hMRI_map_creation_mpm_params.json > Acquisition and processing parameters used for the current job    
-hMRI_map_creation_quality_assessment.json > Quality assessement results    
+#### `Results/Supplementary directory` > Description     
+`hMRI_map_creation_rfsens_params.json` > RF sensitivity bias correction parameters (measured sensitivity maps)    
+`hMRI_map_creation_b1map_params.json` > B1 transmit map estimation: acquisition and processing parameters    
+`hMRI_map_creation_job_create_maps.json` > Create hMRI maps: acquisition and processing parameters    
+`hMRI_map_creation_mpm_params.json` > Acquisition and processing parameters used for the current job    
+`hMRI_map_creation_quality_assessment.json` > Quality assessement results    
 `<firstSESTEfileName>_B1map.[nii|json]` > Estimated B1 bias field *f_T* map (p.u.)    
 `<firstSESTEfileName>_B1ref.[nii|json]` > Anatomical reference for B1 bias field correction    
 `<firstPDfileName>_MTw_OLSfit_TEzero.[nii|json]` > MTw echoes extrapolated to TE=0    
