@@ -14,6 +14,6 @@ The following list is provided as guidelines:
 > First PDw echo > SPM/canonical/avg152PD.nii    
 > First MTw echo > SPM/canonical/avg152PD.nii     
 
-An output directory can be selected by the user to avoid overwriting the original images. In that case, all input images are copied to the ouput directory in a AutoReorient folder before any reorientation is applied. If the input directory is choosen as output directory, original images are reoriented. 
+If no specific output directory is selected, then the original orientation of the images will be overwritten. If an output directory is selected then the images are copied to the ouput directory in a AutoReorient folder before being reoriented, therefore leaving  the original data untouched.
 
 The reoriented images can be collected as dependencies for further processing, either all at once (Dependencies > Grouped) or as individual output images (Dependencies > Individual) which is more convenient to connect the Auto-reorient module to the next Create hMRI maps module.
