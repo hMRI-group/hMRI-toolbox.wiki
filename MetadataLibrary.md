@@ -1,6 +1,6 @@
 ###### [Back to hMRI home page](Home)
 
-# JSON metadata and DICOM to NIFTI conversion 
+# JSON metadata and DICOM to NIfTI conversion 
 
 *Responsible developer: Evelyne Balteau*      
 *Developed as part of the hMRI toolbox, including the following developers: Martina Callaghan, Tobias Leutritz, Antoine Lutti, Siawoosh Mohammadi, Enrico Reimer, Karsten Tabelow, Nikolaus Weiskopf.*
@@ -9,8 +9,8 @@
 
 [Introduction](#introduction)     
 [DICOM headers – ```spm_dicom_header```](#dicom-headers--spm_dicom_header)     
-[DICOM to NIFTI conversion – ```spm_dicom_convert```](#dicom-to-nifti-conversion--spm_dicom_convert)     
-[DICOM to NIFTI conversion – SPM Batch](#dicom-to-nifti-conversion--spm-batch)     
+[DICOM to NIfTI conversion – ```spm_dicom_convert```](#dicom-to-nifti-conversion--spm_dicom_convert)     
+[DICOM to NIfTI conversion – SPM Batch](#dicom-to-nifti-conversion--spm-batch)     
 [The metadata structure](#the-metadata-structure)     
 [How to retrieve specific parameters from the JSON metadata](#how-to-retrieve-specific-parameters-from-the-json-metadata)     
  
@@ -26,8 +26,8 @@ Therefore, DICOM import and JSON metadata handling have been implemented with th
 objectives:
 
 1. retrieving the full DICOM header as a readable and searchable Matlab structure (metadata),
-2. during DICOM to NIFTI conversion, storing the metadata structure as separate JSON file 
-(alongside the NIFTI image file) and/or as extended header into the NIFTI image file,
+2. during DICOM to NIfTI conversion, storing the metadata structure as separate JSON file 
+(alongside the NIfTI image file) and/or as extended header into the NIfTI image file,
 3. handling metadata in order to set, get and search parameters
 
 The use of these tools is described in more detail below and good housekeeping suggestions are provided to make use of the metadata structure to track acquisition and processing steps, including processing parameters, tools and software versions.
@@ -40,9 +40,9 @@ From **SPM12 version r7219** (released 16 November 2017) and in later versions, 
 
 The following scripts are used, unchanged from the SPM12 implementation: ```spm_dicom_header```, ```spm_dicom_headers``` and ```spm_dicom_essentials```.
 
-## DICOM to NIFTI conversion – ```spm_dicom_convert```
+## DICOM to NIfTI conversion – ```spm_dicom_convert```
 
-An additional input argument has been added to ```spm_dicom_convert``` to deal with the new JSON metadata options. If JSON metadata storage is enabled, DICOM header information is stored as a JSON-formatted structure either as a separate JSON file or as extended NIFTI header (or both). If omitted or disabled, the DICOM to NIFTI conversion proceeds using exactly the same implementation as before. The output NIFTI images, extended or not, have a valid NIFTI-1 format compatible with standard NIFTI readers (**MRICron**, **SPM**, **FreeSurfer**, **MRtrix**). Note that in FSL version 5.0.9 and older, the offset defining the size of the NIFTI header (extended or not) is not read, and default (352 bytes) offset is assumed. As a result, NIFTI files containing extended headers are misread in FSL 5.0.9, and separate JSON metadata files are recommended if you plan to process your data with that version. With **FSL 5.0.10**, extended NIFTI files are read properly :).
+An additional input argument has been added to ```spm_dicom_convert``` to deal with the new JSON metadata options. If JSON metadata storage is enabled, DICOM header information is stored as a JSON-formatted structure either as a separate JSON file or as extended NIfTI header (or both). If omitted or disabled, the DICOM to NIfTI conversion proceeds using exactly the same implementation as before. The output NIfTI images, extended or not, have a valid NIfTI-1 format compatible with standard NIfTI readers (**MRICron**, **SPM**, **FreeSurfer**, **MRtrix**). Note that in FSL version 5.0.9 and older, the offset defining the size of the NIfTI header (extended or not) is not read, and default (352 bytes) offset is assumed. As a result, NIfTI files containing extended headers are misread in FSL 5.0.9, and separate JSON metadata files are recommended if you plan to process your data with that version. With **FSL 5.0.10**, extended NIfTI files are read properly :).
 
 ### Usage and examples  - [hMRI toolbox]
 
@@ -69,12 +69,12 @@ files_converted = spm_dicom_convert(hdr,'all','flat','nii',outpth);
 % for conversion with creation of a separate JSON metadata file: 
 json = struct('extended',false,'separate',true); 
 files_converted = spm_dicom_convert(hdr,'all','flat','nii',outpth,json); 
-% for conversion with insertion of the JSON metadata as NIFTI 
+% for conversion with insertion of the JSON metadata as NIfTI 
 % extended header: 
 json = struct('extended',true,'separate',false); 
 files_converted = spm_dicom_convert(hdr,'all','flat','nii',outpth,json); 
 % metadata can be stored simultaneously as a separate JSON file and 
-% extended NIFTI header: 
+% extended NIfTI header: 
 json = struct('extended',true,'separate',true); 
 files_converted = spm_dicom_convert(hdr,'all','flat','nii',outpth,json); 
 ```
@@ -107,7 +107,7 @@ files_converted = spm_dicom_convert(hdr,'all','flat','nii',outpth,meta);
 
 ###### [Back to top](#json-metadata-and-dicom-to-nifti-conversion)
 
-## DICOM to NIFTI conversion – SPM Batch
+## DICOM to NIfTI conversion – SPM Batch
 
 The above modifications have been reflected in the SPM Batch GUI (Batch > SPM > Tools > DICOM Import, or directly from the DICOM Import button) by adding the following option: 
 
@@ -131,22 +131,22 @@ One of the following options must be selected:
 **FORMAT OF THE METADATA STRUCTURE**
 
 - Metadata are stored as simple Matlab structures – hence quite flexible and modular.      
-- The Matlab structure is converted into JSON (a text format transcription of the Matlab structure) to be stored in the NIFTI header or as a separate JSON file.     
-- The JSON transcription is easily readable and searchable by opening the NIFTI or JSON file with a text editor.    
+- The Matlab structure is converted into JSON (a text format transcription of the Matlab structure) to be stored in the NIfTI header or as a separate JSON file.     
+- The JSON transcription is easily readable and searchable by opening the NIfTI or JSON file with a text editor.    
 - JSON string <> Matlab structure conversion easily done using ```spm_jsonread/write```.   
-- NIFTI files with extended headers can be read without any trouble with SPM and MRIcron (existing bug with FSL though).
+- NIfTI files with extended headers can be read without any trouble with SPM and MRIcron (existing bug with FSL though).
 
 **CONTENT AND STRUCTURE OF THE METADATA**
 
 The structure of the metadata is divided into the following two main fields: 
 
-- **Acquisition parameters** (```hdr.acqpar```): this field contains the original DICOM header. It is created during DICOM to NIFTI conversion and may be dropped if the processed image relies on several input images (e.g. when creating a map from mtflash and b1mapping acquisitions). Note that the patient name, date of birth and DICOM file name (often containing the patient name) fields do not appear in the metadata, while patient age (in years), sex, size and weight are kept. Confidentiality is not guaranteed though, since confidential data may have been encoded in other fields. 
+- **Acquisition parameters** (```hdr.acqpar```): this field contains the original DICOM header. It is created during DICOM to NIfTI conversion and may be dropped if the processed image relies on several input images (e.g. when creating a map from mtflash and b1mapping acquisitions). Note that the patient name, date of birth and DICOM file name (often containing the patient name) fields do not appear in the metadata, while patient age (in years), sex, size and weight are kept. Confidentiality is not guaranteed though, since confidential data may have been encoded in other fields. 
 
 - **History** (```hdr.history```): is a nested structure containing    
 
   - ```procstep```: a structure describing the current processing step and containing    
 
-    - ```descrip```: a brief description of the processing applied (e.g. DICOM to NIFTI conversion, realign, create map, …)    
+    - ```descrip```: a brief description of the processing applied (e.g. DICOM to NIfTI conversion, realign, create map, …)    
     - ```version```: version number of the processing applied (traceability!)     
     - ```procpar```: processing parameters (relevant parameters used to process the data – e.g. for fieldmap-based EPI undistortion: EPI readout duration, TEs of the field mapping acquisition, ...). Basically all the parameters included into the matlab batch "job" except for the input images. 
 
@@ -164,12 +164,12 @@ The structure of the metadata is divided into the following two main fields:
 
 ## Metadata handling
 
-The JSON transcription of the Matlab structure is easily readable and searchable by opening the extended NIFTI or separate JSON file with a text editor. Furthermore, metadata set, get and search tools have been implemented. These tools have been added into the ```spm12/metadata```directory. Type ```help <function>``` in Matlab for detailed syntax and help. 
+The JSON transcription of the Matlab structure is easily readable and searchable by opening the extended NIfTI or separate JSON file with a text editor. Furthermore, metadata set, get and search tools have been implemented. These tools have been added into the ```spm12/metadata```directory. Type ```help <function>``` in Matlab for detailed syntax and help. 
 
 Here is the list of most useful scripts and their summary descriptions:
 
 - [```get_metadata```]: returns the Matlab structure described above.
-- [```set_metadata```]: to write (insert, modify, overwrite) metadata in JSON files and extended NIFTI headers. In general, metadata are initialized during the DICOM to NIFTI conversion and further modified as the processing progresses. See also [```init_output_metadata_structure```].
+- [```set_metadata```]: to write (insert, modify, overwrite) metadata in JSON files and extended NIfTI headers. In general, metadata are initialized during the DICOM to NIfTI conversion and further modified as the processing progresses. See also [```init_output_metadata_structure```].
 - [```init_output_metadata_structure```]: to create a metadata structure to be used for newly created output images.
 - [```get_metadata_val```]: returns pairs of structure fields and values agreeing with search criteria.
 - [```find_field_name```]: recursively searches a Matlab structure for a specific field name according to search criteria. *Can be applied to any Matlab structure - not only the hMRI metadata!*
@@ -183,13 +183,13 @@ Here is the list of most useful scripts and their summary descriptions:
 [```find_field_name```]: ../blob/master/spm12/metadata/find_field_name.m
 
 **EXAMPLE 1**: modify existing metadata     
-*NB: a very basic example (NIFTI file with extended header, no JSON file associated), not the most common usage of ```set_metadata```, but should help getting familiar with handling the metadata...*
+*NB: a very basic example (NIfTI file with extended header, no JSON file associated), not the most common usage of ```set_metadata```, but should help getting familiar with handling the metadata...*
 ```matlab 
 % select nii file with extended header 
 niifile = spm_select(1,'^*.nii'); 
 % read the extended header 
 hdr = get_metadata(niifile);
-% define json format (since working with NIFTI file, we can choose 
+% define json format (since working with NIfTI file, we can choose 
 % to limit set_metadata to updating the extended header without 
 % caring about updating the JSON file associated). 
 json = struct('extended',true,'separate',false,'overwrite',true);
@@ -207,7 +207,7 @@ set_metadata(niifile, modif_hdr, json);
 ```
 
 **EXAMPLE 2**: save a newly computed R1 map with extended header      
-*NB: for the example, we simply read an existing NIFTI volume and copy it into another NIFTI file to which we add an extended header.* 
+*NB: for the example, we simply read an existing NIfTI volume and copy it into another NIfTI file to which we add an extended header.* 
 ```matlab
 % Select nifti file to copy 
 P = spm_select(1,'^*.nii'); 
@@ -222,7 +222,7 @@ N.mat  = V.mat;
 N.mat0 = V.mat; 
 N.mat_intent  = 'Scanner'; 
 N.mat0_intent = 'Scanner'; 
-N.descrip = 'test creating a new NIFTI file with extended JSON header'; 
+N.descrip = 'test creating a new NIfTI file with extended JSON header'; 
 create(N); 
 % write the data N.dat(:,:,:) = Y;    
 % create a new structure for the extended header 
@@ -242,9 +242,9 @@ else
 end 
 outhdr.history.output.imtype = 'R1 map';
 outhdr.history.output.units = '1/sec'; 
-% Write the metadata as both extended NIFTI header and separate JSON file 
+% Write the metadata as both extended NIfTI header and separate JSON file 
 % NB: if no json structure provided, set_metadata will check for existing 
-% JSON and NIFTI files and update the existing ones. 
+% JSON and NIfTI files and update the existing ones. 
 json = struct('extended',true,'separate',true,'overwrite',true); 
 set_metadata('R1map.nii', outhdr, json);
 ```
@@ -408,7 +408,7 @@ The recursive search of the field names of the Matlab structure follows simple p
 
 In EXAMPLES 1 & 2, we search for any field containing “diff” because we want to identify potential diffusion parameters. The search is performed on a DWI image and on a t1-mprage image.
 
-**EXAMPLE 1** – search in an (extended) NIFTI file containing a t1-mprage image: 
+**EXAMPLE 1** – search in an (extended) NIfTI file containing a t1-mprage image: 
 ```matlab
 [parVal, parFieldNam] = get_metadata_val('t1mprage.nii','diff'); 
 ```
@@ -421,7 +421,7 @@ parFieldNam =
 ```
 A single field name is found containing “diff” and its value is a structure, with a single field ulMode and value 1. 
 
-**EXAMPLE 2** – search an (extended) NIFTI file containing a DWI image: 
+**EXAMPLE 2** – search an (extended) NIfTI file containing a DWI image: 
 ```matlab
 [parVal, parFieldNam] = get_metadata_val('dwi.nii','diff'); 
 ```
