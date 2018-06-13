@@ -30,35 +30,35 @@ For details of the implemented methods we refer the reader to the respective ori
 
 1. **3D_EPI**
             
-    > *EPI spin-echo (SE)/stimulated-echo (STE) method ([Lutti2010](References), [Lutti2012](References)).*     
-    > All consecutive pairs of SE/STE images corresponding to the different flip angle nominal values of the SE/STE RF pulses must be loaded as **B1 input**. B0 field mapping images must also be provided for the correction of distortions in the EPI images. Both magnitude images and the pre-subtracted phase image must be selected, in that order, as **B0 input**.
+    *EPI spin-echo (SE)/stimulated-echo (STE) method ([Lutti2010](References), [Lutti2012](References)).*     
+    All consecutive pairs of SE/STE images corresponding to the different flip angle nominal values of the SE/STE RF pulses must be loaded as **B1 input**. B0 field mapping images must also be provided for the correction of distortions in the EPI images. Both magnitude images and the pre-subtracted phase image must be selected, in that order, as **B0 input**.
 
 2. **3D_AFI**
     
-    > *Actual Flip Angle Imaging (AFI) method ([Yarnykh2007](References)).*     
-    > A pair of magnitude images acquired with two different repetition times (TR) must be loaded as **B1 input**. The hMRI-toolbox then calculates the B1 transmit bias field map as described in [Yarnykh2007](References). 
+    *Actual Flip Angle Imaging (AFI) method ([Yarnykh2007](References)).*     
+    A pair of magnitude images acquired with two different repetition times (TR) must be loaded as **B1 input**. The hMRI-toolbox then calculates the B1 transmit bias field map as described in [Yarnykh2007](References). 
 
 3. **tfl_b1_map**
 
-    > *TFL B1 mapping ([Chung2010](References)).*    
-    > For this method, the batch interface requires a pair of images (one anatomical image and one flip angle map, in that order) from a service sequence by Siemens (version available from VE11 on) based on a turbo flash (TFL) sequence with and without a pre-saturation pulse ([Chung2010](References)). The flip angle map used as input contains the measured flip angle multiplied by 10. After rescaling (p.u.) and smoothing, the output *f_T(x)* map is ready to be used for B1 transmit bias correction.
+    *TFL B1 mapping ([Chung2010](References)).*    
+    For this method, the batch interface requires a pair of images (one anatomical image and one flip angle map, in that order) from a service sequence by Siemens (version available from VE11 on) based on a turbo flash (TFL) sequence with and without a pre-saturation pulse ([Chung2010](References)). The flip angle map used as input contains the measured flip angle multiplied by 10. After rescaling (p.u.) and smoothing, the output *f_T(x)* map is ready to be used for B1 transmit bias correction.
 
 4. **rf_map**
 
-    > The batch interface requires a pair of images (one anatomical image and one pre-processed B1 map, in that order) from a service sequence by Siemens (Erlangen, Germany) based on the acquisition of a spin-echo/stimulated echo as used for method 3D_EPI above ([Lutti2010](References), [Lutti2012](References)). Rescaling of the input B1 map (a.u.) is applied to generate a *f_T* map (p.u.) suitable for B1 transmit bias correction. 
+    The batch interface requires a pair of images (one anatomical image and one pre-processed B1 map, in that order) from a service sequence by Siemens (Erlangen, Germany) based on the acquisition of a spin-echo/stimulated echo as used for method 3D_EPI above ([Lutti2010](References), [Lutti2012](References)). Rescaling of the input B1 map (a.u.) is applied to generate a *f_T* map (p.u.) suitable for B1 transmit bias correction. 
 
 5. **pre-processed B1**
    
-    > Any B1 transmit bias field map precalculated using one of the above methods or another method can be used as pre-processed **B1 input**. The user must select one anatomical reference (for coregistration) and one B1 map (in p.u.), in that order. The anatomical reference is typically a magnitude image from the B1 mapping dataset, and must be in the same space as the B1 transmit bias field map.
+    Any B1 transmit bias field map precalculated using one of the above methods or another method can be used as pre-processed **B1 input**. The user must select one anatomical reference (for coregistration) and one B1 map (in p.u.), in that order. The anatomical reference is typically a magnitude image from the B1 mapping dataset, and must be in the same space as the B1 transmit bias field map.
 
 6. **UNICORT**
 
-    > *Data driven estimation of the B1 transmit bias field map using the UNICORT approach ([Weiskopf2011](References)).*    
-    > If none of the above mentioned methods applies because no appropriate B1 transmit bias field mapping data were acquired, the UNICORT option is recommended to remove the transmit field bias in the R1 map and estimate the B1 transmit bias field map from the qMRI data. UNICORT parameters may need tuning to the specific RF transmit coil used as it was developed and optimised for Siemens Trio.
+    *Data driven estimation of the B1 transmit bias field map using the UNICORT approach ([Weiskopf2011](References)).*    
+    If none of the above mentioned methods applies because no appropriate B1 transmit bias field mapping data were acquired, the UNICORT option is recommended to remove the transmit field bias in the R1 map and estimate the B1 transmit bias field map from the qMRI data. UNICORT parameters may need tuning to the specific RF transmit coil used as it was developed and optimised for Siemens Trio.
 
 7. **no_B1_correction**
 
-    > With this option, no correction for transmit inhomogeneities is applied, i.e., *f_T = 1*.
+    With this option, no correction for transmit inhomogeneities is applied, i.e., *f_T = 1*.
 
 For each B1 mapping protocol (1-4), one `*_B1map` (in p.u.) and one `*\B1ref` (for anatomical reference) files are created 
 and saved in the `Results/Supplementary` directory. The output images are associated with JSON metadata including 
@@ -69,7 +69,29 @@ Except for UNICORT, where the B1 transmit bias field directly derived from the q
 
 ## RF sensitivity bias correction
 
-Normalisation of the intensity across the brain, correcting for coil sensitivity effects, based on acquisition of separate body coil and head coil sensitivity maps.
+Four options are available to address RF sensitivity bias within the `Create hMRI maps` module: (1) no correction, (2) Unified Segmentation (US), (3) use one measured RF sensitivity map, (4) use three measured RF sensitivity maps, one per contrast. While options (2) and (3) assume that the sensitivity profile is consistent between contrasts (i.e. small inter-contrast subject movement), option (4) accounts for inter-contrast variation in RF sensitivity profile due to larger subject motion ([Papp2016](References)). Measured RF sensitivity maps methods (options 3,4) are preferred over data-driven US methods (option 2) for bias correction. The option of using no RF sensitivity bias correction (option 1) is not recommended. 
+
+### Receive field sensitivity measurements.
+
+Since the receive field sensitivity of the body coil is assumed to be flat over the spatial extent of the head, if the same anatomy is imaged with the head coil and the body coil sequentially, using the same acquisition parameters and 
+assuming no motion, then the ratio of these two scans is the net head coil receive sensitivity field *f_R* divided by a constant.
+
+If receive field sensitivity measurements are available for each imaging contrast (one receive sensitivity field acquired either before or after each of the PDw, T1w and MTw contrasts), inter-scan variation of the sensitivity 
+modulation can be accounted for and used to optimally correct for the combined inter-scan motion and sensitivity modulation effects in the quantitative maps ([Papp2016](References)). Therefore the implemented RF sensitivity correction method (`Per contrast` option) combines the correction for motion-related relative receive sensitivity variations with rigid body realignment. 
+
+The low resolution measurements from the head and body coils (in this order) for each T1w, PDw and MTw acquistion
+are expected as inputs to the RF sensitivity bias correction. A receive field sensitivity map is calculated for each contrast, and applied to the corresponding contrast to correct for any coil sensitivity driven signal intensity modulation.
+
+If RF sensitivity measurements are missing for some of the contrasts, or if only one single measurement is available,
+the same RF sensitivity bias correction can still be applied to all contrasts by chosing the corresponding `Single` option in the GUI. Only one pair of head coil and body coil images is required. Receiver field inhomogeneities will be corrected for although not accounting for inter-scan motion.
+
+Note that the measured RF sensitivity maps will still suffer from residual variations associated with the 
+field-inhomogeneities of the body coil. 
+
+### Data driven receive field estimation.
+
+If no receive field sensitivity map has been acquired, the `Unified Segmentation` option can be selected in the GUI.
+The receive field bias is then estimated from the calculated $A$ map using the Unified Segmentation approach ([Ashburner2005](References)). Accurate bias field estimation requires the use of a brain mask combining the white and grey matter probability maps. The latter are derived by segmentation of the calculated MT map (because of its higher contrast in the basal ganglia ([Helms2009](References)) or alternatively (if no MTw images are available), by segmentation of the calculated R1 map. The method may require tuning for the specific head RF receive coil and its sensitivity profile.
  
 ## Imperfect RF spoiling correction
 
