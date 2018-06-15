@@ -8,8 +8,7 @@
 [B1+ BIAS](#b1-transmit-bias-correction)     
 [RF SENSITIVITY BIAS](#rf-sensitivity-bias-correction)      
 [R2* ESTIMATION](#r2-estimation)     
-[A MAPS AND PD CALCULATION](#a-maps-and-pd-calculation)     
-[R1 and MT MAPS](#r1-and-mt-maps)     
+[THE MPM MODEL](#the-MPM-model-to-estimate-pd-r1--mt-maps)     
 [OUTPUT FILES](#output-files)       
 [BATCH OPTIONS](#batch-options)   
 [SETTING UP LOCAL DEFAULTS](#setting-up-local-defaults)   
@@ -99,15 +98,12 @@ Corrects for residual transverse magnetization coherences that remain despite RF
 
 ## R2* estimation
 
-Ordinary least square (OLS) fit of R2* estimated from all echoes from all three contrasts instead of the PD-weighted image only. This increases the SNR in R2* maps. It is noted that it potentially mixes in additional MT and T1 contrast, as discussed in [[Weiskopf *et al.* 2014](References)].
+The ESTATICS model was introduced in [Weiskopf *et al.* 2014](References) for efficiently estimating the effective transverse relaxation rate R2* from an MPM acquisition protocol, where the exponential signal decay with the echo time is identical for T1w, PDw and MTw acquisitions. The ESTATICS R2* estimate has a higher SNR than the basic R2* estimate (derived from the PDw echoes only).
 
-## A maps and PD calculation
+## The MPM model to estimate PD, R1 & MT maps
 
-Methods used...
-     
-## R1 and MT maps
-
-See [[Helms *et al.* 2008a](References)] and [[Helms *et al.* 2008b](References)].
+*Work in progress...*        
+See [[Helms *et al.* 2008a](References)] and [[Helms *et al.* 2008b](References)]...
 
 ## Output files
 
