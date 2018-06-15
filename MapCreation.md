@@ -115,7 +115,7 @@ How are organised the output? What output files shall I expect according to a gi
 
 By default, the estimated quantitative maps are output into a `Results` subdirectory within the folder of the first PD-weighted echo. Alternatively, a user-defined folder for the output of the toolbox can be selected where the `Results` directory will be created. The main estimated qMRI maps are saved in the specified output directory while supplementary files are output in the `Results/Supplementary` subfolder. The basename for all qMRI maps is derived from the first echo of the PD-weighted image series, see below for a brief description. If the data are reprocessed, a new sub-folder is created.
 
-### Example
+### Example of outputs from the *Create hMRI maps* module
 *Output files from the Create hMRI maps module using the SE/STE B1 mapping and per-contrast RF sensitivity bias correction.*
 
 #### `Results directory` > Description      
