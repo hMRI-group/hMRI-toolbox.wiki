@@ -111,9 +111,18 @@ See [[Helms *et al.* 2008a](References)] and [[Helms *et al.* 2008b](References)
 
 ## Output files
 
-How are organised the output? What output files shall I expect according to a given acquisition and processing parameter set? Cleanup option...
-
 By default, the estimated quantitative maps are output into a `Results` subdirectory within the folder of the first PD-weighted echo. Alternatively, a user-defined folder for the output of the toolbox can be selected where the `Results` directory will be created. The main estimated qMRI maps are saved in the specified output directory while supplementary files are output in the `Results/Supplementary` subfolder. The basename for all qMRI maps is derived from the first echo of the PD-weighted image series, see below for a brief description. If the data are reprocessed, a new sub-folder is created.
+
+### Cleanup options and temporary directories
+
+During data processing, many files are created that are of no interest for the end-user. Only maps, images and log files of interest for further statistical analysis and quality control are stored in the `Results` directory and subdirectory. The temporary files can be of great value for piloting and debugging purposes though. They're convenient if one desires have a closer look at the intermediate processing steps to e.g. spot the origin of an artefact.
+
+The temporary folders are created at the same location as the `Results` directory. They include:    
+- RFsensCalc: to process [(measured) RF sensitivity data](#receive-field-sensitivity-measurements) and apply [RF sensitivity bias correction](#rf-sensitivity-bias-correction) to the original images.
+- B1mapCalc: to process B1 mapping data for [B1 transmit bias correction](#b1-transmit-bias-correction).
+- MPMCalc: to generate the quantitative maps R1, R2*, PD and MT (or part of them, depending in the input).
+
+The default parameter `hmri_def.cleanup` can be [customized](DefaultsAndCustomization#examples). By default, it is set to `false`. All temporary directories will be deleted when the *Create hMRI maps* module has completed (recommended to save disk space). *Reminder for [toolbox customization](DefaultsAndCustomization): never modify the defaults files located at the root of the `config` directory. Instead, use one of the template defaults files from `config/local' and save it under a meaningful name.* 
 
 ### Example of outputs from the *Create hMRI maps* module
 *Output files from the Create hMRI maps module using the SE/STE B1 mapping and per-contrast RF sensitivity bias correction.*
@@ -139,11 +148,11 @@ By default, the estimated quantitative maps are output into a `Results` subdirec
 
 ## Batch options
 
-Help on batch options is automatically generated from the toolbox config files. The information is collected in the [HELP](HelpScripts#create-maps) section of the wiki.
+Help on batch options is automatically generated from the toolbox config files. The information is collected in the [HELP](HelpScripts#create-hmri-maps) section of the wiki.
 
 ## Setting up local defaults
 
-Since acquisition parameters as well as processing parameters can be site- and scanner-dependent, the defaults must be customizable. This topic is extensively described in section ["Default parameters and customization of the toolbox"](https://github.molgen.mpg.de/hMRI-group/Toolbox/wiki/DefaultsAndCustomization). 
+Since acquisition parameters as well as processing parameters can be site- and scanner-dependent, the defaults must be customizable. This topic is extensively described in section ["Default parameters and customization of the toolbox"](DefaultsAndCustomization). 
 
 ## Example
 
