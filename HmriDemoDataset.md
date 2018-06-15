@@ -19,23 +19,23 @@ The dataset can be downloaded as a [ZIP archive]() *(soon available)*.
 The ZIP archive contains the following data:
 
 - `mfc_seste_b1map_v1e_0004`**: B1 mapping data (3D EPI SE/SESTE protocol)
-- `gre_field_mapping_1acq_rl_0005`: B0 mapping data (2 magnitude images with different echo times) 
+- `gre_field_mapping_1acq_rl_0005`: B0 mapping data (2 magnitude images with different TE) 
 - `gre_field_mapping_1acq_rl_0006`: B0 mapping data (presubtracted phase image)
-- `mfc_smaps_v1a_Array_0007`: RF sensitivity mapping data (acquired with the 64 channel head coil)
-- `mfc_smaps_v1a_QBC_0008`: RF sensitivity mapping data (acquired with the body coil) 
-- `pdw_mfc_3dflash_v1i_R4_0009`: RF spoiled gradient echo acquisition with PD-weighting (8 echoes)
+- `mfc_smaps_v1a_Array_0007`: RF sensitivity mapping data (64 channel head coil)
+- `mfc_smaps_v1a_QBC_0008`: RF sensitivity mapping data (body coil) 
+- `pdw_mfc_3dflash_v1i_R4_0009`: 8 echoes with PD-weighting
 
 *Large yaw rotation of the volunteer's head (i.e. about the z-axis) within the confines of the 64 channel coil.*
 
-- `mfc_smaps_v1a_Array_0010`: RF sensitivity mapping data (acquired with the 64 channel head coil)
-- `mfc_smaps_v1a_QBC_0011`: RF sensitivity mapping data (acquired with the body coil) 
-- `mtw_mfc_3dflash_v1i_R4_0012`: RF spoiled gradient echo acquisition with MT-weighting (6 echoes)
+- `mfc_smaps_v1a_Array_0010`: RF sensitivity mapping data (64 channel head coil)
+- `mfc_smaps_v1a_QBC_0011`: RF sensitivity mapping data (body coil) 
+- `mtw_mfc_3dflash_v1i_R4_0012`: 6 echoes with MT-weighting
 
 *Back to initial (straight) position.* 
 
-- `mfc_smaps_v1a_Array_0013`: RF sensitivity mapping data (acquired with the 64 channel head coil)
-- `mfc_smaps_v1a_QBC_0014`: RF sensitivity mapping data (acquired with the body coil) 
-- `t1w_mfc_3dflash_v1i_R4_0015`: RF spoiled gradient echo acquisition with T1-weighting (8 echoes)
+- `mfc_smaps_v1a_Array_0013`: RF sensitivity mapping data (64 channel head coil)
+- `mfc_smaps_v1a_QBC_0014`: RF sensitivity mapping data (body coil) 
+- `t1w_mfc_3dflash_v1i_R4_0015`: 8 echoes with T1-weighting
 
 The full protocol is available and can be downloaded as a [PDF printout]() *(soon available)*.
 
