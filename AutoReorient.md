@@ -2,7 +2,7 @@
 
 # Auto-Reorient
 
-The reorientation of the images towards the MNI space is a standard step in neuroimage processing. It increases the consistency in individual head positions prior to normalisation, and often is a prerequisite for successful segmentation. The Uniﬁed Segmentation [[Ashburner and Friston 2005](References)] process is indeed rather sensitive to the initial orientation of the image. Auto-reorient provides you with a simple tool for reorientation of all images prior to any further processing including multiparameter map calculation. 
+The reorientation of the images towards the MNI space is a standard step in neuroimage processing. It increases the consistency in individual head positions prior to normalisation, and often is a prerequisite for successful segmentation. The Uniﬁed Segmentation ([Ashburner and Friston 2005](References)) process is indeed rather sensitive to the initial orientation of the image. Auto-reorient provides you with a simple tool for reorientation of all images prior to any further processing including multiparameter map calculation. 
 
 Reorientation is based on rigid-body coregistration of a reference image to the MNI space (i.e. mainly set the AC location and correct for head rotation) and application of the coregistration matrix to all images acquired during the same session (speciﬁed as "other images"). The code makes use of spm affreg and templates available in SPM12. 
 
