@@ -314,7 +314,7 @@ Below are provided examples illustrating how the toolbox can be customized, conc
 
 Global parameters, generally used across all the toolbox modules, allow you to select specific processing parameters and options. In general, standard default parameters are considered a reference and do not require any modification for the toolbox to run properly. 
 
-In the following example, we show how some parameters from ```config/local/hmri_local_defaults.m``` can be customized and used during processing. The customized (and commented) [```hmri_local_default_example_1.m```](../blob/master/examples/hmri_local_default_example_1.m) has been added to the [```hMRI/examples```](../blob/master/examples) directory.
+In the following example, we show how some parameters from ```config/local/hmri_local_defaults.m``` can be customized and used during processing. The customized (and commented) [```hmri_local_default_example_1.m```](../tree/master/examples/hmri_local_default_example_1.m) has been added to the [```hMRI/examples```](../blob/master/examples) directory.
 
 The parameters in the example file can be modified and tried out together or separately. Comments in the example file will guide you to chose and compare the effect of various parameters. The following steps describe how to make the customized default values effective.
 
