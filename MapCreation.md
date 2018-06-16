@@ -7,7 +7,7 @@
 [INTRODUCTION](#introduction)    
 [B1+ BIAS](#b1-transmit-bias-correction)     
 [RF SENSITIVITY BIAS](#rf-sensitivity-bias-correction)      
-[R2* ESTIMATION](#r2-estimation)     
+[R2* ESTIMATION](#the-mpm-model-to-estimate-pd-r1--mt-maps)     
 [THE MPM MODEL](#the-mpm-model-to-estimate-pd-r1--mt-maps)     
 [OUTPUT FILES](#output-files)       
 [BATCH OPTIONS](#batch-options)   
@@ -96,27 +96,17 @@ The receive field bias is then estimated from the calculated $A$ map using the U
 
 Corrects for residual transverse magnetization coherences that remain despite RF spoiling and result in deviations from the Ernst equation (ideal expected signal in a FLASH acquisition). Only a small subset of experimental parameters have been used and RF spoiling correction can only be applied if these correction factors are defined specifically for the acquisition protocol used. See [[Preibisch and Deichmann 2009](References)].
 
-## R2* estimation
-
-The ESTATICS model was introduced in [Weiskopf *et al.* 2014](References) for efficiently estimating the effective transverse relaxation rate R2* from an MPM acquisition protocol, where the exponential signal decay with the echo time is identical for T1w, PDw and MTw acquisitions. The ESTATICS R2* estimate has a higher SNR than the basic R2* estimate (derived from the PDw echoes only).
-
-## The MPM model to estimate PD, R1 & MT maps
-
-*Work in progress...*   
+## The MPM model to estimate R2*, PD, R1 & MT maps
 
 The signal from the multi-echo PDw, T1w and MTw echoes can be described by the Ernst equation ([Ernst1966](References), [Helms2008](References), [Helms2008a](References)). 
-The effective transverse relaxation rate R2* can be derived from the TE dependence of the signal. 
-The unified description of the multi-echo data from all three contrasts into a single 
-signal model, denoted as ESTATICS [Weiskopf2014](References), provides a more robust estimation of  
-R2* with a higher signal-to-noise ratio. Using approximations of the signal 
-equations for small repetition time TR and small flip angle, the longitudinal relaxation 
-rate R1, the A* map (proportional to the proton density PD) and the magnetisation 
-transfer MT can be estimated. At this point, the generated maps are biased 
-by B1 transmit *f_T* and receive *f_R* field inhomogeneities. 
-This toolbox provides flexible correction methods for these bias fields based on specific B1 transmit and receive fields measurements or image processing methods. While *f_T* influences the local apparent flip angle and hence all three (R1, PD, MT) maps, the RF sensitivity bias field *f_R* only influences the PD map. The toolbox can also 
-handle the situation where only a subset of data is available. 
-For example, R2*, R1 and PD can still be estimated when no MTw echoes are available, 
-and R2* alone can be estimated when no MTw nor T1w echoes are available (single multi-echo PDw data).
+
+The effective transverse relaxation rate R2* can be derived from the TE dependence of the signal. The unified description of the multi-echo data from all three contrasts into a single signal model, denoted as ESTATICS [Weiskopf2014](References), provides a more robust estimation of R2* with a higher signal-to-noise ratio. 
+
+Using approximations of the signal equations for small repetition time TR and small flip angle, the longitudinal relaxation rate R1, the A* map (proportional to the proton density PD) and the magnetisation transfer MT can be estimated. 
+
+At this point, the generated maps are biased by B1 transmit *f_T* and receive *f_R* field inhomogeneities. The toolbox provides flexible correction methods for these bias fields based on specific B1 transmit and receive fields measurements or image processing methods. While *f_T* influences the local apparent flip angle and hence all three (R1, PD, MT) maps, the RF sensitivity bias field *f_R* only influences the PD map. 
+
+The toolbox can also handle the situation where only a subset of data is available. For example, R2*, R1 and PD can still be estimated when no MTw echoes are available, and R2* alone can be estimated when no MTw nor T1w echoes are available (single multi-echo PDw data).
 
 ## Output files
 
