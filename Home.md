@@ -35,6 +35,9 @@ Spatial and statistical processing of the quantitative and semi-quantitative map
 Description of the default acquisition and processing parameters provided with the toolbox, 
 how to customise them and when!
 
+**[DEBUG TIPS & TRICKS](DebugMetadataAndLogFiles)**      
+Guidelines and good practices to make sure your data are processed as expected, with the help of information stored in the metadata associated to the images & maps and in the parameters and messages log files. 
+
 **[DEMO DATASET](HmriDemoDataset)**     
 A demo dataset is available for download and used in the tutorial and examples.
 
