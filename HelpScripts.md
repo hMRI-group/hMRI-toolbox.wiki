@@ -2,7 +2,9 @@
 
 # Help
 
-On top of this Wiki, help information can be found in the Help section of each matlab script (or by typing ```help <function>``` in Matlab) and in the SPM Batch GUI in the Help box at the bottom of the Batch window. Both sources are collected here for convenience.
+On top of this Wiki, help information can be found in the Help section of each matlab script (or by typing ```help <function>``` in Matlab) and in the SPM Batch GUI in the Help box at the bottom of the Batch window. Both sources are collected here for convenience. 
+
+*NOTE: the information below can already give you an overview of the toolbox but needs to be updated - version November 2017! Refer to the help available directly in the scripts and Batch GUI.*
 
 ## Content
 
