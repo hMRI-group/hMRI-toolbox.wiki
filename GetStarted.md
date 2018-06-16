@@ -8,7 +8,7 @@ Before using the hMRI toolbox, please read the [README.md](../blob/master/README
 
 [SOFTWARE REQUIREMENTS](#software-requirements)     
 [INSTALL THE TOOLBOX](#install-the-toolbox)     
-[DOWNLOAD DATASET & PROTOCOL EXAMPLES](#download-dataset--protocol-examples)
+[DOWNLOAD DATASET & PROTOCOL EXAMPLES](#download-dataset--protocol-examples)      
 [TUTORIAL](#tutorial)     
 [KNOWN ISSUES](#known-issues)     
  
