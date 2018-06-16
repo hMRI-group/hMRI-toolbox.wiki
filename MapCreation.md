@@ -102,8 +102,21 @@ The ESTATICS model was introduced in [Weiskopf *et al.* 2014](References) for ef
 
 ## The MPM model to estimate PD, R1 & MT maps
 
-*Work in progress...*        
-See [[Helms *et al.* 2008a](References)] and [[Helms *et al.* 2008b](References)]...
+*Work in progress...*   
+
+The signal from the multi-echo PDw, T1w and MTw echoes can be described by the Ernst equation ([Ernst1966](References), [Helms2008](References), [Helms2008a](References)). 
+The effective transverse relaxation rate R2* can be derived from the TE dependence of the signal. 
+The unified description of the multi-echo data from all three contrasts into a single 
+signal model, denoted as ESTATICS [Weiskopf2014](References), provides a more robust estimation of  
+R2* with a higher signal-to-noise ratio. Using approximations of the signal 
+equations for small repetition time TR and small flip angle, the longitudinal relaxation 
+rate R1, the A* map (proportional to the proton density PD) and the magnetisation 
+transfer MT can be estimated. At this point, the generated maps are biased 
+by B1 transmit *f_T* and receive *f_R* field inhomogeneities. 
+This toolbox provides flexible correction methods for these bias fields based on specific B1 transmit and receive fields measurements or image processing methods. While *f_T* influences the local apparent flip angle and hence all three (R1, PD, MT) maps, the RF sensitivity bias field *f_R* only influences the PD map. The toolbox can also 
+handle the situation where only a subset of data is available. 
+For example, R2*, R1 and PD can still be estimated when no MTw echoes are available, 
+and R2* alone can be estimated when no MTw nor T1w echoes are available (single multi-echo PDw data).
 
 ## Output files
 
