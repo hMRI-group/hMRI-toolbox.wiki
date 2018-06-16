@@ -1,6 +1,6 @@
 ###### [Back to hMRI home page](Home)
 
-# Processing
+# Spatial processing for quantitative maps
 
 ## Content
     
@@ -14,11 +14,13 @@
 
 ## Introduction
 
+The spatial processing implementation of the toolbox relies on the voxel-based quantification (VBQ) approach developed by [Draganski *et al.* 2011](References) to preserve the quantitative nature of qMRI maps during processing. The spatial processing part of the toolbox can be applied to any set of rotationally-invariant qMRI maps, including diffusion MRI scalar parameter maps as well as the standard (R1, PD, MT and R2*) MPM maps.
+
 The spatial processing pipeline for quantitative data relies on three main operational steps: 
-segmentation, diffeomorphic deformation and tissue-weighted smoothing. 
+[segmentation](#segmentation), [diffeomorphic deformation](#diffeomorphic-deformation) and [tissue-weighted smoothing](#tissue-weighted-smoothing). 
 They are organized in separate sub-modules. Except for the latter, these 
 operations rely on SPM12 functionalities tailored to the specific requirements of qMRI. 
-Furthermore a standard fully integrated processing pipeline is provided as a separate sub-module
+Furthermore a standard [fully integrated processing pipeline](#integrated-pipeline) is provided as a separate sub-module
 to facilitate standard data processing without the need to combine the individual modules.
 
 The processing tools and user interface were developed with in mind the user-friendly and easy processing of 
@@ -41,62 +43,33 @@ Moreover, the parametric maps are also warped into MNI space (without modulation
 
 ## Diffeomorphic deformation
 
-This step includes three sub-modules derived from the DARTEL toolbox \parencite{Ashburner200795}. 
+This step includes three sub-modules derived from the DARTEL toolbox ([Ashburner2007](References)). 
 The key idea of DARTEL is to iteratively align the tissue class images, e.g. the gray and 
-white matter, from a series of subjects to their own average by successively generating average shaped images with increasing  overlap and detail (called â€˜Templatesâ€™). 
+white matter, from a series of subjects to their own average by successively generating average shaped images with increasing  overlap and detail (called "Templates"). 
 This only depends on the DARTEL-imported tissue class images from each subject.
 
-The following three sub-modules included are
-\paragraph{Run DARTEL, create Templates} This module warps together tissue 
-            class images from the series of subjects. 
-            A set of of Templates (population average tissue class images, with increasing sharpness) as well as, for each subject, the deformation field to the final template are generated.
-\paragraph{Run DARTEL, existing Templates} If Templates already exist, this 
-            module can be used to estimate only the deformation fields for another set of 
-            subjects (relying on the same tissue class images as those used to generate the Templates).
-\paragraph{Normalize to MNI} This module applies the estimated deformation field 
-            to the parametric and tissue class images and brings them all in alignment 
-            with MNI space through an additional affine transformation. 
-            Contrary to the DARTEL toolbox, no smoothing is applied on the normalized images. 
-            A specific smoothing operation is applied at the next \textit{Tissue-weighted smoothing} step.
-The first two modules are identical to those in the DARTEL toolbox and are also made 
-available in the \texttt{hMRI}-toolbox for convenient use. 
-On the contrary the \textit{Normalize to MNI} module includes the machinery from the 
-equivalent DARTEL toolbox module but was extended to efficiently warp the few parametric maps of each subject.
+The three sub-modules included are:      
+- *Run DARTEL, create Templates*: This module warps together tissue class images from the series of subjects. A set of of Templates (population average tissue class images, with increasing sharpness) as well as, for each subject, the deformation field to the final template are generated.    
+- *Run DARTEL, existing Templates*: If Templates already exist, this module can be used to estimate only the deformation fields for another set of subjects (relying on the same tissue class images as those used to generate the Templates).
+- *Normalize to MNI*: This module applies the estimated deformation field to the parametric and tissue class images and brings them all in alignment with MNI space through an additional affine transformation. Contrary to the DARTEL toolbox, no smoothing is applied on the normalized images. A specific smoothing operation is applied at the next \textit{Tissue-weighted smoothing} step. 
+
+The first two modules are identical to those in the DARTEL toolbox and are also made available in the hMRI toolbox for convenience. The *Normalize to MNI* module is also based on the equivalent DARTEL toolbox module but was extended to efficiently warp the few parametric maps of each subject.
 
 ## Tissue-weighted smoothing
 
-As proposed in [Draganski2011](References), the parametric maps should be smoothed while  accounting for the partial volume contribution of the tissue density in each voxel in subject space. This combination of weighting and smoothing is expressed like this:
-\begin{equation}\label{eq:weighting}
-%v = \frac{g*(|D\phi|t(\phi))s(\phi)}{g*(|D\phi|t(\phi))}
-v = \frac{g*(w\,s(\phi)[eTPM(t) > .05])}{g*w}[g*w > .05]
-\end{equation}
-where:
-\begin{itemize}
-	\item $v$ is the resulting ``tissue-weighted smoothed'' image;
-	\item $g*$ stands for convolution with a Gaussian smoothing kernel;
-	\item $\phi$ is the spatial deformation $\phi$ from subject to standard space;
-	\item $s(\phi) = $ parameter map (e.g. $M\!T$, $R1$,...) in standard space warped by $\phi$;
-	\item $t(\phi) = $ subject's tissue class image, typically GM or WM, warped by $\phi$;
-	\item $|D\phi| = $ Jacobian determinants of deformation $\phi$;
-	\item $w = |D\phi|t(\phi)$ weights in standard space;
-	\item $[x > 0.05]$ is a masking operation where voxels with a value $x$ smaller than .05 are set to zero.
-\end{itemize}
-The masking ensures that only voxels with a) an {\it a priori} probability of being in the considered tissue class above 5\% (i.e. the whole intra-cranial brin volume for GM and WM) and b) original tissue density in native space above 5\% are included in the resulting smoothed image.
-
-Therefore one ``tissue-weighted smoothed'' parameter map is generated per tissue class considered. These images can then be statistically analyzed, per parameter map and tissue class type.
+As proposed in [Draganski *et al.* 2011](References), the parametric maps should be smoothed while accounting for the partial volume contribution of the tissue density in each voxel in subject space. One *tissue-weighted smoothed* parameter map is generated per tissue class considered. These images can then be statistically analyzed, per parameter map and tissue class type.
 
 ## Integrated pipeline
 
-The standard spatial processing pipeline of parameter maps would combine four modules (\textit{Segmentation}, \textit{Run DARTEL, create Templates}, \textit{Normalize to MNI}, and finally \textit{Tissue-weighted smoothing}) into a single batch. The options of each module can be adjusted and the images passed from one module to the next via virtual dependencies, as available in the batch-GUI, forming a complete ``processing pipeline''. A simpler (but less spatially accurate) approach would skip the diffeomorphotic warping steps and only combine the \textit{Segmentation} and \textit{Tissue-weighted smoothing} modules.
+The standard spatial processing pipeline of parameter maps would combine four modules (*Segmentation*, *Run DARTEL, create Templates*, *Normalize to MNI* and finally *Tissue-weighted smoothing*) into a single batch. The options of each module can be adjusted and the images passed from one module to the next via virtual dependencies, as available in the batch-GUI, forming a complete *processing pipeline*. A simpler (but less spatially accurate) approach would skip the diffeomorphotic warping steps and only combine the *Segmentation* and *Tissue-weighted smoothing* modules.
 
-To help novice user, an \textit{Integrated pipeline} module directly implements the whole procedure with minimal input from the user. The module only requires a few input:
-\begin{itemize}
-	\item the series of structural reference images and parametric maps (one per subject),
-	\item the width of the ``Tissue-weighted smoothing'' kernel desired,
-	\item the type of processing pipeline, i.e. with or without diffeomorphic registration.
-\end{itemize}
-All the other options of each of the intermediate steps are set by defaults, e.g. only GM and WM tissue 
-classes are of interest and the TPMs are those from the \texttt{hMRI}-toolbox.
+To help novice user, an *Integrated pipeline* module directly implements the whole procedure with minimal input from the user. The module only requires a few input:     
+- the series of structural reference images and parametric maps (one per subject),
+- the width of the *Tissue-weighted smoothing* kernel desired,
+- the type of processing pipeline, i.e. with or without diffeomorphic registration.
+
+All the other options from each of the intermediate steps are set by defaults (e.g. only GM and WM tissue 
+classes are of interest and the TPMs are those from the hMRI toolbox).
 
 ## Batch options
 
