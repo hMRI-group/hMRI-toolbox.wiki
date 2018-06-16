@@ -8,7 +8,7 @@
 [B1+ BIAS](#b1-transmit-bias-correction)     
 [RF SENSITIVITY BIAS](#rf-sensitivity-bias-correction)      
 [R2* ESTIMATION](#r2-estimation)     
-[THE MPM MODEL](#The MPM model to estimate PD, R1--MT-maps)     
+[THE MPM MODEL](#the-mpm-model-to-estimate-pd-r1--mt-maps)     
 [OUTPUT FILES](#output-files)       
 [BATCH OPTIONS](#batch-options)   
 [SETTING UP LOCAL DEFAULTS](#setting-up-local-defaults)   
