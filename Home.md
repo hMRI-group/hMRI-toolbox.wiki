@@ -5,7 +5,7 @@ The flexible nature of the toolbox makes it usable for a wide range of data type
 quantification (VBQ) approach developed by [Draganski *et al.* 2011](References) to preserve the quantitative 
 nature of qMRI maps during processing. The toolbox is embedded in the [SPM framework](http://www.fil.ion.ucl.ac.uk/spm/software/spm12/), profiting from the high accuracy spatial registration in common space and the variety of  established statistical inference schemes. The spatial processing part of the toolbox can be applied to any set of rotationally-invariant qMRI maps, including diffusion MRI scalar parameter maps as well as the standard (R1, PD, MT and R2*) MPM maps.
 
-## What is this wiki about?
+## About the wiki
 
 This wiki is a collection of documentation and information about using the hMRI-Toolbox. It is 
 an on-going project that will be updated regularly. 
