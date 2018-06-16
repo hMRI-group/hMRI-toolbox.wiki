@@ -8,6 +8,7 @@ Before using the hMRI toolbox, please read the [README.md](../blob/master/README
 
 [SOFTWARE REQUIREMENTS](#software-requirements)     
 [INSTALL THE TOOLBOX](#install-the-toolbox)     
+[DOWNLOAD DATASET & PROTOCOL EXAMPLES](#download-dataset--protocol-examples)
 [TUTORIAL](#tutorial)     
 [KNOWN ISSUES](#known-issues)     
  
@@ -42,6 +43,10 @@ the toolbox repository within that directory:
 - Start Matlab and the SPM (fMRI) user interface: ```spm fmri```,
 - Start the Batch GUI (Batch button in the SPM Menu). 
 - Check whether you can access the hMRI toolbox: ```SPM > Tools > hMRI Tools```
+
+## Download dataset & protocol examples
+
+A full dataset is available for [download][hMRI-dataset-zip-to-download], as well as several protocols containing all acquisition parameters. The following section makes use of this dataset.
 
 ## Tutorial
 
