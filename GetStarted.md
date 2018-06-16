@@ -9,7 +9,7 @@ Before using the hMRI toolbox, please read the [README.md](../blob/master/README
 [SOFTWARE REQUIREMENTS](#software-requirements)     
 [INSTALL THE TOOLBOX](#install-the-toolbox)     
 [DOWNLOAD DATASET & PROTOCOL EXAMPLES](#download-dataset--protocol-examples)      
-[TUTORIAL](#tutorial)     
+[TUTORIALS](#tutorials)     
 [KNOWN ISSUES](#known-issues)     
  
 ## Software requirements
@@ -48,9 +48,9 @@ the toolbox repository within that directory:
 
 A full dataset is available for [download][hMRI-dataset-zip-to-download], as well as several protocols containing all acquisition parameters. The following section makes use of this dataset.
 
-## Tutorial
+## Tutorials
 
-This tutorial is based on the hMRI demo dataset available [here][hMRI-dataset-zip-to-download]. Examples can also be found in the [`hMRI/examples`](../blob/examples/examples) directory (on the [`examples`](../blob/examples) branch of the hMRI repository). 
+Examples and tutorials are based on the hMRI demo dataset available [here][hMRI-dataset-zip-to-download]. Examples can also be found in the [`hMRI/examples`](../blob/master/examples) directory. 
 
 #### LIST OF AVAILABLE EXAMPLES:    
 - [Map creation step-by-step example](MapCreation#example)
