@@ -10,6 +10,14 @@
 
 ## Metadata
 
+If the DICOM to NIfTI conversion was done either using the SPM12 `DICOM Import` tool with the 'Export metadata' option enabled (available since SPM12.4 r7219) or the `DICOM Import` tool from the hMRI toolbox, the whole DICOM header is stored as a JSON file along the nifti volume (same file name, *.json and *.nii extensions respectively). THe SPM12.4 implementation is based on the HMRI toolbox.
+
+For a full description of the metadata, refer to the [Metadata Library](MetadataLibrary) page.
+
+Several tools and scripts are available to handle the metadata in order to set, get and search parameters and information stored. Refer to the full description of these scripts in the corresponding section of the Metadata Library ([here](MetadataLibrary#how-to-retrieve-specific-parameters-from-the-json-metadata)).
+
+The metadata can be used for several purposes:     
+- protocol consistency: when reviewing the data before processing, check all data sets have been acquired with identical acquisition parameters (or a critical subset of them). the same acquisition parameters (within control consist during data processing (
 
 ## Processing parameter log files
 
