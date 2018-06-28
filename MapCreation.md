@@ -53,7 +53,9 @@ For details of the implemented methods we refer the reader to the respective ori
 6. **UNICORT**
 
     *Data driven estimation of the B1 transmit bias field map using the UNICORT approach ([Weiskopf2011](References)).*    
-    If none of the above mentioned methods applies because no appropriate B1 transmit bias field mapping data were acquired, the UNICORT option is recommended to remove the transmit field bias in the R1 map and estimate the B1 transmit bias field map from the qMRI data. UNICORT parameters may need tuning to the specific RF transmit coil used as it was developed and optimised for Siemens Trio.
+    If none of the above mentioned methods applies because no appropriate B1 transmit bias field mapping data were acquired, the UNICORT option is recommended to remove the transmit field bias in the R1 map and estimate the B1 transmit bias field map from the qMRI data. UNICORT parameters may need tuning to the specific RF transmit coil used as it was developed and optimised for Siemens Trio.    
+    Most importantly, the regularisation parameters must be adapted. The following guidelines for definition of UNICORT parameters are provided. The settings will depend on how much non-uniformity there is in the data. If there is no non-uniformity, then the regularisation should be high. If there is lots, then there should be less regularisation.
+
 
 7. **no_B1_correction**
 
