@@ -65,7 +65,7 @@ Review these files (you can read them directly using a text editor, or retrieve 
 
 ## Processing message log files
 
-*TEMPORARY NOTE (June 2018): the MsgLog option is currently under development. It will be available from the hMRI toolbox git repository by the end of the summer (as the latest).*
+*TEMPORARY NOTE (June 2018): the LogMsg option is currently under development. It will be available from the hMRI toolbox git repository by the end of the summer (as the latest) and will possibly be updated a few times.*
 
 ### General purpose and default settings
 
