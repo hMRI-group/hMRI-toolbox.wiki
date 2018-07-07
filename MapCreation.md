@@ -173,6 +173,12 @@ This example will take you step-by-step through the processing (map creation par
 1. In `Multiparameter input images` > `T1 images`, select all the volumes found in `t1w_mfc_3dflash_v1i_R4_0015` (keep alphabetical order).
 1. Save and run the batch.
 
+#### NOTE ON POP-UP MESSAGES AND WARNINGS
+
+By default, any information or warning considered potentially critical for the processing of your data will be displayed in a pop-up window, blocking the execution of the code. This is obviously rather annoying if you intend to process a bunch of data over night ;)! It can be disabled (see the Batch option "Pop-up warnings") for that purpose. For piloting data processing though (e.g. processing a single-subject dataset to check everything is generated as expected), it is recommended to keep the pop-up option enabled, so you can read through and acknowledge every message and make sure everything is set up properly before running the processing on a whole group.
+
+Warning messages are only meant to make you aware of some of the processing steps and parameters used to generate the maps. And to give you a chance to decide whether these processing steps and parameters are definitely the right ones for the data you have at hand. Most warning and information messages are listed in the [Debug tips & tricks](DebugMetadataAndLogFiles#processing-message-log-files) section, with a description of potential implications and actions to be taken.
+
 #### RESULTS DESCRIPTION
 
 The four maps generated (MT, PT, R2s and R1) will be found in `derivative/Results`. These maps a the relevant ones for statistical analysis (see section on [Map Processing](Processing)). In `derivative/Results/Supplementary` are stored the processing parameters and various additional images. Given the strong inter-scan motion factor in the dataset (see details [here](HmriDemoDataset)), some maps are strongly artefacted.
