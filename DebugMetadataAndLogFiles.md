@@ -123,4 +123,33 @@ INFO: FLASH echoes loaded for each contrast are:
 - WARNING: no T1-weighted FLASH echoes available! / T1-weighted: ... echoes
 ```
 
-This message is only confirming the number of echo(es) available for each contrast. You don't need multi-echo data for each contrast. The toolbox will generate the maps for which the required inputs are available only. For example, if only 8 echoes of PDw images are available, a R2s map alone will be generated. If only one echo is available for each contrast, the toolbox will generate PD, R1 and MT maps (provided B1+ bias correction is somehow enabled for R1 and PD calculation). Note that the efficiency of the various bias corrections will depend on the contrasts and number of echoes available.
+This message is only confirming the number of echo(es) available for each contrast. You don't need multi-echo data for each contrast. The toolbox will generate the maps for which the required inputs are available only. For example, if only 8 echoes of PDw images are available, a R2s map alone will be generated. If only one echo is available for each contrast, the toolbox will generate PD, R1 and MT maps (provided B1+ bias correction is somehow enabled for R1 and PD calculation). Note that the efficiency and robustness of the various bias corrections will depend on the contrasts and number of echoes available.
+
+```
+WARNING: No TE/TR/FA values found for PDw/T1w/MTw 
+images. Fallback to defaults.
+```
+
+These parameters can be easily retrieved from the NIfTI description field and/or metadata when images have been imported from DICOM to NIfTI using the hMRI DICOM Import tool, or the standard SPM DICOM Import tool either with or without enabling metadata storage. This message is therefore more likely to come up if your data have been converted to NIfTI using another conversion tool. If so, you will have to define these parameters manually in your local default file and load them using the [`Configure toolbox`](DefaultsAndCustomization) module. The default parameters to be customised are stored in `hmri_def.MPMacq`.
+
+```
+ERROR: Echo times do not match between contrasts! Aborting.
+```
+
+When creating maps from multi-echo series, one can either average the images from a given contrast (e.g. average over all PDw echoes) or extrapolate the series of echoes to TE=0. In the former case, the processing assumes matching TEs for all contrasts, and the average will only consider the echoes common to every contrast (matching T2* weighting). For example, if 8 PDw echoes, 8 T1w echoes and 6 MTw echoes are available, with identical TEs except for the last two missing echoes in the MTw series, the average will be done over the first 6 echoes for each contrast. In the latter case (extrapolation to TE=0), the mismatch between TEs does not matter, since each extrapolated image is free of any T2* weighting. If you have multi-echo data with non-matching echoes between contrasts, it is therefore necessary to enable the TE=0 extrapolation. This is done by setting `hmri_def.fullOLS = true` (which is the default value).
+
+```
+INFO: averaged PDw/T1w/MTw will be calculated based on the first ... echoes.
+```
+
+This message is related to the previous ERROR message. It only applies when averaged rather than TE=0 extrapolated images are used. The number of echoes correspond to the maximum number of echoes available in every contrast, to ensure a uniform T2* weighting effect across the contrasts. Does not apply and can be entirely ignored for TE=0 extrapolation case (default `hmri_def.fullOLS = true` case).
+
+```
+INFO: MPM acquisition protocol = ...
+The coefficients corresponding to this protocol will be applied
+to correct for imperfect spoiling. Please check carefully that
+the protocol used is definitely the one for which the
+coefficients have been calculated.
+```
+
+If imperfect spoiling correction is enabled (i.e. `hmri_def.spoilCorr = true` - default is `false`), the method from [Preibisch *et al.*](References) is applied to correct for deviations from the Ernst equation due to remaining transverse magentisation at the end of each TR. The correction coefficients must be calculated specifically (using simulations) for a given sequence, and depend on the RF spoiling phase increment, gradient spoiling moment, TR and FA. These coefficients have been calcualted for a series of customized sequences only. Although some other sequences may use the same TRs and FAs, it is unlikely that the other parameters be identical, therefore the correction coefficients must not be used for any other sequence.
