@@ -73,7 +73,7 @@ To be able to review and keep track of info, warnings and other messages coming 
 
 ### Default settings 
 
-By default, all messages are logged both to the Matlab Command Window and into a `hMRI_LogFile.log` (saved in the current directory). The latter can be more specifically customized (see further below). Additionally the warning and info messages that need more careful attention can be logged in a pop-up window, preventing the code to carry on running until acknowledged. The pop-up option is also enabled by default, and can be disabled via the Configure toolbox module. 
+By default, all messages are logged both to the Matlab Command Window and into a `hMRI_LogFile.log` (saved in the current directory). The latter can be more specifically customized (see `help hmri_log`). Additionally the warning and info messages that need more careful attention can be displayed in a pop-up window, blocking the execution of the code until acknowledged. The pop-up option is also enabled by default, and can be disabled via the `Pop-up warnings` option in the Batch GUI. 
 
 ### Tips & tricks
 
@@ -81,3 +81,46 @@ Always carefully review the warning messages. Some of them may be expected. Othe
 
 It is recommended to leave the pop-up option enabled when piloting the data processing (single subject) to read through and acknowledge every message and make sure everything is set up properly before running the processing on a whole
 group of subjects. 
+
+### List of messages
+
+Below are listed most of the messages you might encounter when running the toolbox. 
+
+```
+WARNING: the (strict) minimum number of echoes required 
+to calculate R2* map is 2. The default value (...) has 
+been modified and is now neco4R2sfit=2.
+```
+
+This warning is related to the minimum number of echoes required to calculate a R2s map. This number is set via the global parameter `hmri_def.neco4R2sfit`. Strictly speaking, the minimum is 2. If you accidentally changed it to anything <2, it will be set back to 2 (although the default is 4). For a robust estimation, the minimum number of echoes required depends on many factors, amongst which:     
+
+- SNR/resolution
+- distribution/spacing between TEs: note that early echoes are more affected by the specific contrast, violating the assumption of a common decay between contrasts. 
+- number of contrasts available (fewer echoes per contrast required for 3 (PDw, T1w, MTw) contrasts as compared to 2 or even 1)
+
+To be on the safe side, a minimum of 6 echoes is recommended ([ESTATICS](References) paper). Further studies are required to come up with more detailed and informed guidelines. Use fewer echoes at your own risk...! 
+
+```
+WARNING: UNICORT B1+ estimate (if available) will be 
+used to correct the PD/MT map for B1 transmit bias. This method has 
+not been validated. Use with care!
+```
+
+This warning relates to the usage of the B1+ transmit field estimated using UNICORT and the apparent (biased) R1 map, to correct for B1 transmit inhomogeneities in PD and/or MT maps. The corresponding parameters are `hmri_def.UNICORT.PD` and `hmri_def.UNICORT.MT`. By default, these options are disabled. The UNICORT-estimated B1 maps usually agree with the measured B1 maps (see the [UNICORT](References) paper), and could possibly be used when no B1 transmit field has been measured. However, the method has not been validated for PD and MT map calculation.
+
+```
+WARNING: no UNICORT B1 estimate available for PD/MT calculation.
+B1 bias correction must be defined as "UNICORT" (not the case).
+UNICORT.PD/MT is disabled!
+```
+
+Obviously, if no UNICORT-estimated B1 map is available, it cannot be used to correct PD and MT maps for B1 transmit biases! Again related to the global parameters `hmri_def.UNICORT.PD` and `hmri_def.UNICORT.MT`.
+
+```
+INFO: FLASH echoes loaded for each contrast are:
+- WARNING: no MT-weighted FLASH echoes available! / MT-weighted: ... echoes
+- WARNING: no PD-weighted FLASH echoes available! / PD-weighted: ... echoes
+- WARNING: no T1-weighted FLASH echoes available! / T1-weighted: ... echoes
+```
+
+This message is only confirming the number of echo(es) available for each contrast. You don't need multi-echo data for each contrast. The toolbox will generate the maps for which the required inputs are available only. For example, if only 8 echoes of PDw images are available, a R2s map alone will be generated. If only one echo is available for each contrast, the toolbox will generate PD, R1 and MT maps (provided B1+ bias correction is somehow enabled for R1 and PD calculation). Note that the efficiency of the various bias corrections will depend on the contrasts and number of echoes available.
