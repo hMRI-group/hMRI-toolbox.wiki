@@ -83,7 +83,7 @@ Always carefully review the warning messages. Some of them may be expected. Othe
 
 ### List of messages
 
-Warning messages are only meant to make you aware of some of the processing steps and parameters used to generate the maps. And to give you a chance to decide whether these processing steps and parameters are definitely the right ones for the data you have at hand. Most warning and information messages are listed in the Debug tips & tricks section, with a description of potential implications and actions to be taken.
+Warning messages are only meant to make you aware of some of the processing steps and parameters used to generate the maps. And to give you a chance to decide whether these processing steps and parameters are definitely the right ones for the data you have at hand. Most warning and information messages are listed below, with a description of potential implications and actions to be taken.
 
 ```
 WARNING: the (strict) minimum number of echoes required 
@@ -162,7 +162,7 @@ WARNING: Error estimate is high (...%) for calculated PD map:
 Error higher than 6% may indicate motion.
 ```
 
-When a PD map is generated (requires PDw, T1w, B1 transmit and RF receive bias corrections of some sort, and calibration), the average and standard deviation of the values in the white matter before calibration is calculated. If the standard deviation is higher than 6% of the mean value, a warning is displayed. The cutoff threshold of 6% corresponds to standard MPM protocol with 1 mm isotropic resolution and RF sensitivity bias correction using the Unified Segmentation method. In other cases, and error higher than 6% may originate from various sources (including motion but not only), e.g. residual RF sensitivity modulation from the body coil when measure RF sensitivity maps have been used, low SNR due to lower number of echoes and/or higher spatial resolution. This warning is rather informative...
+When a PD map is generated (requires PDw, T1w, B1 transmit and RF receive bias corrections of some sort, and calibration), the average and standard deviation of the values in the white matter before calibration is calculated. If the standard deviation is higher than 6% of the mean value, a warning is displayed. The cutoff threshold of 6% is a good motion indicator for standard MPM protocol with 1 mm isotropic resolution and RF sensitivity bias correction using the Unified Segmentation method. In other cases, and error higher than 6% may originate from various sources (including motion but not only), e.g. residual RF sensitivity modulation from the body coil when measure RF sensitivity maps have been used, residual T2*-weighting when not accounted for, low SNR due to lower number of echoes and/or higher spatial resolution. This warning is rather informative...
 
 ```
 WARNING: both RF sensitivity and B1 transmit bias corrections 
@@ -200,3 +200,76 @@ applied (T2scorr option). T2scorr disabled.
 
 The minimum of echoes required to estimate R2* is defined by `hmri_def.neco4R2sfit`. The default value is 4 (although a number of 6 has been used in the literature and considered as the only validated option to date). If no R2* map can be evaluated (number of available echoes < neco4R2sfit for all constrasts), the correction implemented as "T2*-weighting bias correction" (enabled with parameter `hmri_def.T2scorr`) cannot be applied and the option is disabled.
 
+```
+WARNING: number of T1w echoes to be averaged for PD calculation (...)
+is bigger than the available number of echoes (...). Setting nr_echoes_forA' ...
+to ..., the maximum number of echoes available.
+```
+
+This messages only applies if `hmri_def.fullOLS = false` (i.e. no interpolation to TE=0). In that case, maps are calculated based on averaged echoes for each contrast. If no T2*-weighting bias correction is applied (`hmri_def.T2scorr = false`, not recommended), it is preferable to calculate the PD map (and preliminary A map) based on the first echo only (`hmri_def.PDproc.nr_echoes_forA = 1`) to reduce the impact of T2*-weighting bias. If `hmri_def.PDproc.T2scorr = true`, the average is calcuated by default over the first 6 echoes (excluding the longer, lower-SNR echoes) or fewer if echo train shorter than 6. The message can be ignored if `hmri_def.fullOLS = true`.
+
+```
+-------- R2* map calculation (basic exponential decay) --------
+INFO: minimum number of echoes required for R2* map calculation is ...
+Number of PDw echoes available: ...
+```
+
+Just FYI, related to the basic exponential fit on PDw echoes only. Based on the global value `hmri_def.neco4R2sfit` defining the number of echoes considered safe enough to derive R2* from the PDw echo train. NOTE: 6 is the current minimum published in various [papers](References). If the number of echoes available is lower than the minimum required, the following message comes up:
+
+```
+No (basic) R2* map will be calculated.
+```
+
+If the number of echoes available is equal or higher than the minimum required, but is lower than 6, the following message comes up:
+
+```
+GENERAL WARNING: deriving R2* map from an echo train including 
+fewer than 6 echoes has not been validated nor investigated. 
+For a robust estimation, the minimum number of echoes required 
+depends on many factors, amongst which: 
+- SNR/resolution
+- distribution/spacing between TEs: note that early echoes are more
+  affected by the PDw contrast.
+Interpret results carefully, with in mind a possible lack of robustness
+and reliability in the R2* estimation.
+```
+
+
+
+```
+-------- OLS R2* map calculation (ESTATICS) --------
+INFO: minimum number of echoes required for R2* map calculation is ...
+Number of echoes available:  MTw = ... PDw = ... T1w = ...
+```
+
+Just FYI, related to the R2* estimate based on the ESTATICS model (fit all echoes). Based on the global value `hmri_def.neco4R2sfit` defining the number of echoes considered safe enough to derive R2*. NOTE: 6 is the current minimum published in the [ESTATICS paper](References). If the number of echoes available is lower than the minimum required for all contrasts, the following message comes up:
+
+```
+No R2* map will be calculated using the ESTATICS model.
+```
+
+If the number of echoes available is equal or higher than the minimum required at least one of the contrasts, but is lower than 6, the following message comes up:
+
+```
+GENERAL WARNING: deriving R2* map from an echo train including 
+fewer than 6 echoes has not been validated nor investigated. 
+For a robust estimation, the minimum number of echoes required 
+depends on many factors, amongst which: 
+- SNR/resolution
+- distribution/spacing between TEs: note that early echoes are more
+  affected by the specific contrast, violating the ESTATICS assumption 
+  of a common decay between contrasts.
+- number of contrasts available (fewer echoes per contrast required 
+  for 3 (PDw, T1w, MTw) contrasts as compared to 2 or even 1) 
+Interpret results carefully, with in mind a possible lack of robustness 
+and reliability in the R2* estimation.
+```
+
+```
+WARNING: ACPC Realign was enabled, but no MT map was available 
+to proceed. ACPC realignment must be done separately, e.g. you can
+run [hMRI tools > Auto-reorient] before calculating the maps.
+NOTE: segmentation might crash if no initial reorientation.
+```
+
+An AC/PC realignment of all images can be applied *during* the `Create hMRI maps` module (`hmri_def.qMRI_maps.ACPCrealign = 1`). It is based on the already calculated MT map. If not available, the realignment cannot proceed. This option is kept for backward compatibility but is not recommended (`hmri_def.qMRI_maps.ACPCrealign = 0` by default). Realignement using the `Auto-reorient` module is preferred.
