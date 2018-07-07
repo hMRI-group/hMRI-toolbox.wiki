@@ -152,4 +152,34 @@ the protocol used is definitely the one for which the
 coefficients have been calculated.
 ```
 
-If imperfect spoiling correction is enabled (i.e. `hmri_def.spoilCorr = true` - default is `false`), the method from [Preibisch *et al.*](References) is applied to correct for deviations from the Ernst equation due to remaining transverse magentisation at the end of each TR. The correction coefficients must be calculated specifically (using simulations) for a given sequence, and depend on the RF spoiling phase increment, gradient spoiling moment, TR and FA. These coefficients have been calcualted for a series of customized sequences only. Although some other sequences may use the same TRs and FAs, it is unlikely that the other parameters be identical, therefore the correction coefficients must not be used for any other sequence.
+If imperfect spoiling correction is enabled (i.e. `hmri_def.spoilCorr = true` while default is `hmri_def.spoilCorr = false`), and if correction factors are available, the method from [Preibisch *et al.*](References) is applied to correct for deviations from the Ernst equation due to remaining transverse magnetisation at the end of each TR (imperfect spoiling). The correction coefficients must be calculated specifically (using simulations) for a given sequence, and depend on the RF spoiling phase increment, gradient spoiling moment, TR and FA. These coefficients have been calculated for a series of customized sequences (standard MPM protocols as used in e.g. [Callaghan *et al.* 2014, Weiskopf *et al.* 2013, Draganski *et al.* 2011](References)) only. Although some other sequences may use the same TRs and FAs, it is unlikely that the other parameters be identical, therefore the correction coefficients estimated for one protocol/sequence must not be used for any other protocol/sequence. If imperfect spoiling correction is enabled, you must therefore make sure that the coefficients used are the right ones for your protocol. To date, the code used to derive these coefficients is not made available. More work required...
+
+```
+INFO (PD calculation):
+	mean White Matter intensity: ...
+	SD White Matter intensity ...
+
+WARNING: Error estimate is high (...%) for calculated PD map:
+Error higher than 6% may indicate motion.
+```
+
+When a PD map is generated (requires PDw, T1w, B1 transmit and RF receive bias corrections of some sort, and calibration), the average and standard deviation of the values in the white matter before calibration is calculated. If the standard deviation is higher than 6% of the mean value, a warning is displayed. The cutoff threshold of 6% corresponds to standard MPM protocol with 1 mm isotropic resolution and RF sensitivity bias correction using the Unified Segmentation method. In other cases, and error higher than 6% may originate from various sources (including motion but not only), e.g. residual RF sensitivity modulation from the body coil when measure RF sensitivity maps have been used, low SNR due to lower number of echoes and/or higher spatial resolution. This warning is rather informative...
+
+```
+WARNING: both RF sensitivity and B1 transmit bias corrections 
+are required to generate a quantitative (calibrated) PD map.
+Either or both of these is missing. Therefore an amplitude 
+"A" map will be output instead of a quantitative 
+PD map. PD map calibration has been disabled.
+```
+
+Consistency check: `hmri_def.PDproc.calibr = 1` (calibration of white matter PD value to 69%) while either (or both) B1 transmis or RF sensitivity bias were disabled or unavaible. In that case, it does not make sense to calibrate the resulting biased A map. Therefore: `hmri_def.PDproc.calibr = 0`.
+
+```
+WARNING: if TE=0 fit is enabled (fullOLS option), 
+no T2*-weighting bias correction is required. 
+T2scorr option disabled.
+```
+
+The `hmri_def.T2scorr` option (correction of PD maps for T2*-weighting bias, [Balteau *et al.*](References)) is enabled by default, to be applied if `hmri_def.fullOLS` (interpolation to TE=0) were disabled. By default, interpolation to TE=0 is applied preferencially (removes T2* weighting from all maps). If only single-echo data are available though, the warning will still be displayed although no TE=0 extrapolation nor T2* estimate for T2*-weighting bias correction can be derived. In that case, a residual T2*-weighting modulation will affect the PD map (small effect for short TE).
+
