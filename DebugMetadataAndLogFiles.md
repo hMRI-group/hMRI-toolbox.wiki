@@ -52,7 +52,7 @@ Note that the same information can be read directly from the JSON file using a t
 
 ## Processing parameter log files
 
-Several JSON files are logged during the [`Create hMRI maps`](MapCreation) module, containing mainly processing parameters. Below is the list of the files generated. Depending of the processing options selected, some of them may not be generated.
+Several JSON files are logged during the [`Create hMRI maps`](MapCreation) module, containing mainly processing parameters. Below is the list of the files generated, stored in the `Results/Supplementary` directory. Depending on the processing options selected, some of them may not be generated.
 
 - `hMRI_map_creation_rfsens_params.json`: RF sensitivity bias correction parameters (measured sensitivity maps).
 - `hMRI_map_creation_b1map_params.json`: B1 transmit map estimation: acquisition and processing parameters.
@@ -71,7 +71,7 @@ Review these files (you can read them directly using a text editor, or retrieve 
 
 In order to review and keep track of info, warnings and other messages coming up during data processing, all messages are logged using the `hmri_log.m` script. 
 
-By default, all messages are logged both to the Matlab Command Window and into a `hMRI_LogFile.log` (saved in the current directory). The latter can be more specifically customized (see `help hmri_log`). 
+By default, all messages are logged both to the Matlab Command Window and into a `hMRI_LogFile.log` (saved in the current directory). The latter can be more specifically customized (see `help hmri_log`). During the [`Create hMRI maps`](MapCreation) module execution, messages are logged into a `hMRI_map_creation_logfile.log` file into the `Results/Supplementary` directory.
 
 Additionally, any information or warning considered potentially critical for the processing of your data will be displayed in a pop-up window, blocking the execution of the code. This is obviously rather annoying if you intend to process a bunch of data overnight ;)! It can be disabled (see the Batch option "Pop-up warnings") for that purpose. 
 
@@ -181,4 +181,22 @@ T2scorr option disabled.
 ```
 
 The `hmri_def.T2scorr` option (correction of PD maps for T2*-weighting bias, [Balteau *et al.*](References)) is enabled by default, to be applied if `hmri_def.fullOLS` (interpolation to TE=0) were disabled. By default, interpolation to TE=0 is applied preferencially (removes T2* weighting from all maps). If only single-echo data are available though, the warning will still be displayed although no TE=0 extrapolation nor T2* estimate for T2*-weighting bias correction can be derived. In that case, a residual T2*-weighting modulation will affect the PD map (small effect for short TE).
+
+```
+WARNING: both TE=0 fit (fullOLS option) and T2*-weighting 
+bias correction (T2scorr option) are disabled. The T2* bias won't
+be corrected for and impact the resulting PD map. It is strongly 
+recommended to have either of these options enabled!
+NOTE: this recommendation does not apply to single-echo datasets.
+```
+
+The message is self-explanatory (see [Balteau *et al.* 2018](References)) for details. In case of a single-echo dataset, the T2* bias will remain, as a small effect for small TEs. 
+
+```
+WARNING: not enough echoes available (minimum is ...) to 
+calculate R2* map. No T2*-weighting bias correction can be 
+applied (T2scorr option). T2scorr disabled.
+```
+
+The minimum of echoes required to estimate R2* is defined by `hmri_def.neco4R2sfit`. The default value is 4 (although a number of 6 has been used in the literature and considered as the only validated option to date). If no R2* map can be evaluated (number of available echoes < neco4R2sfit for all constrasts), the correction implemented as "T2*-weighting bias correction" (enabled with parameter `hmri_def.T2scorr`) cannot be applied and the option is disabled.
 
