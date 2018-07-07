@@ -67,24 +67,23 @@ Review these files (you can read them directly using a text editor, or retrieve 
 
 *TEMPORARY NOTE (June 2018): the MsgLog option is currently under development. It will be available from the hMRI toolbox git repository by the end of the summer (as the latest).*
 
-### General purpose
+### General purpose and default settings
 
-To be able to review and keep track of info, warnings and other messages coming up during data processing, all messages are logged using the `hmri_log.m` script. 
+In order to review and keep track of info, warnings and other messages coming up during data processing, all messages are logged using the `hmri_log.m` script. 
 
-### Default settings 
+By default, all messages are logged both to the Matlab Command Window and into a `hMRI_LogFile.log` (saved in the current directory). The latter can be more specifically customized (see `help hmri_log`). 
 
-By default, all messages are logged both to the Matlab Command Window and into a `hMRI_LogFile.log` (saved in the current directory). The latter can be more specifically customized (see `help hmri_log`). Additionally the warning and info messages that need more careful attention can be displayed in a pop-up window, blocking the execution of the code until acknowledged. The pop-up option is also enabled by default, and can be disabled via the `Pop-up warnings` option in the Batch GUI. 
+Additionally, any information or warning considered potentially critical for the processing of your data will be displayed in a pop-up window, blocking the execution of the code. This is obviously rather annoying if you intend to process a bunch of data overnight ;)! It can be disabled (see the Batch option "Pop-up warnings") for that purpose. 
 
 ### Tips & tricks
 
-Always carefully review the warning messages. Some of them may be expected. Others may be more relevant and point you towards some error in the processing parameters used. For example, if no metadata are available, this will be flagged up as a warning. If this is the case, you'd better check whether the processing parameters listed (either in the pop-up warning, processing message log files or [processing parameter log files](#processing-parameter-log-files) correspond to the data and acquisition parameters given as input.
+For piloting data processing though (e.g. processing a single-subject dataset to check everything is generated as expected), it is recommended to keep the pop-up option enabled, so you can read through and acknowledge every message and make sure everything is set up properly before running the processing on a whole group.
 
-It is recommended to leave the pop-up option enabled when piloting the data processing (single subject) to read through and acknowledge every message and make sure everything is set up properly before running the processing on a whole
-group of subjects. 
+Always carefully review the warning messages. Some of them may be expected. Others may be more relevant and point you towards some errors in the processing parameters used. For example, if no metadata are available, this will be flagged up as a warning. If this is the case, you'd better check whether the processing parameters listed (either in the pop-up warning, processing message log files or [processing parameter log files](#processing-parameter-log-files) correspond to the data and acquisition parameters given as input.
 
 ### List of messages
 
-Below are listed most of the messages you might encounter when running the toolbox. 
+Warning messages are only meant to make you aware of some of the processing steps and parameters used to generate the maps. And to give you a chance to decide whether these processing steps and parameters are definitely the right ones for the data you have at hand. Most warning and information messages are listed in the Debug tips & tricks section, with a description of potential implications and actions to be taken.
 
 ```
 WARNING: the (strict) minimum number of echoes required 
