@@ -48,7 +48,7 @@ For details of the implemented methods we refer the reader to the respective ori
 
 5. **pre-processed B1**
    
-    Any B1 transmit bias field map precalculated using one of the above methods or another method can be used as pre-processed **B1 input**. The user must select one anatomical reference (for coregistration) and one B1 map (in p.u.), in that order. The anatomical reference is typically a magnitude image from the B1 mapping dataset, and must be in the same space as the B1 transmit bias field map.
+    Any B1 transmit bias field map precalculated using one of the above methods or another method can be used as pre-processed **B1 input**. The user must select one anatomical reference (for coregistration) and one B1 map, in that order. The anatomical reference is typically a magnitude image from the B1 mapping dataset, and must be in the same space as the B1 transmit bias field map. If the B1 map is not expressed in percent units (p.u.) of the nominal flip angle, a scaling factor can be introduced to bring it to the right units. NOTE: the current BIDS proposal for B1 maps is to have a "B1" value of 1 where the nominal flip angle is achieved. For such B1 map, a scaling factor of 100 will be needed.
 
 6. **UNICORT**
 
@@ -94,9 +94,9 @@ field-inhomogeneities of the body coil.
 If no receive field sensitivity map has been acquired, the `Unified Segmentation` option can be selected in the GUI.
 The receive field bias is then estimated from the calculated $A$ map using the Unified Segmentation approach ([Ashburner2005](References)). Accurate bias field estimation requires the use of a brain mask combining the white and grey matter probability maps. The latter are derived by segmentation of the calculated MT map (because of its higher contrast in the basal ganglia ([Helms2009](References)) or alternatively (if no MTw images are available), by segmentation of the calculated R1 map. The method may require tuning for the specific head RF receive coil and its sensitivity profile.
  
-## Imperfect RF spoiling correction
+## Imperfect spoiling correction
 
-Corrects for residual transverse magnetization coherences that remain despite RF spoiling and result in deviations from the Ernst equation (ideal expected signal in a FLASH acquisition). Only a small subset of experimental parameters have been used and RF spoiling correction can only be applied if these correction factors are defined specifically for the acquisition protocol used. See [[Preibisch and Deichmann 2009](References)].
+The proposed MPM protocol uses RF and gradient spoiling to destroy unwanted transverse magnetisation. Imperfect spoiling can leave residual bias in the apparent R1 map if no further correction is used ([Preibisch and Deichmann 2009](References)). For specific MPM protocols using the customised sequences, the hMRI-toolbox provides spoiling correction coefficients to account for deviation from the Ernst equation. The coefficients are sequence-specific and can be determined by simulation ([Preibisch and Deichmann 2009](References)). Further refinements of this correction include diffusion effects on signal spoiling ([Yarnykh2007](References), [Lutti2012ISMRM](References), [Callaghan2015d](References)}. By default this correction is disabled but can be enabled through the [toolbox customisation](DefaultsAndCustomization). 
 
 ## The MPM model to estimate R2*, PD, R1 & MT maps
 
