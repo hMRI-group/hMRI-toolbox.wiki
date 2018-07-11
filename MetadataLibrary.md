@@ -18,19 +18,20 @@
 
 To support the flexibility of the hMRI-Toolbox processing pipeline and the traceability of the data at every 
 step, number of parameters from acquisition to statistical results must be retrieved and stored. 
-Following the BIDS recommendations [[Gorgolewski *et al.* 2016](References)], the hMRI toolbox handles and 
-stores data acquisition and processing parameters as JSON-encoded metadata alongside brain 
-imaging data sets. 
 
-Therefore, DICOM import and JSON metadata handling have been implemented with the following
+Therefore, DICOM import and JSON metadata handling functionalities have been implemented with the following
 objectives:
 
 1. retrieving the full DICOM header as a readable and searchable Matlab structure (metadata),
 2. during DICOM to NIfTI conversion, storing the metadata structure as separate JSON file 
 (alongside the NIfTI image file) and/or as extended header into the NIfTI image file,
-3. handling metadata in order to set, get and search parameters
+3. handling metadata in order to set, get and search parameters.
 
-The use of these tools is described in more detail below and good housekeeping suggestions are provided to make use of the metadata structure to track acquisition and processing steps, including processing parameters, tools and software versions.
+With the current implementation, these objectives are achieved: the hMRI-toolbox handles and stores data acquisition and processing parameters as JSON-encoded metadata alongside brain imaging data sets. Outside the hMRI-toolbox, metadata can prove useful for many purposes. For quality control, metadata can help checking for protocol consistency by comparing essential parameters across sessions, subjects and sites. When processing data acquired with several protocols on several scanners from different vendors (multicentric studies), metadata provide the information to automatically extract acquisition parameters to be used as regressors of no interest in a statistical analysis. Metadata also facilitate the sorting of the data between different data types (e.g. functional MRI, structural MRI, diffusion images, etc.) together with retrieving BIDS essential parameters (e.g. session and series numbers), therefore providing all the information required to make the data archiving and storage fully BIDS-compatible ([Gorgolewski *et al.* 2016](References)). 
+
+A **BIDS extension proposal (BEP)** is currently under development, that will define the structure and parameters necessary to describe ***structural acquisitions with multiple contrasts*** and more generally the multiparameter mapping protocols. With such BIDS extension, the hMRI-toolbox will be adapted and made fully BIDS-compliant, including the structure of the JSON-stored metadata and the structure of the output data. The required adaptation will be achieved smoothly thanks to the metadata handling functionalities, without affecting the processing part of the hMRI-toolbox.
+
+In the next sections, detailed syntax and many examples using the `metadata library` are provided. Good housekeeping suggestions are provided to make use of the metadata structure to track acquisition and processing steps, including processing parameters, tools and software versions.
 
 The current implementation rests on the SPM12 implementation of DICOM tools (```spm_dicom_header(s)```, ```spm_dicom_essentials```, ```spm_dicom_convert```) and relies on ```spm_jsonread``` and ```spm_jsonwrite``` for handling JSON-encoded metadata. 
 
