@@ -10,7 +10,7 @@ Before using the hMRI toolbox, please read the [README.md](../blob/master/README
 [INSTALL THE TOOLBOX](#install-the-toolbox)     
 [DOWNLOAD DATASET & PROTOCOL EXAMPLES](#download-dataset--protocol-examples)      
 [TUTORIALS](#tutorials)     
-[KNOWN ISSUES](#known-issues)     
+
  
 ## Software requirements
 
@@ -56,17 +56,6 @@ Examples and tutorials are based on the hMRI demo dataset available [here][hMRI-
 - [Map creation step-by-step example](MapCreation#example)
 - [Toolbox configuration and customization examples](DefaultsAndCustomization#examples)
 
-
-## Known issues
-
-Below are listed common issues experienced by users when installing and first running the toolbox. If you face issues that are not listed here, please report them [here](https://github.molgen.mpg.de/VBQ-toolbox-group/hMRI-Toolbox/issues) or via the mailing list (HMRI-TOOLBOX@JISCMAIL.AC.UK).
-
-**Invalid MEX file under MacOS**    
-The compiled ```spm_jsonread.mexmaci64``` file is unfortunately version-dependent (including Matlab, compiler and Mac OS versions)! Therefore, you might need to recompile the mex file before using it.     
-Here is how to proceed:     
-- in Matlab, change directory to ```/hMRI-Toolbox/spm12/src```
-- run ```mex spm_jsonread.c jsmn.c -DJSMN_PARENT_LINKS```    
-- copy the created spm_jsonread.mexmaci64 file from ```/hMRI-Toolbox/spm12/src``` to ```/hMRI-Toolbox/spm12``` (overwriting the existing one).
 
 
 
