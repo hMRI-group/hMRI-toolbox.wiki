@@ -7,6 +7,7 @@
 [METADATA](#metadata)    
 [PROCESSING PARAMETER LOG FILES](#processing-parameter-log-files)     
 [PROCESSING MESSAGE LOG FILES](#processing-message-log-files)          
+[KNOWN ISSUES](#known-issues)     
 
 ## Metadata
 
@@ -273,3 +274,16 @@ NOTE: segmentation might crash if no initial reorientation.
 ```
 
 An AC/PC realignment of all images can be applied *during* the `Create hMRI maps` module (`hmri_def.qMRI_maps.ACPCrealign = 1`). It is based on the already calculated MT map. If not available, the realignment cannot proceed. This option is kept for backward compatibility but is not recommended (`hmri_def.qMRI_maps.ACPCrealign = 0` by default). Realignement using the `Auto-reorient` module is preferred.
+
+
+## Known issues
+
+Below are listed common issues experienced by users when installing and first running the toolbox. If you face issues that are not listed here, please report them [here](https://github.molgen.mpg.de/VBQ-toolbox-group/hMRI-Toolbox/issues) or via the mailing list (HMRI-TOOLBOX@JISCMAIL.AC.UK).
+
+**Invalid MEX file under MacOS**    
+The compiled ```spm_jsonread.mexmaci64``` file is unfortunately version-dependent (including Matlab, compiler and Mac OS versions)! Therefore, you might need to recompile the mex file before using it.     
+Here is how to proceed:     
+- in Matlab, change directory to ```/hMRI-Toolbox/spm12/src```
+- run ```mex spm_jsonread.c jsmn.c -DJSMN_PARENT_LINKS```    
+- copy the created spm_jsonread.mexmaci64 file from ```/hMRI-Toolbox/spm12/src``` to ```/hMRI-Toolbox/spm12``` (overwriting the existing one).
+
