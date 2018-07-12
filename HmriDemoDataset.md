@@ -81,4 +81,4 @@ The ZIP archive contains the following data:
 
 The full protocol is available and can be downloaded as a [PDF printout][download-link].
 
-[download-link]: HmriDemoDataset#download
+[download-link]: https://owncloud.gwdg.de/index.php/s/iv2TOQwGy4FGDDZ
