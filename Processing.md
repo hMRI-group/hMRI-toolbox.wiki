@@ -25,7 +25,8 @@ to facilitate standard data processing without the need to combine the individua
 
 The processing tools and user interface were developed with in mind the user-friendly and easy processing of 
 parametric maps generated from a series of subjects, assuming each subject has the same small number of images (for example the four (MT, PD, R1, R2*) maps). 
-Therefore each module takes as input several series of images sorted per image type considered (for example the MT maps from all the subjects). The images in each series must follow the same subject-based ordering.
+Therefore each module takes as input several series of images sorted per image type considered (for example the MT maps from all the subjects). The images in each series must follow the same subject-based ordering. In practice one such series of images can easily be selected, manually or through a script, by using the spm_select function features that allow the recursive search of files in all sub-folders and name-filtering according to a specific pattern.
+
 The three main steps and the integrated pipeline are described hereafter.
 
 ## Segmentation
