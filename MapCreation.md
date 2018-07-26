@@ -96,7 +96,7 @@ The receive field bias is then estimated from the calculated $A$ map using the U
  
 ## Imperfect spoiling correction
 
-The proposed MPM protocol uses RF and gradient spoiling to destroy unwanted transverse magnetisation. Imperfect spoiling can leave residual bias in the apparent R1 map if no further correction is used ([Preibisch and Deichmann 2009](References)). For specific MPM protocols using the customised sequences, the hMRI-toolbox provides spoiling correction coefficients to account for deviation from the Ernst equation. The coefficients are sequence-specific and can be determined by simulation ([Preibisch and Deichmann 2009](References)). Further refinements of this correction include diffusion effects on signal spoiling ([Yarnykh2007](References), [Lutti2012ISMRM](References), [Callaghan2015d](References)}. By default this correction is disabled but can be enabled through the [toolbox customisation](DefaultsAndCustomization). 
+The proposed MPM protocol uses RF and gradient spoiling to destroy unwanted transverse magnetisation. Imperfect spoiling can leave residual bias in the apparent R1 map if no further correction is used ([Preibisch and Deichmann 2009](References)). For specific MPM protocols using the customised sequences, the hMRI-toolbox provides spoiling correction coefficients to account for deviation from the Ernst equation. The coefficients are sequence-specific and can be determined by simulation ([Preibisch and Deichmann 2009](References)). Further refinements of this correction include diffusion effects on signal spoiling ([Yarnykh2007](References), [Lutti2012ISMRM](References), [Callaghan2015d](References)}. By default this correction is disabled but can be enabled through the [toolbox customisation](DefaultsAndCustomization). An additional module that efficiently calculates the protocol-specific correction parameters required to account for imperfect spoiling is planned.
 
 ## The MPM model to estimate R2*, PD, R1 & MT maps
 
@@ -121,7 +121,7 @@ During data processing, many files are created that are of no interest for the e
 The temporary folders are created at the same location as the `Results` directory. They include:    
 - RFsensCalc: to process [(measured) RF sensitivity data](#receive-field-sensitivity-measurements) and apply [RF sensitivity bias correction](#rf-sensitivity-bias-correction) to the original images.
 - B1mapCalc: to process B1 mapping data for [B1 transmit bias correction](#b1-transmit-bias-correction).
-- MPMCalc: to generate the quantitative maps R1, R2*, PD and MT (or part of them, depending in the input).
+- MPMCalc: to generate the quantitative maps R1, R2*, PD and MT (or part of them, depending on the input).
 
 The default parameter `hmri_def.cleanup` can be [customized](DefaultsAndCustomization#examples). By default, it is set to `false`. All temporary directories will be deleted when the *Create hMRI maps* module has completed (recommended to save disk space). *Reminder for [toolbox customization](DefaultsAndCustomization): never modify the defaults files located at the root of the `config` directory. Instead, use one of the template defaults files from `config/local' and save it under a meaningful name.* 
 
