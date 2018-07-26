@@ -4,10 +4,27 @@
 
 ## Content
     
+[VISUAL INSPECTION](#visual-inspection-of-the-created-maps)    
 [METADATA](#metadata)    
 [PROCESSING PARAMETER LOG FILES](#processing-parameter-log-files)     
 [PROCESSING MESSAGE LOG FILES](#processing-message-log-files)          
 [KNOWN ISSUES](#known-issues)     
+
+## Visual inspection of the created maps
+
+A simple visual inspection of the maps will help you to spot quickly a few basic problems:    
+- erroneous reorientation of the images (Auto-reorient module)
+- excessive B0 field variation thresholding leading to holes in the images (3D EPI SE/STE B1 transmit bias correction)
+- ...
+
+To visualise the maps, it is important to use appropriate windowing range. Typically, the following intensity ranges will provide good rendering:    
+- PD maps: [50 120] p.u.
+- MT saturation maps: [0 2]
+- R2* maps: [0 70] s-1
+- R1 maps: [0 1.5] s-1
+
+The following example illustrates typical rendering of the maps:    
+
 
 ## Metadata
 
