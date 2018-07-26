@@ -87,7 +87,7 @@ If RF sensitivity measurements are missing for some of the contrasts, or if only
 the same RF sensitivity bias correction can still be applied to all contrasts by chosing the corresponding `Single` option in the GUI. Only one pair of head coil and body coil images is required. Receiver field inhomogeneities will be corrected for although not accounting for inter-scan motion.
 
 Note that the measured RF sensitivity maps will still suffer from residual variations associated with the 
-field-inhomogeneities of the body coil. 
+field-inhomogeneities of the body coil. One might combine the implemented RF sensitivity bias correction with the Unified Segmentation approach to minimise the residual modulation due to the body coil RF sensitivity field. The approach must be optimised for a typical body coil receive field profile. It has **not** been **validated** yet. 
 
 ### Data driven receive field estimation.
 
