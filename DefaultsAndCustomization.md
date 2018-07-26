@@ -186,7 +186,9 @@ NOTE: For acquisition parameters, default values are a fallback solution for B1 
   To be on the safe side, a minimum of 6 echoes is recommended (ESTATICS paper). Further studies are required to come up with more detailed and informed guidelines. Use fewer echoes at your own risk...! 
 
 - **UNICORT.PD** [*false*] - if *true*, uses the UNICORT-derived B1 transmit field bias for PD map calculation. ADVANCED USER ONLY. WARNING: this method has not been validated for PD calculation!
-- **UNICORT.MT** [*false*] - if *true*, uses the UNICORT-derived B1 transmit field bias for MT map calculation. ADVANCED USER ONLY. WARNING: this method has not been validated for MT calculation!
+- **UNICORT.MT** [*false*] - if *true*, uses the UNICORT-derived B1 transmit field bias for MT map calculation. ADVANCED USER ONLY. WARNING: this method has not been validated for MT calculation!     
+
+  **NOTE ON THE ABOVE UNICORT PARAMETERS**: Unified Segmentation correction for transmit (UNICORT) and receive field inhomogeneities is currently not applied cumulatively to correct for both sources of bias in the maps. In principle, when no transmit nor receive fields were measured, the Unified Segmentation approach for RF sensitivity bias correction could be combined with the UNICORT approach for B1 transmit bias estimation to generate the PD maps. This is currently not made available by default in the toolbox by lack of a validation study assessing the performance of such an approach. Based on the same idea, in the absence of a measured B1 transmit field, the B1 transmit bias field map estimated from the R1 map using UNICORT could be used to remove the higher-order transmit field contribution in MT maps. Again, without further methodological validation of these methods, it is not recommended to use the lower-accuracy UNICORT-derived B1 maps ([Weiskopf *et al.* 2011](References)) for correction of the higher-order B1 transmit effects on MT saturation.
 
 #### RF SENSITIVITY BIAS CORRECTION
 
