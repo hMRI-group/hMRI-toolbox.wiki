@@ -215,7 +215,12 @@ NOTE: For acquisition parameters, default values are a fallback solution for B1 
 
 The correction parameters used in ```hmri_create_MTProt.m``` to correct for imperfect RF spoiling in R1 map calculation are based on [[Preibisch and Deichmann, 2009](References)]. The correction requires that a B1+ be available (on top of PD- and T1-weighted images). The correction parameters used in the hMRI toolbox have been calculated using the code supplied by R. Deichmann assuming T2 = 64 ms at 3T. 
 
-The correction values P2_a and P2_b given in this section have been precalculated for a range of acquisition parameters most commonly found in our MPM protocols (namely the Echo Times (TE), Repetition Times (TR) and Flip Angles (FA) of the respective multi-echo FLASH acquisitions). In future versions, the calculation will be more generally extended to other sets of acquisition parameters. Currently, no RF spoiling correction will be applied if no matching is found between the MPM acquisition parameters and the parameters sets defined below. Please [contact](Contacts)-us if you wish to correct for imperfect spoiling effects and your acquisition parameters are not among the standard ones defined below. 
+The correction values P2_a and P2_b given in this section have been precalculated for a range of acquisition parameters most commonly found in our MPM protocols (namely the Echo Times (TE), Repetition Times (TR) and Flip Angles (FA) of the respective multi-echo FLASH acquisitions). In future versions, the calculation will be more generally extended to other sets of acquisition parameters as an additional module. Currently, no RF spoiling correction will be applied if no matching is found between the MPM acquisition parameters and the parameters sets defined below. Please [contact](Contacts)-us if you wish to correct for imperfect spoiling effects and your acquisition parameters are not among the standard ones defined below. 
+
+Given the possible confusion and resulting mistake (imperfect spoiling correction applied to the wrong sequence), when TR and FA values match one of the listed cases below, the option is disabled by default. When enabling the imperfect spoiling correction, make sure the coefficients retrieved in the list below are definitely calculated for the protocol used!
+
+- **imperfectSpoilCorr.enabled** [*false*]
+
 
 #### Default MPM acquisition parameters (*v2k protocol*, Prisma)
 
@@ -240,55 +245,55 @@ Below, for each quadruplet of [TR_pdw TR_t1w fa_pdw fa_t1w] values, a protocol t
 
 - **MPMacq_set.tags{1}** [*ClassicFIL*]
 - **MPMacq_set.vals{1}** [*23.7 18.7 6 20*] - [TR_pdw TR_t1w fa_pdw fa_t1w] values
-- **rfcorr.ClassicFIL.tag** = 'Classic FIL protocol'
-- **rfcorr.ClassicFIL.P2_a** = [78.9228195006542,-101.113338489192,47.8783287525126];
-- **rfcorr.ClassicFIL.P2_b** = [-0.147476233142129,0.126487385091045,0.956824374979504];
-- **rfcorr.ClassicFIL.RFCorr** [*true*]
+- **imperfectSpoilCorr.ClassicFIL.tag** = 'Classic FIL protocol'
+- **imperfectSpoilCorr.ClassicFIL.P2_a** = [78.9228195006542,-101.113338489192,47.8783287525126];
+- **imperfectSpoilCorr.ClassicFIL.P2_b** = [-0.147476233142129,0.126487385091045,0.956824374979504];
+- **imperfectSpoilCorr.ClassicFIL.enabled** [*hmri_def.imperfectSpoilCorr.enabled*]
 
 ##### 2. new FIL/Helms protocol
 
 - **MPMacq_set.tags{2}** [*NewFILHelms*]
 - **MPMacq_set.vals{2}** [*24.5 24.5 5 29*] - [TR_pdw TR_t1w fa_pdw fa_t1w] values
-- **rfcorr.NewFILHelms.tag** = 'New FIL/Helms protocol';
-- **rfcorr.NewFILHelms.P2_a** = [93.455034845930480,-120.5752858196904,55.911077913369060];
-- **rfcorr.NewFILHelms.P2_b** = [-0.167301931434861,0.113507432776106,0.961765216743606];
-- **rfcorr.NewFILHelms.RFCorr** [*true*]
+- **imperfectSpoilCorr.NewFILHelms.tag** = 'New FIL/Helms protocol';
+- **imperfectSpoilCorr.NewFILHelms.P2_a** = [93.455034845930480,-120.5752858196904,55.911077913369060];
+- **imperfectSpoilCorr.NewFILHelms.P2_b** = [-0.167301931434861,0.113507432776106,0.961765216743606];
+- **imperfectSpoilCorr.NewFILHelms.enabled** [*hmri_def.imperfectSpoilCorr.enabled*]
 
 ##### 3. Siemens product sequence protocol used in Lausanne (G Krueger)
 
 - **MPMacq_set.tags{3}** [*SiemPrLausGK*]
 - **MPMacq_set.vals{3}** [*24.0 19.0 6 20*] - [TR_pdw TR_t1w fa_pdw fa_t1w] values
-- **rfcorr.SiemPrLausGK.tag** = 'Siemens product Lausanne (GK) protocol';
-- **rfcorr.SiemPrLausGK.P2_a** = [67.023102027100880,-86.834117103841540,43.815818592349870];
-- **rfcorr.SiemPrLausGK.P2_b** = [-0.130876849571103,0.117721807209409,0.959180058389875];
-- **rfcorr.SiemPrLausGK.RFCorr** [*true*]
+- **imperfectSpoilCorr.SiemPrLausGK.tag** = 'Siemens product Lausanne (GK) protocol';
+- **imperfectSpoilCorr.SiemPrLausGK.P2_a** = [67.023102027100880,-86.834117103841540,43.815818592349870];
+- **imperfectSpoilCorr.SiemPrLausGK.P2_b** = [-0.130876849571103,0.117721807209409,0.959180058389875];
+- **imperfectSpoilCorr.SiemPrLausGK.enabled** [*hmri_def.imperfectSpoilCorr.enabled*]
 
 ##### 4. High-res (0.8mm) FIL protocol
 
 - **MPMacq_set.tags{4}** [*HResFIL*]
 - **MPMacq_set.vals{4}** [*23.7 23.7 6 28*] - [TR_pdw TR_t1w fa_pdw fa_t1w] values
-- **rfcorr.HResFIL.tag** = 'High-res FIL protocol';
-- **rfcorr.HResFIL.P2_a** = [1.317257319014170e+02,-1.699833074433892e+02,73.372595677371650];
-- **rfcorr.HResFIL.P2_b** = [-0.218804328507184,0.178745853134922,0.939514554747592];
-- **rfcorr.HResFIL.RFCorr** [*true*]
+- **imperfectSpoilCorr.HResFIL.tag** = 'High-res FIL protocol';
+- **imperfectSpoilCorr.HResFIL.P2_a** = [1.317257319014170e+02,-1.699833074433892e+02,73.372595677371650];
+- **imperfectSpoilCorr.HResFIL.P2_b** = [-0.218804328507184,0.178745853134922,0.939514554747592];
+- **imperfectSpoilCorr.HResFIL.enabled** [*hmri_def.imperfectSpoilCorr.enabled*]
 
 ##### 5. NEW  High-res (0.8mm) FIL protocol
 
 - **MPMacq_set.tags{5}** [*NHResFIL*]
 - **MPMacq_set.vals{5}** [*25.25 25.25 5 29*] - [TR_pdw TR_t1w fa_pdw fa_t1w] values
-- **rfcorr.NHResFIL.tag** = 'New High-res FIL protocol';
-- **rfcorr.NHResFIL.P2_a** = [88.8623036106612,-114.526218941363,53.8168602253166];
-- **rfcorr.NHResFIL.P2_b** = [-0.132904017579521,0.113959390779008,0.960799295622202];
-- **rfcorr.NHResFIL.RFCorr** [*true*]
+- **imperfectSpoilCorr.NHResFIL.tag** = 'New High-res FIL protocol';
+- **imperfectSpoilCorr.NHResFIL.P2_a** = [88.8623036106612,-114.526218941363,53.8168602253166];
+- **imperfectSpoilCorr.NHResFIL.P2_b** = [-0.132904017579521,0.113959390779008,0.960799295622202];
+- **imperfectSpoilCorr.NHResFIL.enabled** [*hmri_def.imperfectSpoilCorr.enabled*]
 
 ##### 6. NEW  1mm protocol - seq version v2k (default)
 
 - **MPMacq_set.tags{6}** [*v2k*]
 - **MPMacq_set.vals{6}** [*24.5 24.5 6 21*] - [TR_pdw TR_t1w fa_pdw fa_t1w] values
-- **rfcorr.v2k.tag** = 'v2k protocol';
-- **rfcorr.v2k.P2_a** = [71.2817617982844,-92.2992876164017,45.8278193851731];
-- **rfcorr.v2k.P2_b** = [-0.137859046784839,0.122423212397157,0.957642744668469];
-- **rfcorr.v2k.RFCorr** [*true*]
+- **imperfectSpoilCorr.v2k.tag** = 'v2k protocol';
+- **imperfectSpoilCorr.v2k.P2_a** = [71.2817617982844,-92.2992876164017,45.8278193851731];
+- **imperfectSpoilCorr.v2k.P2_b** = [-0.137859046784839,0.122423212397157,0.957642744668469];
+- **imperfectSpoilCorr.v2k.enabled** [*hmri_def.imperfectSpoilCorr.enabled*]
 
 ##### 7. 800um protocol - seq version v3* released used by MEG group
 
@@ -296,17 +301,17 @@ NOTE: Correction parameters below were determined via Bloch-Torrey simulations b
 
 - **MPMacq_set.tags{6}** [*v3star*]
 - **MPMacq_set.vals{6}** [*25 25 6 21*] - [TR_pdw TR_t1w fa_pdw fa_t1w] values
-- **rfcorr.v3star.tag** = 'v3star protocol';
-- **rfcorr.v3star.P2_a** = [57.427573706259864,-79.300742898810441,39.218584751863879];
-- **rfcorr.v3star.P2_b** = [-0.121114060111119,0.121684347499374,0.955987357483519];
-- **rfcorr.v3star.RFCorr** [*true*]
+- **imperfectSpoilCorr.v3star.tag** = 'v3star protocol';
+- **imperfectSpoilCorr.v3star.P2_a** = [57.427573706259864,-79.300742898810441,39.218584751863879];
+- **imperfectSpoilCorr.v3star.P2_b** = [-0.121114060111119,0.121684347499374,0.955987357483519];
+- **imperfectSpoilCorr.v3star.enabled** [*hmri_def.imperfectSpoilCorr.enabled*]
 
 ##### Unknown protocol
 
 If the acquisition parameters are recognised as none of the above predefined sets, no RF spoiling correction will be applied.
 
-- **rfcorr.Unknown.tag** = 'Unknown protocol. No spoiling correction defined.'
-- **rfcorr.Unknown.RFCorr** [*false*]
+- **imperfectSpoilCorr.Unknown.tag** = 'Unknown protocol. No spoiling correction defined.'
+- **imperfectSpoilCorr.Unknown.enabled** [*false*]
 
 ### Process hMRI maps parameters
 
