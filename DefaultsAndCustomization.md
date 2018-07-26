@@ -125,7 +125,7 @@ NOTE: For acquisition parameters, default values are a fallback solution for B1 
     - **b0maskbrain** [*1*]: apply brain mask for distortion correction.
 
 - B1 acquisition parameters - **hmri_def.b1map.i3D_EPI.b1acq**      
-    - **beta** [*115:-5:65*]: range of nominal flip angles used.
+    - **beta** [*115:-5:65*]: range of nominal flip angles used. *Note: the SE/STE B1 mapping sequence uses a set of RF pulses with nominal flip angles beta, 2 * beta and beta to create pairs of spin echo and stimulated echo images.*
     - **TM** [*31.2*]: mixing time (stimulated echo).
     - **tert** [*540e-3 x 24*]: total EPI readout time (EchoSpacing * numberPElines).
     - **blipDIR** [*1*]: sign of blip-encoded k-space sampling (phase encoding direction).
@@ -157,6 +157,7 @@ NOTE: For acquisition parameters, default values are a fallback solution for B1 
 #### PRE-PROCESSED B1
 
 - Any B1 map precalculated using one of the above methods or another method can be used as pre-processed B1 input.
+- A scaling factor can be entered to convert the B1 map into appropriate units (the toolbox expects B1 maps in [p.u.] of the nominal flip angle).
 - No parameter relevant for customization.
              
 #### NO B1 BIAS CORRECTION
@@ -174,6 +175,17 @@ NOTE: For acquisition parameters, default values are a fallback solution for B1 
 - **qMRI_maps.QA** [*true*] - generate quality evaluation data.
 
 - **qMRI_maps.ACPCrealign** [*false*] - to realign qMRI maps to MNI. This parameter is kept for backward compatibility. It corresponds to the realignment implemented as part of the map calculation (see ```hmri_create_MTProt.m```). It is recommended to rather reorient all images prior any processing using the Auto-Reorient module provided with the toolbox (type ```help hmri_autoreorient``` for details or open the SPM > Tools > hMRI Tools > Auto-Reorient module in the Batch GUI).
+
+- **coreg2PDw** [*true*] - coregistration of all input images to the average (or TE=0 fit) PDw image. The coregistration step can be disabled using this flag (not recommended, only useful for simulated data). ADVANCED USER ONLY. 
+
+- **neco4R2sfit** [*4*] - minimum number of echoes to calculate R2s map. Strictly speaking, the minimum is 2. For a robust estimation, the minimum number of echoes required depends on many factors, amongst which:     
+    - SNR/resolution
+    - distribution/spacing between TEs: note that early echoes are more affected by the specific contrast, violating the assumption of a common decay between contrasts. 
+    - number of contrasts available (fewer echoes per contrast required for 3 (PDw, T1w, MTw) contrasts as compared to 2 or even 1).     
+    To be on the safe side, a minimum of 6 echoes is recommended (ESTATICS paper). Further studies are required to come up with more detailed and informed guidelines. Use fewer echoes at your own risk...! 
+
+- **UNICORT.PD** [*false*] - if *true*, uses the UNICORT-derived B1 transmit field bias for PD map calculation. ADVANCED USER ONLY. WARNING: this method has not been validated for PD calculation!
+- **UNICORT.MT** [*false*] - if *true*, uses the UNICORT-derived B1 transmit field bias for MT map calculation. ADVANCED USER ONLY. WARNING: this method has not been validated for MT calculation!
 
 #### RF SENSITIVITY BIAS CORRECTION
 
