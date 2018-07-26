@@ -157,7 +157,7 @@ NOTE: For acquisition parameters, default values are a fallback solution for B1 
 #### PRE-PROCESSED B1
 
 - Any B1 map precalculated using one of the above methods or another method can be used as pre-processed B1 input.
-- A scaling factor can be entered to convert the B1 map into appropriate units (the toolbox expects B1 maps in [p.u.] of the nominal flip angle).
+- A scaling factor can be entered to convert the pre-processed B1 map into appropriate units (the toolbox expects B1 maps in [p.u.] of the nominal flip angle).
 - No parameter relevant for customization.
              
 #### NO B1 BIAS CORRECTION
@@ -182,7 +182,8 @@ NOTE: For acquisition parameters, default values are a fallback solution for B1 
     - SNR/resolution
     - distribution/spacing between TEs: note that early echoes are more affected by the specific contrast, violating the assumption of a common decay between contrasts. 
     - number of contrasts available (fewer echoes per contrast required for 3 (PDw, T1w, MTw) contrasts as compared to 2 or even 1).     
-    To be on the safe side, a minimum of 6 echoes is recommended (ESTATICS paper). Further studies are required to come up with more detailed and informed guidelines. Use fewer echoes at your own risk...! 
+  
+  To be on the safe side, a minimum of 6 echoes is recommended (ESTATICS paper). Further studies are required to come up with more detailed and informed guidelines. Use fewer echoes at your own risk...! 
 
 - **UNICORT.PD** [*false*] - if *true*, uses the UNICORT-derived B1 transmit field bias for PD map calculation. ADVANCED USER ONLY. WARNING: this method has not been validated for PD calculation!
 - **UNICORT.MT** [*false*] - if *true*, uses the UNICORT-derived B1 transmit field bias for MT map calculation. ADVANCED USER ONLY. WARNING: this method has not been validated for MT calculation!
