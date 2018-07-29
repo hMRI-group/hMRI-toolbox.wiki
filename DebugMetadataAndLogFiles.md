@@ -19,9 +19,9 @@ A simple visual inspection of the maps will help you to spot quickly a few basic
 
 To visualise the maps, it is important to use appropriate windowing range. Typically, the following intensity ranges will provide good rendering:    
 - PD maps: [50 120] p.u.
-- MT saturation maps: [0 2]
+- MT saturation maps: [0 2] p.u.
 - R2* maps: [0 70] s-1
-- R1 maps: [0 1.5] s-1
+- R1 maps: [0 1.4] s-1
 
 The following example illustrates typical rendering of the maps:    
 
