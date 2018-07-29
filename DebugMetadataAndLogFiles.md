@@ -24,7 +24,7 @@ To visualise the maps, it is important to use appropriate windowing range. Typic
 - R1 maps: [0 1.4] s-1
 
 The following example illustrates typical rendering of the maps:    
-
+[test](pictures/DebugMetadataAndLogFiles_MPM_example_dataset_display_MT_PD_R1_R2s.png)
 
 ## Metadata
 
