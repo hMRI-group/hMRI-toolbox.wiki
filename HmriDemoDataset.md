@@ -60,7 +60,7 @@ centered within the head coil for the PD-weighted and T1-weighted acquisitions.
 
 The ZIP archive contains the following data:
 
-- `mfc_seste_b1map_v1e_0004`**: B1 mapping data (3D EPI SE/SESTE protocol)
+- `mfc_seste_b1map_v1e_0004`: B1 mapping data (3D EPI SE/SESTE protocol)
 - `gre_field_mapping_1acq_rl_0005`: B0 mapping data (2 magnitude images with different TE) 
 - `gre_field_mapping_1acq_rl_0006`: B0 mapping data (presubtracted phase image)
 - `mfc_smaps_v1a_Array_0007`: RF sensitivity mapping data (64 channel head coil)
