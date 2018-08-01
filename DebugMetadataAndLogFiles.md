@@ -22,6 +22,8 @@ To visualise the maps, it is important to use appropriate windowing range. Typic
 - MT saturation maps: [0 2] p.u.
 - R2* maps: [0 70] s-1
 - R1 maps: [0 1.4] s-1
+- B1 maps: [75 125] p.u.
+- RF sensitivity maps: [0 2] a.u.
 
 The following example illustrates typical rendering of the maps (processed from the [MPM example dataset](HmriDemoDataset)):    
 ![Example display maps with appropriate scaling](images/DebugMetadataAndLogFiles_MPM_example_dataset_display_MT_PD_R1_R2s.png)
