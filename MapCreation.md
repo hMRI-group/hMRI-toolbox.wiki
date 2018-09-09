@@ -183,6 +183,8 @@ Warning messages are only meant to make you aware of some of the processing step
 
 The four maps generated (MT, PT, R2s and R1) will be found in `derivative/Results`. These maps are the relevant ones for statistical analysis (see section on [Map Processing](Processing)). In `derivative/Results/Supplementary` are stored the processing parameters and various additional images. Given the strong inter-scan motion factor in the dataset (see details [here](HmriDemoDataset)), some maps are strongly artefacted.
 
+![Visual check of the results](images/MapCreation_tutorial_check_maps_run02_RFsensUScorr.png)
+
 #### ALTERNATIVE PROCESSING - MORE ROBUST RF SENSITIVITY BIAS CORRECTION
 
 By default (as used in the above step-by-step description), when no RF sensitivity data are available, Unified Segmentation is used to estimate the Bias Field related to the receiver field profile. If RF sensitivity data are available (as is the case in the hMRI demo dataset), a more robust and especially more motion-insensitive correction can be applied. The following steps are to be taken in addition to the ones decribed above:
@@ -196,6 +198,8 @@ By default (as used in the above step-by-step description), when no RF sensitivi
 #### *BETTER* RESULTS DESCRIPTION
 
 Thanks to the per-contrast RF sensitivity maps used for RF sensitivity bias correction, motion artefacts observed previously are strongly reduced. However, the RF sensitivity maps are not fully bias-free themselves! The RF sensitivity maps are calculated assuming that the body coil sensitivity profile in homogeneous, which is usually not the case on modern 2-channel body coils. Therefore, the calculated RF sensitivity maps are modulated by the body coil RF sensitivity profile, which will be visible on the calculated PD maps in particular. Overall, the improvement in terms of scan-rescan reproducibility and inter-scan motion insensitivity observed with the `Per contrast` option is still worth the hassle of acquiring and using such data. 
+
+![Visual check of the results](images/MapCreation_tutorial_check_maps_run03_RFsensmapscorr.png)
 
 [hmri-defaults]: ../blob/master/config/hmri_defaults.m
 [hmri-defaults-local]: ../blob/master/config/local/hmri_defaults_local.m
