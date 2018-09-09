@@ -167,7 +167,7 @@ This example will take you step-by-step through the processing (map creation par
 1. Go to `SPM` > `Tools` > `hMRI Tools` > `Create hMRI maps` (Batch GUI).
 1. In `Output choice`, select `Output directory` and specify the newly created `derivative` directory as output directory.
 1. In `B1 bias correction` > `B1 input`, select all the volumes found in `mfc_seste_b1map_v1e_0004` (keep alphabetical order).
-1. In `B1 bias correction` > `B0 input`, select all the volumes found in `gre_field_mapping_1acq_rl_0005` and gre_field_mapping_1acq_rl_0006 (in that order).
+1. In `B1 bias correction` > `B0 input`, select all the volumes found in `gre_field_mapping_1acq_rl_0005` and `gre_field_mapping_1acq_rl_0006` (in that order).
 1. In `Multiparameter input images` > `MT images`, select all the volumes found in `mtw_mfc_3dflash_v1i_R4_0012` (keep alphabetical order).
 1. In `Multiparameter input images` > `PD images`, select all the volumes found in `pdw_mfc_3dflash_v1i_R4_0009` (keep alphabetical order).
 1. In `Multiparameter input images` > `T1 images`, select all the volumes found in `t1w_mfc_3dflash_v1i_R4_0015` (keep alphabetical order).
