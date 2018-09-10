@@ -25,8 +25,15 @@ To visualise the maps, it is important to use appropriate windowing range. Typic
 - B1 maps: [75 125] p.u.
 - RF sensitivity maps: [0 2] a.u.
 
-The following example illustrates typical rendering of the maps (processed from the [MPM example dataset](HmriDemoDataset)):    
+A `Quality tools` module is currently under development, implementing a series of (basic) quality assessment tools, mainly based on visual inspection of the results, as a first step. It is available in the following [QC (quality control) branch](https://github.molgen.mpg.de/ebalteau/Toolbox/tree/QC). The branch is kept synched with the [last version of the toolbox](https://github.molgen.mpg.de/hMRI-group/Toolbox). The selected images are displayed with predefined windowing and saved as PNG files for quick visual inspection. See the help available in the SPM Batch GUI of the `Quality tools` module.
+
+*WARNING - The current version of the `Quality tools` is not meant to automatically flag anomalies. The assessment still relies on the expertise of the person visualizing the data! Moreover, the PNG files saved don't show everything, and anomalies can still keep unnoticed.*
+
+The following example illustrates typical rendering of the maps (processed from the [MPM example dataset](HmriDemoDataset), see [tutorial for map creation](MapCreation#example)) as rendered using SPM CheckReg and manual adjustment of the intensity ranges:    
 ![Example display maps with appropriate scaling](images/DebugMetadataAndLogFiles_MPM_example_dataset_display_MT_PD_R1_R2s.png)
+
+The next example shows the same data displayed using the `Quality tools > Visual check` module:      
+![Visual check of the results](images/MapCreation_tutorial_check_maps_run03_RFsensmapscorr.png)
 
 ## Metadata
 
