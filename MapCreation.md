@@ -181,7 +181,7 @@ Warning messages are only meant to make you aware of some of the processing step
 
 #### RESULTS DESCRIPTION
 
-The four maps generated (MT, PT, R2s and R1) will be found in `derivative/Results`. These maps are the relevant ones for statistical analysis (see section on [Map Processing](Processing)). In `derivative/Results/Supplementary` are stored the processing parameters and various additional images. Given the strong inter-scan motion factor in the dataset (see details [here](HmriDemoDataset)), some maps are strongly artefacted.
+The four maps generated (MT, PT, R2s and R1) will be found in `derivative/Results`. These maps are the relevant ones for statistical analysis (see section on [Map Processing](Processing)). In `derivative/Results/Supplementary` are stored the processing parameters and various additional images. Given the strong inter-scan motion factor in the dataset (affecting the MTw data, see details [here](HmriDemoDataset)), the MT map is strongly artefacted. The R2* map is not affected by such inter-scan motion, althoug including data input from all three contrasts (PDw, T1w and MTw). The PD and R1 maps do not rely on the MTw data and do not suffer from the same inhomogeneity. In addition, the PD map is corrected for RF sensitivity bias by applying the US algorithm.
 
 ![Visual check of the results](images/MapCreation_tutorial_check_maps_run02_RFsensUScorr.png)
 
@@ -197,7 +197,7 @@ By default (as used in the above step-by-step description), when no RF sensitivi
 
 #### *BETTER* RESULTS DESCRIPTION
 
-Thanks to the per-contrast RF sensitivity maps used for RF sensitivity bias correction, motion artefacts observed previously are strongly reduced. However, the RF sensitivity maps are not fully bias-free themselves! The RF sensitivity maps are calculated assuming that the body coil sensitivity profile in homogeneous, which is usually not the case on modern 2-channel body coils. Therefore, the calculated RF sensitivity maps are modulated by the body coil RF sensitivity profile, which will be visible on the calculated PD maps in particular. Overall, the improvement in terms of scan-rescan reproducibility and inter-scan motion insensitivity observed with the `Per contrast` option is still worth the hassle of acquiring and using such data. 
+Thanks to the per-contrast RF sensitivity maps used for RF sensitivity bias correction, motion artefacts observed previously are strongly reduced (see MT map in particular). However, the RF sensitivity maps are not fully bias-free themselves! The RF sensitivity maps are calculated assuming that the body coil sensitivity profile in homogeneous, which is usually not the case on modern 2-channel body coils. Therefore, the calculated RF sensitivity maps are modulated by the body coil RF sensitivity profile, which will be visible on the calculated PD maps in particular. Overall, the improvement in terms of scan-rescan reproducibility and inter-scan motion insensitivity observed with the `Per contrast` option is still worth the hassle of acquiring and using such data. 
 
 ![Visual check of the results](images/MapCreation_tutorial_check_maps_run03_RFsensmapscorr.png)
 
