@@ -157,7 +157,7 @@ Since acquisition parameters as well as processing parameters can be site- and s
 
 ## Example
 
-This example will take you step-by-step through the processing (map creation part) of the hMRI demo dataset available [here][hMRI-dataset-zip-to-download]. Unless specified, default settings should be left unchanged.
+This example will take you step-by-step through the processing (map creation part) of the hMRI demo dataset available [here][hMRI-dataset-zip-to-download]. Unless specified, default settings should be left unchanged. See the [Debug tips & tricks](DebugMetadataAndLogFiles#visual-inspection-of-the-created-maps) section for tips about displaying the created maps for visual inspection.
 
 #### STEPS TO SET UP AND RUN THE MAP CREATION MODULE
 
