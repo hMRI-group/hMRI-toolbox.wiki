@@ -20,6 +20,9 @@ an on-going project that will be updated regularly.
 **[GET STARTED](GetStarted)**    
 Instructions to install the toolbox, examples for setting up the acquisition protocol. 
 
+**[TOOLBOX DEVELOPMENT](DevelopmentGuidelines)**    
+Description of the development process and guidelines for developers. 
+
 **[JSON METADATA AND DICOM IMPORT](MetadataLibrary)**     
 DICOM to NIFTI conversion retrieving the whole DICOM header, tools for metadata handling (get, set and search tools), to keep track of acquisition and processing parameters at each step of the process.
      
