@@ -34,7 +34,7 @@ The following steps describe how to get your own copy of the toolbox in a direct
 
 ### Download the latest release
 
-For users of the hMRI toolbox who do not plan to modify the code by themselves, it is recommended to download the latest release from the [Releases](https://github.molgen.mpg.de/hMRI-group/Toolbox/releases) page. After download, unzip the compressed file and proceed with the installation instructions below (skip the next section for developers). For information on the various releases and related changes, please refer to the [Releases](Releases) wiki page.
+For users of the hMRI toolbox who do not plan to modify the code by themselves, it is recommended to download the latest release from the [hMRI Releases](https://github.molgen.mpg.de/hMRI-group/Toolbox/releases) page. After download, unzip the compressed file and proceed with the installation instructions below (skip the next section for developers). For information on the various releases and related changes, please refer to the [Releases wiki page](Releases).
 
 ### For developers and advanced users
 
