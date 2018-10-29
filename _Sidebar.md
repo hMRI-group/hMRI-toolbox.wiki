@@ -6,7 +6,8 @@
 **[PROCESSING](Processing)**     
 **[DEFAULTS & CUSTOMIZATION](DefaultsAndCustomization)**    
 **[DEBUG TIPS & TRICKS](DebugMetadataAndLogFiles)**       
+**[DEVELOP & CONTRIBUTE](Contribute)**     
+**[RELEASES & VERSIONING](Releases)**       
 **[DEMO DATASET](HmriDemoDataset)**       
-**[HELP](HelpScripts)**     
 **[REFERENCES](References)**      
 **[CONTACT](Contact)**      
