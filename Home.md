@@ -42,10 +42,10 @@ how to customise them and when!
 **[DEBUG TIPS & TRICKS](DebugMetadataAndLogFiles)**      
 Guidelines and good practices to make sure your data are processed as expected, with the help of information stored in the metadata associated to the images & maps and in the parameters and messages log files. 
 
-**[DEVELOP & CONTRIBUTE](Contribute)**
+**[DEVELOP & CONTRIBUTE](Contribute)**        
 Contributing to the hMRI-toolbox can be done in many ways and at many levels, from users to experienced developers, from using the mailing list to implement a new feature. 
 
-**[RELEASES & VERSIONING](Releases)**
+**[RELEASES & VERSIONING](Releases)**        
 Information about the release process, the existing releases and related changes.
 
 **[DEMO DATASET](HmriDemoDataset)**     
