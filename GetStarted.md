@@ -9,8 +9,8 @@ Before using the hMRI toolbox, please read the [README.md](../blob/master/README
 [SOFTWARE REQUIREMENTS](#software-requirements)     
 [INSTALL THE TOOLBOX](#install-the-toolbox)     
 [DOWNLOAD DATASET & PROTOCOL EXAMPLES](#download-dataset--protocol-examples)      
-[TUTORIALS](#tutorials)     
-
+[TUTORIALS](#tutorials)            
+[HELP & RESOURCES](#help-and-resources)
  
 ## Software requirements
 
@@ -43,7 +43,7 @@ the toolbox repository within that directory:
 ```text
 $ git clone https://github.molgen.mpg.de/hMRI-group/Toolbox.git hMRI-Toolbox
 ```
-For more details on development guidelines, please refer to the [Develop and Contribute](Contribute) wiki page.
+For more details on development guidelines, please refer to the [Develop & Contribute](Contribute) wiki page.
 
 ### Redirection script
 
@@ -73,8 +73,12 @@ Examples and tutorials are based on the hMRI demo dataset available [here][hMRI-
 
 ## Help and resources
 
+The present **Wiki** is the main source of information to learn about how to use the toolbox and how it works, together with the toolbox paper ([pre-print](http://dx.doi.org/10.20347/WIAS.PREPRINT.2527)).
+ 
+On top of this Wiki, help information can be found in the **Help section of each matlab script** (or by typing `help <function>` in Matlab) and in the **SPM Batch GUI** in the Help box at the bottom of the Batch window. 
 
+If you cannot find the expected information above, you may want to browse the [**mailing list archive**](https://www.jiscmail.ac.uk/cgi-bin/webadmin?A0=HMRI-TOOLBOX) (you must register to the mailing list, get a password and log in as registered user to access the archive) or the [**issue tracking system**](https://github.molgen.mpg.de/hMRI-group/Toolbox/issues).
 
-
+If you still cannot find an answer to your question or a solution to your issue, you can either send an email to the mailing list or open a new issue. Quidelines and practical information on using the mailing list and the issue tracking system can be found on the [Develop & Contribute](Contribute) wiki page. 
 
 [hMRI-dataset-zip-to-download]: HmriDemoDataset
