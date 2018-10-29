@@ -22,21 +22,36 @@ You'll need Matlab to run the hMRI toolbox. Matlab versions from release R2012b 
 
 The hMRI toolbox relies on SPM functionalities and has been developed based on [SPM12 (version 12.3 - r6906)](http://www.fil.ion.ucl.ac.uk/spm/software/spm12/). It is recommended to have the latest release of SPM at hand [(see new version 12.4 - r7219)](http://www.fil.ion.ucl.ac.uk/spm/software/spm12/), and make sure you added the SPM root directory to your Matlab Path.
 
+### Git
+
+For users who wish to keep their version of the hMRI toolbox up-to-date with the repository, and developers who wish to [contribute](Contribute) to the toolbox development, it is necessary to have Git installed. You can download Git [here](https://git-scm.com/downloads). See the [Git documentation pages](https://git-scm.com/doc) to get started if you are new to Git.
+
 ## Install the toolbox
 
-It is recommended to clone the hMRI-Toolbox repository and keep your version regularly up-to-date. A simple way to do so is decribed below. See the [git documentation pages](https://git-scm.com/doc) to get started with git if you are new to it.
+The installation procedure allows users to manage the hMRI toolbox repository independently from their SPM installation, thanks to a [redirection script](#redirection-script). This is
+especially convenient when a version control system is used for SPM as well.
+The following steps describe how to get your own copy of the toolbox in a directory of your choice and how to make it available as an SPM tool. 
 
-### Clone the repository
+### Download the latest release
 
-The following command (git command line) will create an hMRI-Toolbox directory in the current directory and clone 
+For users of the hMRI toolbox who do not plan to modify the code by themselves, it is recommended to download the latest release from the [Releases](https://github.molgen.mpg.de/hMRI-group/Toolbox/releases) page. After download, unzip the compressed file and proceed with the installation instructions below (skip the next section for developers). For information on the various releases and related changes, please refer to the [Releases](Releases) wiki page.
+
+### For developers and advanced users
+
+IF you are an advanced user, you might want to clone the hMRI toolbox repository and keep your version regularly up-to-date. The following Git command line will create a hMRI toolbox directory in the current directory and clone 
 the toolbox repository within that directory:     
-```git clone https://github.molgen.mpg.de/hMRI-group/Toolbox.git hMRI-Toolbox```
+```text
+$ git clone https://github.molgen.mpg.de/hMRI-group/Toolbox.git hMRI-Toolbox
+```
+For more details on development guidelines, please refer to the [Develop and Contribute](Contribute) wiki page.
 
 ### Redirection script
 
+The redirection script is a short script to be copied to your SPM/toolbox directory. It will point to the full implementation of the hMRI toolbox, thus making it available as an SPM tool. The following steps describe how to proceed:
+
 - Create *(empty)* directory ```hMRI``` into ```<path-to-your-spm>/toolbox```    
 - Copy ```hMRI-Toolbox/install/tbx_cfg_hmri_redirect.m``` into ```<path-to-your-spm>/toolbox/hMRI```
-- Add the path to the hMRI-Toolbox directory (full implementation of the hMRI-Toolbox) to your Matlab Path.
+- Add the path to the hMRI-Toolbox directory (the unzipped release or your local repository containing the full implementation of the hMRI-Toolbox) to your Matlab Path.
 
 ### Very first test
 
@@ -55,6 +70,9 @@ Examples and tutorials are based on the hMRI demo dataset available [here][hMRI-
 #### LIST OF AVAILABLE EXAMPLES:    
 - [Map creation step-by-step example](MapCreation#example)
 - [Toolbox configuration and customization examples](DefaultsAndCustomization#examples)
+
+## Help and resources
+
 
 
 
