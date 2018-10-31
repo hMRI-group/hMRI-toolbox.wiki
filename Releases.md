@@ -14,13 +14,9 @@ Official releases and tags are listed on the [repository's releases page][releas
 
 The versions, notable changes between them and their backward compatibility are documented in the [CHANGELOG.md][changelog-md] file.
 
-The [master branch][master-branch] of the repository may include recent developments not included in the last official release, but it is not a development branch.        
-The master branch can include additional small bug fixes and minor changes, but no major changes impairing the backward compatibility of the toolbox.       
-Changes are documented in the [CHANGELOG.md][changelog-md] file.        
-Refer to the diff link on the [releases page][releases-page] 
-(`commit(s) to master since this release`) to compare a release to the current state of the master branch.
+The [master branch][master-branch] of the repository may include recent developments not included in the last official release, but it is not a development branch. The master branch can include additional small bug fixes and minor changes, but no major changes impairing the backward compatibility of the toolbox. Refer to the diff link on the [releases page][releases-page] (`commit(s) to master since this release`) to compare a release to the current state of the master branch.
 
-Developments are carried out on the developer's own repository forked from the master branch, and merged to the master branch when appropriate (see [Develop & Contribute](Contribute)).
+Developments are carried out on the developer's own repository forked from the master branch, and merged to the master branch when appropriate (see [Develop & Contribute](Contribute) for details).
 
 ## Versioning
 
@@ -35,9 +31,7 @@ The format of the version number is major.minor.patch. For example:
 
 ### Step-by-step release process
 
-The release of a new version proceeds as follows:
-
-*When bug fixes, minor and/or major changes have been accepted and pulled to the master branch for a new release, in a clean copy of the repository...*
+*The notes below describe how the release of a new version proceeds. They are meant to clarify the way version numbers evolve and what is their relation to the current master branch. The step-by-step process described is applied in a clean copy of the repository, when bug fixes, minor and/or major changes have been accepted and pulled to the master branch for a new release...*
 
 - *Run all unit tests - process under development*
 - Update [CHANGELOG.md][changelog-md] including the new version number, the release date and a summary of the changes + Commit
@@ -56,7 +50,7 @@ The [version.txt][version-txt] and [CHANGELOG.md][changelog-md] files are theref
 
 Please report them (for [CHANGELOG.md][changelog-md], the last entry is all we need) when reporting a bug or issue.
 
-Note that only the version number contained in [version.txt][version-txt] is logged in the JSON files accompanying the output of the hMRI-toolbox modules. 
+Note that only the version number contained in [version.txt][version-txt] is logged into the JSON files accompanying the output of the hMRI-toolbox modules. 
 
 [changelog-md]: ../blob/master/CHANGELOG.md
 [version-txt]: ../blob/master/version.txt
