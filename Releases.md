@@ -10,14 +10,14 @@ Even though backward compatibility is preserved between some of the releases, **
 
 ## Releases and master branch
 
-Official releases and tags are listed on the [repository's releases page](//github.molgen.mpg.de/hMRI-group/Toolbox/releases).
+Official releases and tags are listed on the [repository's releases page][releases-page].
 
 The versions, notable changes between them and their backward compatibility are documented in the [CHANGELOG.md][changelog-md] file.
 
 The [master branch][master-branch] of the repository may include recent developments not included in the last official release, but it is not a development branch.        
 The master branch can include additional small bug fixes and minor changes, but no major changes impairing the backward compatibility of the toolbox.       
 Changes are documented in the [CHANGELOG.md][changelog-md] file.        
-Refer to the diff link on the [releases page](//github.molgen.mpg.de/hMRI-group/Toolbox/releases) 
+Refer to the diff link on the [releases page][releases-page] 
 (`commit(s) to master since this release`) to compare a release to the current state of the master branch.
 
 Developments are carried out on the developer's own repository forked from the master branch, and merged to the master branch when appropriate (see [Develop & Contribute](Contribute)).
@@ -60,4 +60,5 @@ Note that only the version number contained in [version.txt][version-txt] is log
 
 [changelog-md]: ../blob/master/CHANGELOG.md
 [version-txt]: ../blob/master/version.txt
-[master-branch]: ../blob/master
+[master-branch]: ..
+[releases-page]: ../releases
