@@ -58,6 +58,6 @@ Please report them (for [CHANGELOG.md][changelog-md], the last entry is all we n
 
 Note that only the version number contained in [version.txt][version-txt] is logged in the JSON files accompanying the output of the hMRI-toolbox modules. 
 
-[changelog-md]: ../../blob/master/CHANGELOG.md
-[version-txt]: ../../blob/master/version.txt
-[master-branch]: ../../blob/master
+[changelog-md]: ../blob/master/CHANGELOG.md
+[version-txt]: ../blob/master/version.txt
+[master-branch]: ../blob/master
