@@ -6,7 +6,9 @@
 
 In general, using the latest version of the toolbox is recommended. 
 However, for a given study, it is recommended to process all the data with the same version of the toolbox. 
-Even though backward compatibility is preserved between some of the releases, **do not update the toolbox version half-way into processing your data!**
+Even though backward compatibility is preserved between some of the releases, **do not update the toolbox version half-way into processing your data!** 
+
+Please **report the release version number** used when describing and publishing your results.
 
 ## Releases and master branch
 
