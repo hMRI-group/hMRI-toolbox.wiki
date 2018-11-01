@@ -5,8 +5,8 @@
 ## Important note
 
 In general, using the latest version of the toolbox is recommended. 
-However, for a given study, it is recommended to process all the data with the same version of the toolbox. 
-Even though backward compatibility is preserved between some of the releases, **do not update the toolbox version half-way into processing your data!** 
+However, for a given study, it is important to process all the data with the same version of the toolbox. 
+**Do not update the toolbox version halfway through processing your data!** 
 
 Please **report the release version number** used when describing and publishing your results.
 
@@ -18,7 +18,7 @@ The versions, notable changes between them and their backward compatibility are 
 
 The [master branch][master-branch] of the repository may include recent developments not included in the last official release, but it is not a development branch. The master branch can include additional small bug fixes and minor changes, but no major changes impairing the backward compatibility of the toolbox. Refer to the diff link on the [releases page][releases-page] (`commit(s) to master since this release`) to compare a release to the current state of the master branch.
 
-Developments are carried out on the developer's own repository forked from the master branch, and merged to the master branch when appropriate (see [Develop & Contribute](Contribute) for details).
+Developments are carried out on the developer's own repository forked from the master branch and merged to the master branch when appropriate (see [Develop & Contribute](Contribute) for details).
 
 ## Versioning
 
@@ -33,7 +33,7 @@ The format of the version number is major.minor.patch. For example:
 
 ### Step-by-step release process
 
-*The notes below describe how the release of a new version proceeds. They are meant to clarify the way version numbers evolve and what is their relation to the current master branch. The step-by-step process described is applied in a clean copy of the repository, when bug fixes, minor and/or major changes have been accepted and pulled to the master branch for a new release...*
+*The notes below describe how to release a new version. They are meant to clarify the way version numbers change and their relation to the current master branch. The process described below is applied in a clean copy of the repository, when bug fixes, minor and/or major changes have been accepted and pulled to the master branch for a new release...*
 
 - *Run all unit tests - process under development*
 - Update [CHANGELOG.md][changelog-md] including the new version number, the release date and a summary of the changes + Commit
