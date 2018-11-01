@@ -33,26 +33,26 @@ The format of the version number is major.minor.patch. For example:
 
 ### Step-by-step release process
 
-*The notes below describe how to release a new version. They are meant to clarify the way version numbers change and their relation to the current master branch. The process described below is applied in a clean copy of the repository, when bug fixes, minor and/or major changes have been accepted and pulled to the master branch for a new release...*
+*These notes describe how to release a new version. They are meant to clarify the way version numbers change and their relation to the current master branch. The process described is applied in a clean copy of the repository, after all bug fixes and changes have been accepted and merged into the master branch for a new release.*
 
 - *Run all unit tests - process under development*
-- Update [CHANGELOG.md][changelog-md] including the new version number, the release date and a summary of the changes + Commit
+- Update [CHANGELOG.md][changelog-md] to include the new version number, the release date and a summary of the changes + Commit
 - Update [version.txt][version-txt] (e.g. from `v0.1.2-dev` to `v0.1.2`) + Commit
 - Tag the release and upload it to the public repository
 - Update [version.txt][version-txt] again (e.g. from `v0.1.2` to `v0.1.3-dev`) + Commit
 - Update [CHANGELOG.md][changelog-md] with new empty entry (e.g. `v0.1.3-dev`) + Commit
-- Push all commits to the repository.
+- Push all commits to the public repository.
 
 ### Version tracking
 
-Between releases, the [CHANGELOG.md][changelog-md] file should be kept up-to-date by filling-in the new version entry with a *summary* of the changes. 
+Between releases, the [CHANGELOG.md][changelog-md] file should be kept up-to-date by filling in the new version entry with a *summary* of the changes. 
 The *detailed* list of changes can be obtained by checking individual commits. 
 
 The [version.txt][version-txt] and [CHANGELOG.md][changelog-md] files are therefore the landmarks of the current version.
 
 Please report them (for [CHANGELOG.md][changelog-md], the last entry is all we need) when reporting a bug or issue.
 
-Note that only the version number contained in [version.txt][version-txt] is logged into the JSON files accompanying the output of the hMRI-toolbox modules. 
+Note that only the version number contained in [version.txt][version-txt] is logged in the JSON files accompanying the output of the hMRI-toolbox modules. 
 
 [changelog-md]: ../blob/master/CHANGELOG.md
 [version-txt]: ../blob/master/version.txt
