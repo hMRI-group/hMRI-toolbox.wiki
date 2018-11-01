@@ -50,9 +50,9 @@ NOTE: *Before* release, the update of the version number may include more than s
 Between releases, the [CHANGELOG.md][changelog-md] file should be kept up-to-date by filling in the new version entry with a *summary* of the changes.
 The *detailed* list of changes can be obtained by checking individual commits. 
 
-The [version.txt][version-txt] and [CHANGELOG.md][changelog-md] files are therefore the landmarks of the current version.
+The [version.txt][version-txt] and [CHANGELOG.md][changelog-md] files are therefore the (humanly readable) landmarks of the current version.
 
-When opening an issue, please report them together with the hash number  (for [CHANGELOG.md][changelog-md], the last entry is all we need) when reporting a bug or issue.
+Please report the version number from [version.txt][version-txt] when opening an issue or emailing a question. If you're using the version from the master branch, please also report the latest commit hash known on the public repository.
 
 Note that only the version number contained in [version.txt][version-txt] is logged in the JSON files accompanying the output of the hMRI-toolbox modules. 
 
