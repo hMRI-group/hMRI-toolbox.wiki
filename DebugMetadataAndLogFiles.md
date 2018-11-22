@@ -1,6 +1,8 @@
 ###### [Back to hMRI home page](Home)
 
-# Debug tips & tricks
+# Tips & tricks
+
+Description of the tools available to automatise data processing and control results quality.
 
 ## Content
     
