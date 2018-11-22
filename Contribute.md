@@ -115,7 +115,7 @@ elements installed on your system (see also the [Get started](GetStarted) page):
 
 The following steps are described using the command line tool for `git`.
 
-You must create a GitHub account or sign in to your existing account to proceed.
+You must create a GitHub account or sign into your existing account to proceed.
 
 ### Step 1: Fork
 
