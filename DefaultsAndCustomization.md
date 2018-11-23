@@ -4,7 +4,7 @@
 
 The toolbox provides the user with a series of standard default acquisition and processing parameters.
 These parameters will allow the user to run the toolbox for the most standard acquisition protocols without any further customization. However, customization is possible and necessary to open the toolbox usability to a wide range of protocols. Therefore, the default parameters can be customised to match the user's own site- or protocol-specific setup.
-The parameters are described [below](#list-of-parameters) and can be found in the [```config```](../blob/master/config) directory.
+The parameters are described [below](#list-of-parameters) and can be found in the [`config`](../blob/master/config) directory.
 Some parameters are meant to be easily and safely modified by any user, while others should only
 be modified by advanced users.
 
@@ -17,38 +17,38 @@ be modified by advanced users.
 
 ## Organization of the defaults
 
-Defaults parameters provided by the toolbox are stored in the  [```config```](../blob/master/config) (root) directory of the toolbox.
+Defaults parameters provided by the toolbox are stored in the  [`config`](../blob/master/config) (root) directory of the toolbox.
 These **standard default parameters** should never be modified. 
-Template files to define local, **customized default parameters** are stored in the  [```config/local```](../blob/master/config/local) directory.
-These template files can be modified appropriately and saved under a meaningful name to be loaded in the ```Configure toolbox``` module and used in the ```Create hMRI maps``` and ```Process hMRI maps``` modules.
+Template files to define local, **customized default parameters** are stored in the  [`config/local`](../blob/master/config/local) directory.
+These template files can be modified appropriately and saved under a meaningful name to be loaded in the `Configure toolbox` module and used in the `Create hMRI maps` and `Process hMRI maps` modules.
 
 Unlike the processing parameters, the acquisition parameters are retrieved from the input images 
 if [metadata](MetadataLibrary) are available. Acquisision parameters specified in the defaults are only provided as a 
 fallback solution when no metadata are available. Since acquisition parameters are more likely to vary 
 from protocol to protocol, the use of metadata is strongly recommended (see [JSON metadata and DICOM import](MetadataLibrary)). For some non-product sequences though, metadata might not be retrievable and default acquisition parameters must be customized (see below).
 
-During data processing, default parameters are stored in a global variable ```hmri_def``` and default values can be retrieved using [```hmri_get_defaults.m```](../blob/master/hmri_get_defaults.m).
+During data processing, default parameters are stored in a global variable `hmri_def` and default values can be retrieved using [`hmri_get_defaults.m`](../blob/master/hmri_get_defaults.m).
 
 ## Customization of the defaults
 
 The default parameters can be customised to match the user's own site- or protocol-specific setup.
-Templates for customised default files are stored in the [```config/local```](../blob/master/config/local) directory 
+Templates for customised default files are stored in the [`config/local`](../blob/master/config/local) directory 
 and can be modified and saved with meaningful names by the user.
 Note that some parameters should only be modified by advanced users 
 who are aware of the underlying theory and implementation of the toolbox.
-The user can refer to the [```hmri_local_defaults.m```](../blob/master/config/local/hmri_local_defaults.m) help where parameters are divided between
+The user can refer to the [`hmri_local_defaults.m`](../blob/master/config/local/hmri_local_defaults.m) help where parameters are divided between
 basic parameters and advanced parameters, and to the [list](#list-of-parameters) below.
 
 ### Customize global parameters
 
 The standard default parameters are defined in 
-[```config/hmri_defaults.m```](../blob/master/config/hmri_defaults.m) and the corresponding template 
-file for customization is [```config/local/hmri_local_defaults.m```](../blob/master/config/local/hmri_local_defaults.m).
-Parameters defined in the template [```config/local/hmri_local_defaults.m```](../blob/master/config/local/hmri_local_defaults.m) are identical to the ones defined in [```config/hmri_defaults.m```](../blob/master/config/hmri_defaults.m). 
+[`config/hmri_defaults.m`](../blob/master/config/hmri_defaults.m) and the corresponding template 
+file for customization is [`config/local/hmri_local_defaults.m`](../blob/master/config/local/hmri_local_defaults.m).
+Parameters defined in the template [`config/local/hmri_local_defaults.m`](../blob/master/config/local/hmri_local_defaults.m) are identical to the ones defined in [`config/hmri_defaults.m`](../blob/master/config/hmri_defaults.m). 
 
-Make a copy of the template with a suffix that is meaningful (e.g. ```config/local/hmri_local_defaults_mystudy.m```) and modify it according to your needs and objectives. It is recommended to delete all unchanged entries and keep the modified parameters only, to improve readability (one can more easily see what parameters are specific to a given study or data processing).
+Make a copy of the template with a suffix that is meaningful (e.g. `config/local/hmri_local_defaults_mystudy.m`) and modify it according to your needs and objectives. It is recommended to delete all unchanged entries and keep the modified parameters only, to improve readability (one can more easily see what parameters are specific to a given study or data processing).
 
-In the SPM Batch GUI, select the ```Configure toolbox``` module first. It must be in first position before any other module from the hMRI toolbox. Select your customised default file. Standard defaults from ```hmri_defaults.m``` will be used except for the ones you modified, which will overwrite the standard ones. Then select ```Create hMRI maps``` or ```Process hMRI maps```. A different default file can be used for map creation and for map processing. The ```Configure toolbox``` module can be inserted both before the ```Create hMRI maps``` and ```Process hMRI maps``` modules, with a different customised default file for each module.
+In the SPM Batch GUI, select the `Configure toolbox` module first. It must be in first position before any other module from the hMRI toolbox. Select your customised default file. Standard defaults from `hmri_defaults.m` will be used except for the ones you modified, which will overwrite the standard ones. Then select `Create hMRI maps` or `Process hMRI maps`. A different default file can be used for map creation and for map processing. The `Configure toolbox` module can be inserted both before the `Create hMRI maps` and `Process hMRI maps` modules, with a different customised default file for each module.
 
 ### Customize B1 mapping acquisition and processing parameters
 
@@ -60,17 +60,17 @@ B1 mapping and B1 bias correction parameters can be customized for three types o
 Most of the time, no customization is required for B1 mapping parameters. However, when required, the customization comes handy e.g. to handle data without available metadata (this includes data from a B1 mapping protocol unknown from the toolbox). Such an [example](#examples) is provided at the bottom of this page.
 
 The standard default parameters for B1 mapping acquisition are defined in 
-[```config/hmri_b1_standard_defaults.m```](../blob/master/config/hmri_b1_standard_defaults.m) and the corresponding template file for customization is [```config/local/hmri_b1_local_defaults.m```](../blob/master/config/local/hmri_b1_local_defaults.m).
-Parameters defined in the template [```config/local/hmri_b1_local_defaults.m```](../blob/master/config/local/hmri_b1_local_defaults.m) are identical to the ones defined in [```config/hmri_b1_standard_defaults.m```](../blob/master/config/hmri_b1_standard_defaults.m). 
+[`config/hmri_b1_standard_defaults.m`](../blob/master/config/hmri_b1_standard_defaults.m) and the corresponding template file for customization is [`config/local/hmri_b1_local_defaults.m`](../blob/master/config/local/hmri_b1_local_defaults.m).
+Parameters defined in the template [`config/local/hmri_b1_local_defaults.m`](../blob/master/config/local/hmri_b1_local_defaults.m) are identical to the ones defined in [`config/hmri_b1_standard_defaults.m`](../blob/master/config/hmri_b1_standard_defaults.m). 
 
-Make a copy of the template with a suffix that is meaningful (e.g. ```config/local/hmri_b1_local_defaults_myB1protocol.m```) and modify it according to your needs and objectives. It is recommended to delete all unchanged entries and keep the modified parameters only, to improve readability (one can more easily see what parameters are specific to the customized B1 protocol).
+Make a copy of the template with a suffix that is meaningful (e.g. `config/local/hmri_b1_local_defaults_myB1protocol.m`) and modify it according to your needs and objectives. It is recommended to delete all unchanged entries and keep the modified parameters only, to improve readability (one can more easily see what parameters are specific to the customized B1 protocol).
 
-In the ```Create hMRI maps``` module of the SPM Batch GUI, select the ```B1 type```. If you choose 3D_AFI, 3D_EPI or UNICORT, you can additionally select a customised default file. Standard defaults from ```hmri_b1_standard_defaults.m``` will be used except for the ones you modified, which will overwrite the standard ones. 
+In the `Create hMRI maps` module of the SPM Batch GUI, select the `B1 type`. If you choose 3D_AFI, 3D_EPI or UNICORT, you can additionally select a customised default file. Standard defaults from `hmri_b1_standard_defaults.m` will be used except for the ones you modified, which will overwrite the standard ones. 
 
 ## List of parameters
 
-All parameters are stored in a global variable ```hmri_def``` which
-is a structure containing the fields described below. Default values can easily be retrieved using [```hmri_get_defaults.m```](../blob/master/hmri_get_defaults.m). Most fields are listed below as **name** [*default value*] - description.
+All parameters are stored in a global variable `hmri_def` which
+is a structure containing the fields described below. Default values can easily be retrieved using [`hmri_get_defaults.m`](../blob/master/hmri_get_defaults.m). Most fields are listed below as **name** [*default value*] - description.
 
 [Global parameters](#global-parameters)    
 [B1 mapping processing parameters](#b1-mapping-processing-parameters)     
@@ -85,14 +85,14 @@ These parameters are generally used across all the hMRI modules.
 
 - **local_defaults** [*hMRI/config/local/hmri_local_defaults.m*] - customised defaults file location. Not mandatory.
 
-- **cleanup** [*true*] - cleanup temporary directories created during processing (e.g. ```B1Calc```, ```RFSens```, ```MapCreation```) to keep the only ```Results``` directory and ```Supplementary``` subdirectory with relevant results. Set it to *false* if you wish to inspect intermediate steps e.g. for debugging purpose or to track unexpected results back to the original data.
+- **cleanup** [*true*] - cleanup temporary directories created during processing (e.g. `B1Calc`, `RFSens`, `MapCreation`) to keep the only `Results` directory and `Supplementary` subdirectory with relevant results. Set it to *false* if you wish to inspect intermediate steps e.g. for debugging purpose or to track unexpected results back to the original data.
 
 - **json** - format for JSON metadata, defined as a structure:
-   - ```extended``` [*false*]: true if metadata stored as extended header field in the nifti image. 
-   - ```separate``` [*true*]: true if metadata stored as separate JSON file with same name as corresponding nifti image
-   - ```anonym``` [*basic*]: during DICOM to NIFTI conversion, patient ID (presumably not containing patient confidential data), age (years at the time of the data acquisition), sex, size and weight are kept; patient name, date of birth and DICOM filename (often containing the patient name) are removed (see [```anonymise_metadata.m```](../blob/master/spm12/metadata/anonymise_metadata.m) for details). **IMPORTANT WARNING: EFFECTIVE ANONYMISATION IS NOT GUARANTEED !!!** *The anonymisation implemented depends on the structure and content of the DICOM header and might not be effective in many cases.*
-   - ```overwrite``` [*true*]: existing metadata will be overwritten (see [```set_metadata.m```](../blob/master/spm12/metadata/set_metadata.m) for details).
-   - ```indent``` [*'\t'*]: the way JSON text is formatted (tab separated)
+   - `extended` [*false*]: true if metadata stored as extended header field in the nifti image. 
+   - `separate` [*true*]: true if metadata stored as separate JSON file with same name as corresponding nifti image
+   - `anonym` [*basic*]: during DICOM to NIFTI conversion, patient ID (presumably not containing patient confidential data), age (years at the time of the data acquisition), sex, size and weight are kept; patient name, date of birth and DICOM filename (often containing the patient name) are removed (see [`anonymise_metadata.m`](../blob/master/spm12/metadata/anonymise_metadata.m) for details). **IMPORTANT WARNING: EFFECTIVE ANONYMISATION IS NOT GUARANTEED !!!** *The anonymisation implemented depends on the structure and content of the DICOM header and might not be effective in many cases.*
+   - `overwrite` [*true*]: existing metadata will be overwritten (see [`set_metadata.m`](../blob/master/spm12/metadata/set_metadata.m) for details).
+   - `indent` [*'\t'*]: the way JSON text is formatted (tab separated)
  
 - **TPM** [*hMRI/tpm/eTPM.nii*] - recommended set of Tissue Probability Maps for segmentation and spatial processing.
 
@@ -106,7 +106,7 @@ These parameters are generally used across all the hMRI modules.
 
 ### B1 mapping processing parameters 
 
-Relevant default parameters are listed below for each type of B1 mapping input. Please refer to [```hMRI/config/hmri_b1_standard_defaults.m```](../blob/master/config/hmri_b1_standard_defaults.m) for a complete list. See further below for [examples](#examples) of B1 local defaults customization based on the [```hmri_b1_local_defaults.m```](../blob/master/config/local/hmri_b1_local_defaults.m) template.
+Relevant default parameters are listed below for each type of B1 mapping input. Please refer to [`hMRI/config/hmri_b1_standard_defaults.m`](../blob/master/config/hmri_b1_standard_defaults.m) for a complete list. See further below for [examples](#examples) of B1 local defaults customization based on the [`hmri_b1_local_defaults.m`](../blob/master/config/local/hmri_b1_local_defaults.m) template.
 
 NOTE: For acquisition parameters, default values are a fallback solution for B1 data processing when no metadata are available. Use of metadata is recommended to retrieve site- & protocol-specific parameters and ensure appropriate data handling and processing.
 
@@ -174,7 +174,7 @@ NOTE: For acquisition parameters, default values are a fallback solution for B1 
 
 - **qMRI_maps.QA** [*true*] - generate quality evaluation data.
 
-- **qMRI_maps.ACPCrealign** [*false*] - to realign qMRI maps to MNI. This parameter is kept for backward compatibility. It corresponds to the realignment implemented as part of the map calculation (see ```hmri_create_MTProt.m```). It is recommended to rather reorient all images prior any processing using the Auto-Reorient module provided with the toolbox (type ```help hmri_autoreorient``` for details or open the SPM > Tools > hMRI Tools > Auto-Reorient module in the Batch GUI).
+- **qMRI_maps.ACPCrealign** [*false*] - to realign qMRI maps to MNI. This parameter is kept for backward compatibility. It corresponds to the realignment implemented as part of the map calculation (see `hmri_create_MTProt.m`). It is recommended to rather reorient all images prior any processing using the Auto-Reorient module provided with the toolbox (type `help hmri_autoreorient` for details or open the SPM > Tools > hMRI Tools > Auto-Reorient module in the Batch GUI).
 
 - **coreg2PDw** [*true*] - coregistration of all input images to the average (or TE=0 fit) PDw image. The coregistration step can be disabled using this flag (not recommended, only useful for simulated data). ADVANCED USER ONLY. 
 
@@ -215,7 +215,7 @@ NOTE: For acquisition parameters, default values are a fallback solution for B1 
 
 #### IMPERFECT RF SPOILING CORRECTION
 
-The correction parameters used in ```hmri_create_MTProt.m``` to correct for imperfect RF spoiling in R1 map calculation are based on [[Preibisch and Deichmann, 2009](References)]. The correction requires that a B1+ be available (on top of PD- and T1-weighted images). The correction parameters used in the hMRI toolbox have been calculated using the code supplied by R. Deichmann assuming T2 = 64 ms at 3T. 
+The correction parameters used in `hmri_create_MTProt.m` to correct for imperfect RF spoiling in R1 map calculation are based on [[Preibisch and Deichmann, 2009](References)]. The correction requires that a B1+ be available (on top of PD- and T1-weighted images). The correction parameters used in the hMRI toolbox have been calculated using the code supplied by R. Deichmann assuming T2 = 64 ms at 3T. 
 
 The correction values P2_a and P2_b given in this section have been precalculated for a range of acquisition parameters most commonly found in our MPM protocols (namely the Echo Times (TE), Repetition Times (TR) and Flip Angles (FA) of the respective multi-echo FLASH acquisitions). In future versions, the calculation will be more generally extended to other sets of acquisition parameters as an additional module. Currently, no RF spoiling correction will be applied if no matching is found between the MPM acquisition parameters and the parameters sets defined below. Please [contact](Contacts)-us if you wish to correct for imperfect spoiling effects and your acquisition parameters are not among the standard ones defined below. 
 
@@ -226,7 +226,7 @@ Given the possible confusion and resulting mistake (imperfect spoiling correctio
 
 #### Default MPM acquisition parameters (*v2k protocol*, Prisma)
 
-These values are updated at runtime in ```hmri_create_MTProt.m``` in order to choose the right RF spoiling correction parameters. The acquisition parameters include the (first) Echo Times (TE) - assuming equidistant echoes in the multi-echo acquisition, Repetition Times (TR) and Flip Angles (FA) of the respective multi-echo FLASH acquisitions:
+These values are updated at runtime in `hmri_create_MTProt.m` in order to choose the right RF spoiling correction parameters. The acquisition parameters include the (first) Echo Times (TE) - assuming equidistant echoes in the multi-echo acquisition, Repetition Times (TR) and Flip Angles (FA) of the respective multi-echo FLASH acquisitions:
 
 - **MPMacq.TE_mtw** [*2.34*] - in ms
 - **MPMacq.TE_t1w** [*2.34*] - in ms
@@ -322,50 +322,50 @@ If the acquisition parameters are recognised as none of the above predefined set
 The recommended Tissue Probability Maps (TPM) for segmentation in the Process hMRI maps module are - by default - the same as the global ones, but one could (want to) use another set of TPM at some point. The map creation works with "standard" weighted-MR images to build the parametric maps. These parametric maps taken together for a multichannel-segmention could show more details (for example subcortical nuclei) and would therefore require a specific TPM - still to be built...
 
 - **proc.TPM** [*hmri_def.TPM] - recommended TPM
-- **proc.w_native** = ```[[1 1];[1 1];[1 1];[0 0];[0 0];[0 0]]```; - write native and native+dartelImp for GM/WM/CSF only (tissue classes 1-3).
-- **proc.w_warped** = ```[[1 1];[1 1];[1 1];[0 0];[0 0];[0 0]]```; - write warped and mod+unmod for GM/WM/CSF only (tissue classes 1-3).
-- **proc.nGauss** = ```[2 2 2 3 4 2]```; - Number of Gaussians per tissue class, originally `[1 1 2 3 4 2]` in SPM. 
+- **proc.w_native** = `[[1 1];[1 1];[1 1];[0 0];[0 0];[0 0]]`; - write native and native+dartelImp for GM/WM/CSF only (tissue classes 1-3).
+- **proc.w_warped** = `[[1 1];[1 1];[1 1];[0 0];[0 0];[0 0]]`; - write warped and mod+unmod for GM/WM/CSF only (tissue classes 1-3).
+- **proc.nGauss** = `[2 2 2 3 4 2]`; - Number of Gaussians per tissue class, originally `[1 1 2 3 4 2]` in SPM. 
 
 ## Examples
 
-Below are provided examples illustrating how the toolbox can be customized, concretely. They are based on the hMRI sample dataset, available [here][hMRI-dataset-zip-to-download]. All examples provided in the Wiki are available in the [```hMRI\examples```](../blob/master/examples) directory.
+Below are provided examples illustrating how the toolbox can be customized, concretely. They are based on the hMRI sample dataset, available [here][hMRI-dataset-zip-to-download]. All examples provided in the Wiki are available in the [`hMRI\examples`](../blob/master/examples) directory.
 
 ### Global parameters customization 
 
 Global parameters, generally used across all the toolbox modules, allow you to select specific processing parameters and options. In general, standard default parameters are considered a reference and do not require any modification for the toolbox to run properly. 
 
-In the following example, we show how some parameters from ```config/local/hmri_local_defaults.m``` can be customized and used during processing. The customized (and commented) [```hmri_local_default_example_1.m```](https://github.molgen.mpg.de/hMRI-group/Toolbox/blob/master/examples/hmri_local_defaults_example_1.m) has been added to the [```hMRI/examples```](../blob/master/examples) directory.
+In the following example, we show how some parameters from `config/local/hmri_local_defaults.m` can be customized and used during processing. The customized (and commented) [`hmri_local_default_example_1.m`](../blob/master/examples/hmri_local_defaults_example_1.m) has been added to the [`hMRI/examples`](../blob/master/examples) directory.
 
 The parameters in the example file can be modified and tried out together or separately. Comments in the example file will guide you to chose and compare the effect of various parameters. The following steps describe how to make the customized default values effective.
 
 - in the SPM12 batch GUI, select SPM > Tools > hMRI Tools > Configure toolbox.
-- under ```Defaults parameters```, select ```Customised```.
-- under ```Customised```, select the example file (modified or not).
+- under `Defaults parameters`, select `Customised`.
+- under `Customised`, select the example file (modified or not).
 - select SPM > Tools > hMRI Tools > Create hMRI maps.
 - see the [map creation step-by-step example](MapCreation#example) to fill in the fields for this module.
 - save and run the batch.
 
 For comparison, the same batch can be run:   
-- with modified default values in the customized local file [```hmri_local_default_example_1.m```](https://github.molgen.mpg.de/hMRI-group/Toolbox/blob/master/examples/hmri_local_defaults_example_1.m);
-- with ```Standard``` instead of ```Customised``` under ```Defaults parameters``` in the ```Configure toolbox``` module.
+- with modified default values in the customized local file [`hmri_local_default_example_1.m`](../blob/master/examples/hmri_local_defaults_example_1.m);
+- with `Standard` instead of `Customised` under `Defaults parameters` in the `Configure toolbox` module.
 
 
 ### B1 mapping parameters customization 
 
 B1 mapping parameters, especially for the 3D-EPI SE/STE ([Lutti *et al.* 2009 & 2012](References)) and 3D-AFI ([Yarnykh *et al.* 2007](References)) types of data acquisition, are more likely to require customization in order to account for local parameters and generate the B1 map output correctly. Many different sequences and protocols are available to generate such B1 mapping data, and acquisition parameters cannot be retrieved in a consistent way across sequences. As a result, even if metadata are available, the toolbox might not be able to retrieve the required parameters. In that case, as well as when no metadata are available at all, the map creation will rely on default parameters to process the data and a customised B1 mapping default file will be needed. If you are unsure of the rightness of the parameters used to process B1 mapping data, please refer to the history of messages and warnings output in the Matlab command window during processing. In particular, pay attention to messages warning you about "parameters not found" and the usage of default parameters instead.  
 
-To illustrate such case, in this second example, we customize ```config/local/hmri_b1_local_defaults.m``` to match the acquisition parameters corresponding to the 3D-EPI SE/STE B1 mapping protocol used in the [hMRI sample dataset][hMRI-dataset-zip-to-download]. The customized (and commented) [```hmri_b1_local_defaults_example_1.m```](https://github.molgen.mpg.de/hMRI-group/Toolbox/blob/master/examples/hmri_b1_local_defaults_example_1.m) has been added to the [```hMRI/examples```](../blob/master/examples) directory.
+To illustrate such case, in this second example, we customize `config/local/hmri_b1_local_defaults.m` to match the acquisition parameters corresponding to the 3D-EPI SE/STE B1 mapping protocol used in the [hMRI sample dataset][hMRI-dataset-zip-to-download]. The customized (and commented) [`hmri_b1_local_defaults_example_1.m`](../blob/master/examples/hmri_b1_local_defaults_example_1.m) has been added to the [`hMRI/examples`](../blob/master/examples) directory.
 
 To run the **B1 customization example**:      
 - Make a fresh copy of the hMRI sample dataset.
-- Delete all the *.json files associated to the B1 and B0 mapping files (in the ```mfc_seste_b1map_v1e_0004```, ```gre_field_mapping_1acq_rl_0005``` and ```gre_field_mapping_1acq_rl_0006``` directories). That way, no metadata are available to process B1 mapping data. Default values will be used.
+- Delete all the *.json files associated to the B1 and B0 mapping files (in the `mfc_seste_b1map_v1e_0004`, `gre_field_mapping_1acq_rl_0005` and `gre_field_mapping_1acq_rl_0006` directories). That way, no metadata are available to process B1 mapping data. Default values will be used.
 - In the SPM12 batch GUI, select SPM > Tools > hMRI Tools > Create hMRI maps.
 - See the [map creation step-by-step example](MapCreation#example) to fill in the fields for this module.
-- In ```B1 bias correction``` > ```Processing parameters```, select ```Customised B1 default file```, then select the customised [```hmri_b1_local_defaults_example_1.m```](https://github.molgen.mpg.de/hMRI-group/Toolbox/blob/master/examples/hmri_b1_local_defaults_example_1.m).
+- In `B1 bias correction` > `Processing parameters`, select `Customised B1 default file`, then select the customised [`hmri_b1_local_defaults_example_1.m`](../blob/master/examples/hmri_b1_local_defaults_example_1.m).
 - Save the batch and run the map creation module.
 
 For comparison, you can:    
-- **variant 1**: Run the same batch but change ```B1 bias correction``` > ```Processing parameters``` back to ```Use metadata or standard defaults```. 
+- **variant 1**: Run the same batch but change `B1 bias correction` > `Processing parameters` back to `Use metadata or standard defaults`. 
 - **variant 2**: Run `Create hMRI maps` exactly as described in the [map creation step-by-step example](MapCreation#tutorial) (including all metadata *.json files).
 
 Relevant aspects to compare:    

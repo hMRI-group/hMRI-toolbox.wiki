@@ -34,16 +34,19 @@ The following steps describe how to get your own copy of the toolbox in a direct
 
 ### Download the latest release
 
-For users of the hMRI toolbox who do not plan to modify the code by themselves, it is recommended to download the latest release from the [hMRI Releases](https://github.molgen.mpg.de/hMRI-group/Toolbox/releases) page. After download, unzip the compressed file and proceed with the installation instructions below (skip the next section for developers). For information on the various releases and related changes, please refer to the [Releases wiki page](Releases).
+For users of the hMRI toolbox who do not plan to modify the code by themselves, it is recommended to download the latest release from the [hMRI Releases](../releases) page. After download, unzip the compressed file and proceed with the installation instructions below (skip the next section for developers). For information on the various releases and related changes, please refer to the [Releases wiki page](Releases).
 
 ### For developers and advanced users
 
-IF you are an advanced user, you might want to clone the hMRI toolbox repository and keep your version regularly up-to-date. The following Git command line will create a hMRI toolbox directory in the current directory and clone 
+If you are an advanced user, you might want to clone the hMRI toolbox repository and keep your version regularly up-to-date. 
+The following Git command line will create a hMRI-toolbox directory in the current directory and clone 
 the toolbox repository within that directory:     
 ```text
-$ git clone https://github.molgen.mpg.de/hMRI-group/Toolbox.git hMRI-Toolbox
+$ git clone https://github.com/hMRI-group/hMRI-toolbox.git
 ```
-For more details on development guidelines, please refer to the [Develop & Contribute](Contribute) wiki page.
+
+If you wish to further develop the toolbox, we recommend you fork the repository. 
+For more details on forking and more development guidelines, please refer to the [Develop & Contribute](Contribute) wiki page.
 
 ### Redirection script
 
@@ -75,10 +78,16 @@ Examples and tutorials are based on the hMRI demo dataset available [here][hMRI-
 
 The present **Wiki** is the main source of information to learn about how to use the toolbox and how it works, together with the toolbox paper ([pre-print](http://dx.doi.org/10.20347/WIAS.PREPRINT.2527)).
  
-On top of this Wiki, help information can be found in the **Help section of each matlab script** (or by typing `help <function>` in Matlab) and in the **SPM Batch GUI** in the Help box at the bottom of the Batch window. 
+On top of this Wiki, help information can be found in the **Help section of each matlab script** 
+(or by typing `help <function>` in Matlab) and in the **SPM Batch GUI** in the Help box at the bottom of the Batch window. 
 
-If you cannot find the expected information above, you may want to browse the [**mailing list archive**](https://www.jiscmail.ac.uk/cgi-bin/webadmin?A0=HMRI-TOOLBOX) (you must register to the mailing list, get a password and log in as registered user to access the archive) or the [**issue tracking system**](https://github.molgen.mpg.de/hMRI-group/Toolbox/issues).
+If you cannot find the expected information above, 
+you may want to browse the [**mailing list archive**](https://www.jiscmail.ac.uk/cgi-bin/webadmin?A0=HMRI-TOOLBOX) 
+(you must register to the mailing list, get a password and log in as registered user to access the archive) 
+or the [**issue tracking system**](../issues).
 
-If you still cannot find an answer to your question or a solution to your issue, you can either send an email to the mailing list or open a new issue. Quidelines and practical information on using the mailing list and the issue tracking system can be found on the [Develop & Contribute](Contribute) wiki page. 
+If you still cannot find an answer to your question or a solution to your issue, you can either send an email to the mailing list 
+or open a new issue. Guidelines and practical information on using the mailing list and the issue tracking 
+system can be found on the [Develop & Contribute](Contribute) wiki page. 
 
 [hMRI-dataset-zip-to-download]: HmriDemoDataset

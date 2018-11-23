@@ -123,7 +123,8 @@ You can refer to the GitHub documentation on [how to fork a repository](https://
 
 For the hMRI-toolbox:      
 - on GitHub, navigate to the [hMRI toolbox](..) repository,
-- in the top-right corner of the page, click on the `Fork` button.
+- in the top-right corner of the page, click on the `Fork` button
+- your own fork of the repository is now created, somewhere like `https://github.com/<username>/hMRI-toolbox`.
 
 ### Step 2: Clone & configure
 
