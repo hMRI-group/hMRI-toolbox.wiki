@@ -6,11 +6,48 @@ Description of the tools available to automatise data processing and control res
 
 ## Content
     
+[SCRIPTING AND BATCHING](#scripting-and-batching)    
 [VISUAL INSPECTION](#visual-inspection-of-the-created-maps)    
 [METADATA](#metadata)    
 [PROCESSING PARAMETER LOG FILES](#processing-parameter-log-files)     
 [PROCESSING MESSAGE LOG FILES](#processing-message-log-files)          
 [KNOWN ISSUES](#known-issues)     
+
+
+## Scripting and batching
+
+General documentation about writing batch script in SPM can be found on the [SPM Home page](https://www.fil.ion.ucl.ac.uk/spm/doc/manual.pdf).
+
+The hMRI-toolbox benefits from the the `matlabbatch` system integrated in SPM. 
+A batch describes which modules should be run on what kind of data and how these modules depend on each other.
+This allows you to easily handle input data and define the desired processing steps.
+Compared to running each processing step interactively, batches have a number of advantages:
+
+- Tracking: each batch can be saved as a Matlab *.mat file or as a Matlab *.m script. 
+All parameters (including default settings) are included in this script. 
+Thus, a saved batch contains a full description of the sequence of processing steps and the parameter settings used.
+- Reproducibility: Batches can be saved, even if not all parameters have been set. 
+For a multi-subject study, this allows to create template batches. 
+These templates contain all settings which do not vary across subjects. 
+For each subject, they can be loaded and only subject-specific parts need to be completed.
+- Dependencies: Instead of waiting for a processing step to complete before entering the
+results in the next one, all processing steps can be run in the specified order without any
+user interaction, retrieving output from one step to be fed into the next step using `Dependencies`.
+- Scripting: template batches can be edited to loop over a number of datasets automatically.
+
+When piloting the processing of your data, we recommend you to:
+
+- define the processing steps using the SPM Batch GUI 
+- limit the processing to a single subject's data set
+- systematically save the whole batch (including all steps for one subject) as a *.mat file (for every set of options you may consider - if several)
+- once the results have been evaluated and the processing steps are established, save the corresponding batch as Matlab *.m script.
+
+To process multiple data sets (from multiple subjects and possibly multiple sessions), we recommend you to use the saved Matlab *.m script as a template. 
+Edit it to loop over subjects and save it with a meaningful name. 
+Such a script will help you tracking the processing steps for later review, just as *.mat batch files did for a single subject. 
+It will also guarantee that all your data are processed in a consistent manner for every subject and every group of subjects. 
+Finally, it also allows you to repeat the processing or extend it to more subjects or sessions, 
+identically or with slightly different parameters, with as little additional user input as possible - which is likely to be an important source of error othewise ;)!
 
 ## Visual inspection of the created maps
 
@@ -27,11 +64,18 @@ To visualise the maps, it is important to use appropriate windowing range. Typic
 - B1 maps: [75 125] p.u.
 - RF sensitivity maps: [0 2] a.u.
 
-A `Quality tools` module is currently under development, implementing a series of (basic) quality assessment tools, mainly based on visual inspection of the results, as a first step. It is available in the following [QC (quality control) branch](https://github.molgen.mpg.de/ebalteau/Toolbox/tree/QC). The branch is kept synched with the [last version of the toolbox](https://github.molgen.mpg.de/hMRI-group/Toolbox). The selected images are displayed with predefined windowing and saved as PNG files for quick visual inspection. See the help available in the SPM Batch GUI of the `Quality tools` module.
+A `Quality tools` module is currently under development, implementing a series of (basic) quality assessment tools, mainly based on visual inspection of the results, as a first step. 
+It is available in the following [QC (quality control) branch](https://github.molgen.mpg.de/ebalteau/hMRI-toolbox-public/tree/QC). 
+The branch is kept synched with the [last version of the toolbox](https://github.com/hMRI-group/hMRI-toolbox). 
+The selected images are displayed with predefined windowing and saved as PNG files for quick visual inspection. 
+See the help available in the SPM Batch GUI of the `Quality tools` module.
 
-*WARNING - The current version of the `Quality tools` is not meant to automatically flag anomalies. The assessment still relies on the expertise of the person visualizing the data! Moreover, the PNG files saved don't show everything, and anomalies can still keep unnoticed.*
+*WARNING - The current version of the `Quality tools` is not meant to automatically flag anomalies. 
+The assessment still relies on the expertise of the person visualizing the data! 
+Moreover, the PNG files saved don't show everything, and anomalies can still keep unnoticed.*
 
-The following example illustrates typical rendering of the maps (processed from the [MPM example dataset](HmriDemoDataset), see [tutorial for map creation](MapCreation#example)) as rendered using SPM CheckReg and manual adjustment of the intensity ranges:    
+The following example illustrates typical rendering of the maps (processed from the [MPM example dataset](HmriDemoDataset), 
+see [tutorial for map creation](MapCreation#example)) as rendered using SPM CheckReg and manual adjustment of the intensity ranges:    
 ![Example display maps with appropriate scaling](images/DebugMetadataAndLogFiles_MPM_example_dataset_display_MT_PD_R1_R2s.png)
 
 The next example shows the same data displayed using the `Quality tools > Visual check` module:      
@@ -94,7 +138,7 @@ Review these files (you can read them directly using a text editor, or retrieve 
 
 ## Processing message log files
 
-*NOTE: The LogMsg option is available from version [v0.1.2-beta2](https://github.molgen.mpg.de/hMRI-group/Toolbox/releases/tag/release-v0.1.2-beta2).*
+*NOTE: The LogMsg option is available from version [v0.1.2-beta2](https://github.com/hMRI-group/hMRI-group/releases/tag/release-v0.1.2-beta2).*
 
 ### General purpose and default settings
 
@@ -306,7 +350,7 @@ An AC/PC realignment of all images can be applied *during* the `Create hMRI maps
 
 ## Known issues
 
-Below are listed common issues experienced by users when installing and first running the toolbox. If you face issues that are not listed here, please report them [here](https://github.molgen.mpg.de/VBQ-toolbox-group/hMRI-Toolbox/issues) or via the mailing list (HMRI-TOOLBOX@JISCMAIL.AC.UK).
+Below are listed common issues experienced by users when installing and first running the toolbox. If you face issues that are not listed here, please report it. About issue tracking and support, refer to the [Develop and Contribute](Contribute) section.
 
 **Invalid MEX file under MacOS**    
 The compiled ```spm_jsonread.mexmaci64``` file is unfortunately version-dependent (including Matlab, compiler and Mac OS versions)! Therefore, you might need to recompile the mex file before using it.     
