@@ -16,24 +16,24 @@ Description of the tools available to automatise data processing and control res
 
 ## Scripting and batching
 
-General documentation about writing batch script in SPM can be found on the [SPM Home page](https://www.fil.ion.ucl.ac.uk/spm/doc/manual.pdf).
+General documentation about writing batch script in SPM can be found in the SPM documentation on the [SPM Home page](https://www.fil.ion.ucl.ac.uk/spm/doc/manual.pdf).
 
 The hMRI-toolbox benefits from the the `matlabbatch` system integrated in SPM. 
 A batch describes which modules should be run on what kind of data and how these modules depend on each other.
 This allows you to easily handle input data and define the desired processing steps.
 Compared to running each processing step interactively, batches have a number of advantages:
 
-- Tracking: each batch can be saved as a Matlab *.mat file or as a Matlab *.m script. 
+- Tracking: Each batch can be saved as a Matlab *.mat file or as a Matlab *.m script. 
 All parameters (including default settings) are included in this script. 
 Thus, a saved batch contains a full description of the sequence of processing steps and the parameter settings used.
 - Reproducibility: Batches can be saved, even if not all parameters have been set. 
-For a multi-subject study, this allows to create template batches. 
+For a multi-subject study, this allows you to create template batches. 
 These templates contain all settings which do not vary across subjects. 
 For each subject, they can be loaded and only subject-specific parts need to be completed.
 - Dependencies: Instead of waiting for a processing step to complete before entering the
 results in the next one, all processing steps can be run in the specified order without any
 user interaction, retrieving output from one step to be fed into the next step using `Dependencies`.
-- Scripting: template batches can be edited to loop over a number of datasets automatically.
+- Scripting: Template batches can be edited to loop over a number of datasets automatically.
 
 When piloting the processing of your data, we recommend you to:
 
@@ -47,7 +47,7 @@ Edit it to loop over subjects and save it with a meaningful name.
 Such a script will help you tracking the processing steps for later review, just as *.mat batch files did for a single subject. 
 It will also guarantee that all your data are processed in a consistent manner for every subject and every group of subjects. 
 Finally, it also allows you to repeat the processing or extend it to more subjects or sessions, 
-identically or with slightly different parameters, with as little additional user input as possible - which is likely to be an important source of error othewise ;)!
+identically or with slightly different parameters, with as little additional user input as possible - which is likely to be an important source of error otherwise ;)!
 
 ## Visual inspection of the created maps
 
@@ -138,7 +138,7 @@ Review these files (you can read them directly using a text editor, or retrieve 
 
 ## Processing message log files
 
-*NOTE: The LogMsg option is available from version [v0.1.2-beta2](https://github.com/hMRI-group/hMRI-group/releases/tag/release-v0.1.2-beta2).*
+*NOTE: The LogMsg option is available from version [v0.1.2-beta2](https://github.com/hMRI-group/hMRI-toolbox/releases/tag/release-v0.1.2-beta2).*
 
 ### General purpose and default settings
 
