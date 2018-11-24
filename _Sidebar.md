@@ -5,7 +5,7 @@
 **[MAP CREATION](MapCreation)**     
 **[PROCESSING](Processing)**     
 **[DEFAULTS & CUSTOMIZATION](DefaultsAndCustomization)**    
-**[DEBUG TIPS & TRICKS](DebugMetadataAndLogFiles)**       
+**[TIPS & TRICKS](DebugMetadataAndLogFiles)**       
 **[DEVELOP & CONTRIBUTE](Contribute)**     
 **[RELEASES & VERSIONING](Releases)**       
 **[DEMO DATASET](HmriDemoDataset)**       
