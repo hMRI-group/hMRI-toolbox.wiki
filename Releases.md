@@ -25,17 +25,17 @@ Developments are carried out on the developer's own repository forked from the m
 ### Version numbers
 
 Version numbers follow broadly the principles of the [semantic versioning system](http://semver.org).
-The format of the version number is major.minor.patch. For example:
+The format of the version number is `major.minor.patch`. For example:
 
-- Bug fix: increment the patch number (e.g. 1.0.1 to 1.0.2)
-- New feature (with backward compatibility ensuring that toolbox behaviour is identical if not making use of the new feature): increment the minor number and reset patch (e.g. 1.2.2 to 1.3.0)
-- Major change: refactoring and important new features that may or may not alter the backward compatibility (refer to the [CHANGELOG.md][changelog-md] file to check for compatibility): increment the major number and reset minor and patch (e.g. 1.2.2 to 2.0.0).
+- Bug fix: increment the patch number (e.g. `1.0.1` to `1.0.2`)
+- New feature (with backward compatibility ensuring that toolbox behaviour is identical if not making use of the new feature): increment the minor number and reset patch (e.g. `1.2.2` to `1.3.0`)
+- Major change: refactoring and important new features that may or may not alter the backward compatibility (refer to the [CHANGELOG.md][changelog-md] file to check for compatibility): increment the major number and reset minor and patch (e.g. `1.2.2` to `2.0.0`).
 
 ### Step-by-step release process
 
 *These notes describe how to release a new version. They are meant to clarify the way version numbers change and their relation to the current master branch. The process described is applied in a clean copy of the repository, after all bug fixes and changes have been accepted and merged into the master branch for a new release.*
 
-- *Run all unit tests - process under development*
+- *Run all unit tests - under development*
 - Update [CHANGELOG.md][changelog-md] to include the new version number, the release date and a summary of the changes + Commit
 - Update [version.txt][version-txt] (e.g. from `v0.1.2-dev` to `v0.1.2`) + Commit
 - Tag the release and upload it to the public repository
