@@ -3,6 +3,7 @@
 # Tips & tricks for processing and debugging
 
 Description of the tools available to automatise data processing and control results quality.
+Guidelines and good practices to make sure your data are processed as expected, with the help of information stored in the metadata associated to the images & maps and in the parameters and messages log files. 
 
 ## Content
     
