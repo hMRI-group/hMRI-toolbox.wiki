@@ -13,6 +13,8 @@
 - **Callaghan MF**, Josephs O, Herbst M, Zaitsev M, Todd N, Weiskopf N (**2015b**) An evaluation of prospective motion correction (PMC) for high resolution quantitative MRI. *Frontiers in Neuroscience* 9:97.
 - **Callaghan MF**, Mohammadi S, Weiskopf N (**2016**) Synthetic quantitative MRI through relaxometry modelling. *NMR Biomed* 29(12):1729–1738. 
 - **Castella R**, Dupuis E, Draganski B, Lutti A (**2016**) Predicting the levels of motion artefacts in R1 maps from real-time measures of head motion. In: *22nd Annual Meeting of the Organization for Human Brain Mapping*. 
+- **Chenevert TL**, Malyarenko DI, Newitt D, Li X, Jayatilake M, Tudorica A, Fedorov A, Kikinis R, Liu TT, Muzi M, Oborski
+MJ, Laymon CM, Li X, Thomas Y, Jayashree K-C, Mountz JM, Kinahan PE, Rubin DL, Fennessy F, Huang W, Hylton N, Ross BD (**2014**) Errors in quantitative image analysis due to platform dependent image scaling. *Transl Oncol.* 7(1):65–71.
 - **Chung S**, Kim D, Breton E, Axel L (**2010**) Rapid B1+ mapping using a preconditioning RF pulse with TurboFLASH readout. *Magn Reson Med.* 64(2):439-46. 
 - **Deppe M**, Duning T, Mohammadi S, Schwindt W, Kugel H, Knecht S, Ringelstein EB (**2007**) Diffusion-tensor imaging at 3 T: detection of white matter alterations in neurological patients on the basis of normal values. *Invest Radiol.* 42(6):338-45. 
 - **Dick F**, Tierney AT, Lutti A, Josephs O, Sereno MI, Weiskopf N (**2012**) In vivo functional and myeloarchitectonic mapping of human primary auditory areas. *J Neurosci.* 32(46):16095-105. 
