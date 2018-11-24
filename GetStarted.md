@@ -20,7 +20,7 @@ You'll need Matlab to run the hMRI toolbox. Matlab versions from release R2012b 
 
 ### SPM
 
-The hMRI toolbox relies on SPM functionalities and has been developed based on [SPM12 (version 12.3 - r6906)](http://www.fil.ion.ucl.ac.uk/spm/software/spm12/). It is recommended to have the latest release of SPM at hand [(see new version 12.4 - r7219)](http://www.fil.ion.ucl.ac.uk/spm/software/spm12/), and make sure you added the SPM root directory to your Matlab Path.
+The hMRI toolbox relies on SPM functionalities and has been developed starting from [SPM12 (version 12.3 - r6906)](http://www.fil.ion.ucl.ac.uk/spm/software/spm12/). It is recommended to have the [latest release of SPM](http://www.fil.ion.ucl.ac.uk/spm/software/spm12/) at hand and make sure you added the SPM root directory to your Matlab Path.
 
 ### Git
 
@@ -54,7 +54,7 @@ The redirection script is a short script to be copied to your SPM/toolbox direct
 
 - Create *(empty)* directory ```hMRI``` into ```<path-to-your-spm>/toolbox```    
 - Copy ```hMRI-Toolbox/install/tbx_cfg_hmri_redirect.m``` into ```<path-to-your-spm>/toolbox/hMRI```
-- Add the path to the hMRI-Toolbox directory (the unzipped release or your local repository containing the full implementation of the hMRI-Toolbox) to your Matlab Path.
+- Add the hMRI-Toolbox root directory (containing the unzipped release or your local repository including the full implementation of the hMRI-Toolbox) to your Matlab Path. NOTE: in Matlab, choose the `Add Folder...` option. Don't use the `Add with Subfolders...` option. The appropriate subfolders will be automatically added when starting the toolbox.
 
 ### Very first test
 
