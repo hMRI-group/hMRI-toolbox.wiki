@@ -11,6 +11,7 @@ Before using the hMRI toolbox, please read the [README.md](../blob/master/README
 [DOWNLOAD DATASET & PROTOCOL EXAMPLES](#download-dataset--protocol-examples)      
 [TUTORIALS](#tutorials)            
 [HELP & RESOURCES](#help-and-resources)
+[NOTE ON RUNTIMES](#note-on-runtimes)     
  
 ## Software requirements
 
@@ -89,5 +90,15 @@ or the [**issue tracking system**](../issues).
 If you still cannot find an answer to your question or a solution to your issue, you can either send an email to the mailing list 
 or open a new issue. Guidelines and practical information on using the mailing list and the issue tracking 
 system can be found on the [Develop & Contribute](Contribute) wiki page. 
+
+## Note on runtimes
+
+The runtime of the various processes depends of course on the available hardware. 
+On a MacBookPro with i7 (2.9GHz) with 16GB RAM and Mac OS 10.13.6 (High Sierra) with Matlab 2017b 
+the creation of qMRI maps with the toolbox using the example dataset takes approximately 11 minutes.
+This includes the transmit and receive bias correction. The spatial processing of multiple subjects relies 
+on adjusted SPM functionality. Thus, the runtime for this part of the toolbox is very similar to the runtime 
+known for the corresponding processes in SPM.
+
 
 [hMRI-dataset-zip-to-download]: HmriDemoDataset
