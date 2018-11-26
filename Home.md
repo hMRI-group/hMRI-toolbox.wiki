@@ -1,4 +1,4 @@
-# hMRI-Toolbox - Wiki
+# hMRI-toolbox - Wiki
 
 The hMRI toolbox is an open-source toolbox that incorporates all the necessary processing tools to obtain quantitative MRI (qMRI) maps (R1, PD, MT and R2*) following the MPM approach ([Weiskopf *et al.* 2008 & 2013](References)). The spatial processing implementation of the toolbox relies on the voxel-based quantification (VBQ) approach developed by [Draganski *et al.* 2011](References) to preserve the quantitative nature of qMRI maps during processing. 
 
