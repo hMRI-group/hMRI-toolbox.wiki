@@ -35,7 +35,7 @@ In the next sections, detailed syntax and many examples using the `metadata libr
 
 The current implementation rests on the SPM12 implementation of DICOM tools (```spm_dicom_header(s)```, ```spm_dicom_essentials```, ```spm_dicom_convert```) and relies on ```spm_jsonread``` and ```spm_jsonwrite``` for handling JSON-encoded metadata. 
 
-From **SPM12 version r7219** (released 16 November 2017) and in later versions, functionalities described at points 1. and 2. above (excluding the extended header option though) have been integrated to the DICOM import module in SPM12 (implementation from the hMRI toolbox).
+From **SPM12 version r7219** (released 16 November 2017) and in later versions, functionalities described in points 1. and 2. above (excluding the extended header option though) have been integrated to the DICOM import module in SPM12 (implementation from the hMRI toolbox).
 
 ## DICOM headers – ```spm_dicom_header``` 
 
