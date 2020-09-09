@@ -28,4 +28,16 @@ The global setup is done by adding a function `setupOnce(testData)` to the test 
 
 The local setup functions `setup(testData)` and `teardown(testCase)` do pretty much the same. But for each test case individually. That means `setup(testData)` is run right before each of the test functions and `teardown(testCase)` right after it. This can be useful if you need reset variables for each test.
 
+## processing the results
+
+The function `runtests` returns a [TestsResults](https://www.mathworks.com/help/matlab/ref/matlab.unittest.testresult-class.html) object.
+Assuming you put the results of `runtests` into the variable `a` you can write the results as a json file like this:
+
+```matlab
+a=runtests(myFunctionTests);
+file=fopen('test_results.json','w');
+fwrite(file,jsonencode(a));
+fclose(file);
+```
+
 (see also [mathworks' tutorial for unittests](https://de.mathworks.com/help/matlab/matlab_prog/write-simple-test-case-with-functions.html))
