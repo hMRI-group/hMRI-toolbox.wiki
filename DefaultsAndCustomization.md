@@ -178,6 +178,16 @@ NOTE: For acquisition parameters, default values are a fallback solution for B1 
 
 - **coreg2PDw** [*true*] - coregistration of all input images to the average (or TE=0 fit) PDw image. The coregistration step can be disabled using this flag (not recommended, only useful for simulated data). ADVANCED USER ONLY. 
 
+- **coreg_flags** - coregistration parameters for weighted images to the average (or TE=0 fit) PDw image; see spm_coreg.m in [SPM](https://github.com/spm/spm12) for details.
+    - **sep** [*[4 2]*]: For high resolution (< 0.8 mm) data, we have found that adding extra steps to the registration can improve map quality, e.g. for 0.5 mm data we have found [4 2 1 0.5] to be needed to avoid registration artefacts, but this comes at the expense of slowing down map creation.
+    - **cost_fun** [*'nmi'*]
+    - **fwhm** [*[7 7]*]
+
+- **coreg_bias_flags** - coregistration parameters for B1 bias maps to the average (or TE=0 fit) PDw image; see spm_coreg.m in [SPM](https://github.com/spm/spm12) for details.
+    - **sep** [*[4 2]*]
+    - **cost_fun** [*'nmi'*]
+    - **fwhm** [*[7 7]*]
+
 - **neco4R2sfit** [*4*] - minimum number of echoes to calculate R2s map. Strictly speaking, the minimum is 2. For a robust estimation, the minimum number of echoes required depends on many factors, amongst which:     
     - SNR/resolution
     - distribution/spacing between TEs: note that early echoes are more affected by the specific contrast, violating the assumption of a common decay between contrasts. 
