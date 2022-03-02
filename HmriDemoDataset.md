@@ -2,7 +2,7 @@
 
 # hMRI demo dataset 
 
-The hMRI demo dataset is used and referred to across the whole toolbox, for tutorial and illustration purposes. A description of the data, acquisition parameters and experiment is provided below.
+The hMRI demo dataset is used and referred to across the whole toolbox, for tutorial and illustration purposes. A description of the data, acquisition parameters and experiment is provided below and in the Data in Brief article [Callaghan2019](References).
 
 ## Content    
 
@@ -24,14 +24,14 @@ An example multiparameter mapping (MPM) dataset was acquired on a whole body 3T 
 
 Rapid calibration data were acquired at the outset of each session to map and consequently correct for inhomogeneities in 
 the B1 transmit field ([Lutti2010](References), [Lutti2012](References)). Eleven spin-echo and stimulated-echo pairs 
-were acquired with the nominal flip angles varying from 115° to 65° in 5° decrements.
+were acquired with the nominal flip angles varying from 115Â° to 65Â° in 5Â° decrements.
 
 These were followed by acquisition of 3D multi-echo RF-spoiled gradient echo acquisitions 
 with predominantly PD, T1 or MT weighting similar to the MPM protocol described in
-[Weiskopf2013](References). The flip angle was 6° for the PDw and MTw images and 
-21° for the T1w images. MT-weighting was achieved through the application of 
-a Gaussian RF pulse 2 kHz off-resonance with 4 ms duration and a nominal flip angle of 220°. 
-The data were acquired with whole-brain coverage at an isotropic resolution of 800 µm using a 
+[Weiskopf2013](References). The flip angle was 6Â° for the PDw and MTw images and 
+21Â° for the T1w images. MT-weighting was achieved through the application of 
+a Gaussian RF pulse 2 kHz off-resonance with 4 ms duration and a nominal flip angle of 220Â°. 
+The data were acquired with whole-brain coverage at an isotropic resolution of 800 Âµm using a 
 FoV of 256 mm head-foot, 224 mm anterior-posterior (AP) and 179 mm right-left (RL). Gradient 
 echoes were acquired with alternating readout gradient polarity at eight equidistant echo times 
 ranging from 2.30 to 18.40 ms in steps of 2.30 ms using a readout bandwidth of 488Hz/pixel. 
@@ -40,13 +40,13 @@ TR of 25 ms for all RF-spoiled gradient echo volumes. To accelerate the data acq
 the GRAPPA algorithm was employed in each phase-encoded direction (AP and RL) with forty reference 
 lines and a speed up factor of two. The acquisition time for each RF-spoiled gradient echo volume was 7'08''. 
 The data were acquired using the body coil for signal transmission and a 64 channel head and 
-neck array for signal reception. Each dataset was acquired with a 30° rotation of the sagittal plane 
+neck array for signal reception. Each dataset was acquired with a 30Â° rotation of the sagittal plane 
 so that any eye-related motion artifact propagated to the neck/inferior cerebellum rather than the cortex.
 
 Prior to the acquisition of each RF-spoiled gradient echo volume, two additional 3D rapid, unaccelerated, low 
 resolution (8 mm isotropic, same FoV) volumes were acquired one with the 64 channel head and neck array coil 
 and the other with the body coil. A single echo, with a TE of 2.20 ms, was 
-acquired in each case using a 6° flip angle and a TR of 6.00 ms. The acquisition 
+acquired in each case using a 6Â° flip angle and a TR of 6.00 ms. The acquisition 
 time for each of these calibration volumes was 5.90 s.
 
 These data were used to correct for the position-specific sensitivity modulation of the 
