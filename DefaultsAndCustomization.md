@@ -124,9 +124,9 @@ NOTE: For acquisition parameters, default values are a fallback solution for B1 
     - **b0maskbrain** [ *1* ]: apply brain mask for distortion correction.
 
 - B1 acquisition parameters - **hmri_def.b1map.i3D_EPI.b1acq**      
-    - **beta** [ *115:-5:65* ]: range of nominal flip angles used. *Note: the SE/STE B1 mapping sequence uses a set of RF pulses with nominal flip angles beta, 2 * beta and beta to create pairs of spin echo and stimulated echo images.*
+    - **beta** [ *115:-5:65* ]: range of nominal flip angles used. *Note: the SE/STE B1 mapping sequence uses a set of RF pulses with nominal flip angles beta, 2 × beta and beta to create pairs of spin echo and stimulated echo images.*
     - **TM** [ *31.2* ]: mixing time (stimulated echo).
-    - **tert** [ *540e-3 x 24* ]: total EPI readout time (EchoSpacing × numberPElines).
+    - **tert** [ *540e-3\*24* ]: total EPI readout time (EchoSpacing × numberPElines).
     - **blipDIR** [ *1* ]: sign of blip-encoded k-space sampling (phase encoding direction).
 
 - B0 acquisition parameters - **hmri_def.b1map.i3D_EPI.b0acq**     
