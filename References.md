@@ -12,6 +12,7 @@
 - **Callaghan MF**, Helms G, Lutti A, Mohammadi S, Weiskopf N (**2015a**) A general linear relaxometry model of R1 using imaging data. *Magn Reson Med.* 73(3):1309–1314.
 - **Callaghan MF**, Josephs O, Herbst M, Zaitsev M, Todd N, Weiskopf N (**2015b**) An evaluation of prospective motion correction (PMC) for high resolution quantitative MRI. *Frontiers in Neuroscience* 9:97.
 - **Callaghan MF**, Mohammadi S, Weiskopf N (**2016**) Synthetic quantitative MRI through relaxometry modelling. *NMR Biomed* 29(12):1729–1738.
+- **Callaghan MF**, Lutti A, Ashburner J, Balteau E, Corbin N, Draganski B, Helms G, Kherif F, Leutritz T, Mohammadi S, Phillips C, Reimer E, Ruthotto L, Seif M, Tabelow K, Ziegler G, Weiskopf N (**2019**). Example dataset for the hMRI toolbox. *Data in Brief* 25:104132. [doi:10.1016/j.dib.2019.104132](https://doi.org/10.1016/j.dib.2019.104132)
 - **Castella R**, Dupuis E, Draganski B, Lutti A (**2016**) Predicting the levels of motion artefacts in R1 maps from real-time measures of head motion. In: *22nd Annual Meeting of the Organization for Human Brain Mapping*.
 - **Chenevert TL**, Malyarenko DI, Newitt D, Li X, Jayatilake M, Tudorica A, Fedorov A, Kikinis R, Liu TT, Muzi M, Oborski
 MJ, Laymon CM, Li X, Thomas Y, Jayashree K-C, Mountz JM, Kinahan PE, Rubin DL, Fennessy F, Huang W, Hylton N, Ross BD (**2014**) Errors in quantitative image analysis due to platform dependent image scaling. *Transl Oncol.* 7(1):65–71.
