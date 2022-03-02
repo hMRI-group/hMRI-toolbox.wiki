@@ -2,7 +2,7 @@
 
 # hMRI demo dataset 
 
-The hMRI demo dataset is used and referred to across the whole toolbox, for tutorial and illustration purposes. A description of the data, acquisition parameters and experiment is provided below and in the Data in Brief article [Callaghan2019](References).
+The hMRI demo dataset is used and referred to across the whole toolbox, for tutorial and illustration purposes. A description of the data, acquisition parameters and experiment is provided below and in the Data in Brief article: [Callaghan2019](References).
 
 ## Content    
 
