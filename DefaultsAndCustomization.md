@@ -342,7 +342,7 @@ If the acquisition parameters are recognised as none of the above predefined set
 
 The recommended Tissue Probability Maps (TPM) for segmentation in the Process hMRI maps module are - by default - the same as the global ones, but one could (want to) use another set of TPM at some point. The map creation works with "standard" weighted-MR images to build the parametric maps. These parametric maps taken together for a multichannel-segmentation could show more details (for example subcortical nuclei) and would therefore require a specific TPM - still to be built...
 
-- **proc.TPM** [ *hmri_def.TPM] - recommended TPM
+- **proc.TPM** [ *hmri_def.TPM* ] - recommended TPM
 - **proc.w_native** = `[[1 1];[1 1];[1 1];[0 0];[0 0];[0 0]]`; - write native and native+dartelImp for GM/WM/CSF only (tissue classes 1-3).
 - **proc.w_warped** = `[[1 1];[1 1];[1 1];[0 0];[0 0];[0 0]]`; - write warped and mod+unmod for GM/WM/CSF only (tissue classes 1-3).
 - **proc.nGauss** = `[2 2 2 3 4 2]`; - Number of Gaussians per tissue class, originally `[1 1 2 3 4 2]` in SPM.
