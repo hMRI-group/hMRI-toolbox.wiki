@@ -3,7 +3,7 @@
 # Map creation
 
 ## Content
-    
+
 [INTRODUCTION](#introduction)    
 [B1+ BIAS](#b1-transmit-bias-correction)     
 [RF SENSITIVITY BIAS](#rf-sensitivity-bias-correction)      
@@ -16,39 +16,39 @@
 
 ## Introduction
 
-The `Create hMRI maps` module computes quantitative as well as semi-quantitative estimates of R2*, R1, PD and MT from unprocessed multi-echo T1-, PD- and MT-weighted RF-spoiled gradient echo acquisitions ([Helms2008](References); [Helms2008a](References); [Weiskopf2013](References); [Weiskopf2014](References)). The Map creation module corrects the qMRI estimates for spatial [receive](#rf-sensitivity-bias-correction) and [transmit](#b1-transmit-bias-correction) ﬁeld inhomogeneities based on additional reference data, if available ([Lutti2010](References); [Lutti2012](References); [Papp2016](References)) or using image processing methods ([Weiskopf2013](References); [Weiskopf2011](References)).
+The `Create hMRI maps` module computes quantitative as well as semi-quantitative estimates of R2\*, R1, PD and MT from unprocessed multi-echo T1-, PD- and MT-weighted RF-spoiled gradient echo acquisitions ([Helms2008](References); [Helms2008a](References); [Weiskopf2013](References); [Weiskopf2014](References)). The Map creation module corrects the qMRI estimates for spatial [receive](#rf-sensitivity-bias-correction) and [transmit](#b1-transmit-bias-correction) ﬁeld inhomogeneities based on additional reference data, if available ([Lutti2010](References); [Lutti2012](References); [Papp2016](References)) or using image processing methods ([Weiskopf2013](References); [Weiskopf2011](References)).
 
 
 ## B1 (transmit) bias correction
 
-The map creation module includes the determination of B1 transmit bias field maps 
-(*f_T* expressed in p.u. of the nominal flip angle) for transmit bias correction 
-of the quantitative data. Several methods are implemented. Depending on the choice of the 
-specific method the GUI requires the user to provide adequate input files, which are described below. 
+The map creation module includes the determination of B1 transmit bias field maps
+(*fT* expressed in p.u. of the nominal flip angle) for transmit bias correction
+of the quantitative data. Several methods are implemented. Depending on the choice of the
+specific method the GUI requires the user to provide adequate input files, which are described below.
 For details of the implemented methods we refer the reader to the respective original publications.
 
-1. **3D_EPI**
-            
+1. **3D\_EPI**
+
     *EPI spin-echo (SE)/stimulated-echo (STE) method ([Lutti2010](References), [Lutti2012](References)).*     
     All consecutive pairs of SE/STE images corresponding to the different flip angle nominal values of the SE/STE RF pulses must be loaded as **B1 input**. B0 field mapping images must also be provided for the correction of distortions in the EPI images. Both magnitude images and the pre-subtracted phase image must be selected, in that order, as **B0 input**.
 
-2. **3D_AFI**
-    
-    *Actual Flip Angle Imaging (AFI) method ([Yarnykh2007](References)).*     
-    A pair of magnitude images acquired with two different repetition times (TR) must be loaded as **B1 input**. The hMRI-toolbox then calculates the B1 transmit bias field map as described in [Yarnykh2007](References). 
+2. **3D\_AFI**
 
-3. **tfl_b1_map**
+    *Actual Flip Angle Imaging (AFI) method ([Yarnykh2007](References)).*     
+    A pair of magnitude images acquired with two different repetition times (TR) must be loaded as **B1 input**. The hMRI-toolbox then calculates the B1 transmit bias field map as described in [Yarnykh2007](References).
+
+3. **tfl\_b1\_map**
 
     *TFL B1 mapping ([Chung2010](References)).*    
-    For this method, the batch interface requires a pair of images (one anatomical image and one flip angle map, in that order) from a service sequence by Siemens (version available from VE11 on) based on a turbo flash (TFL) sequence with and without a pre-saturation pulse ([Chung2010](References)). The flip angle map used as input contains the measured flip angle multiplied by 10. After rescaling (p.u.) and smoothing, the output *f_T(x)* map is ready to be used for B1 transmit bias correction.
+    For this method, the batch interface requires a pair of images (one anatomical image and one flip angle map, in that order) from a service sequence by Siemens (version available from VE11 on) based on a turbo flash (TFL) sequence with and without a pre-saturation pulse ([Chung2010](References)). The flip angle map used as input contains the measured flip angle multiplied by 10. After rescaling (p.u.) and smoothing, the output *fT* map is ready to be used for B1 transmit bias correction.
 
-4. **rf_map**
+4. **rf\_map**
 
-    The batch interface requires a pair of images (one anatomical image and one pre-processed B1 map, in that order) from a service sequence by Siemens (Erlangen, Germany) based on the acquisition of a spin-echo/stimulated echo as used for method 3D_EPI above ([Lutti2010](References), [Lutti2012](References)). Rescaling to an *f_T* map (p.u.) suitable for B1 transmit bias correction from the preprocessed map intensity S using the nominal flip angle \alpha_norm is done according to the following formula: f_T = \frac{(S - 2048) * 180 * 100}{2048 * \alpha_norm} (source: Siemens Customer Services Knowledge Base, ID: 15480, "Evaluation of RF field (B1) Inhomogeneity with service sequence RF_map").
+    The batch interface requires a pair of images (one anatomical image and one pre-processed B1 map, in that order) from a service sequence by Siemens (Erlangen, Germany) based on the acquisition of a spin-echo/stimulated echo as used for method 3D\_EPI above ([Lutti2010](References), [Lutti2012](References)). Rescaling to an *fT* map (p.u.) suitable for B1 transmit bias correction from the preprocessed map intensity *S* using the nominal flip angle *alpha* is done according to the following formula: *fT* = [(*S* - 2048) × 180 × 100]/[2048 × *alpha*] (source: Siemens Customer Services Knowledge Base, ID: 15480, "Evaluation of RF field (B1) Inhomogeneity with service sequence RF\_map").
 
 5. **pre-processed B1**
-   
-    Any B1 transmit bias field map precalculated using one of the above methods or another method can be used as pre-processed **B1 input**. The user must select one anatomical reference (for coregistration) and one B1 map, in that order. The anatomical reference is typically a magnitude image from the B1 mapping dataset, and must be in the same space as the B1 transmit bias field map. If the B1 map is not expressed in percent units (p.u.) of the nominal flip angle, a scaling factor can be introduced to bring it to the right units. NOTE: the current BIDS proposal for B1 maps is to have a "B1" value of 1 where the nominal flip angle is achieved. For such B1 map, a scaling factor of 100 will be needed.
+
+    Any B1 transmit bias field map precalculated using one of the above methods or another method can be used as pre-processed **B1 input**. The user must select one anatomical reference (for registration) and one B1 map, in that order. The anatomical reference is typically a magnitude image from the B1 mapping dataset, and must be in the same space as the B1 transmit bias field map. If the B1 map is not expressed in percent units (p.u.) of the nominal flip angle, a scaling factor can be introduced to bring it to the right units. NOTE: the current BIDS proposal for B1 maps is to have a "B1" value of 1 where the nominal flip angle is achieved. For such B1 map, a scaling factor of 100 will be needed.
 
 6. **UNICORT**
 
@@ -57,62 +57,62 @@ For details of the implemented methods we refer the reader to the respective ori
     Most importantly, the regularisation parameters must be adapted. The settings will depend on how much non-uniformity there is in the data. If there is no non-uniformity, then the regularisation should be high. If there is lots, then there should be less regularisation.
 
 
-7. **no_B1_correction**
+7. **no\_B1\_correction**
 
-    With this option, no correction for transmit inhomogeneities is applied, i.e., *f_T = 1*.
+    With this option, no correction for transmit inhomogeneities is applied, i.e., *fT* = 1.
 
-For each B1 mapping protocol (1-4), one `*_B1map` (in p.u.) and one `*\B1ref` (for anatomical reference) files are created 
-and saved in the `Results/Supplementary` directory. The output images are associated with JSON metadata including 
-the type of B1 map processed and the processing parameters. For UNICORT, only the B1map in p.u. is created 
-(in the same space as the qMRI maps) with no anatomical reference. For pre-processed B1 transmit bias field maps provided by the user, the input files are not renamed to match the naming convention above. Default acquisition and processing parameters for the UNICORT, 3D_EPI and 3D_AFI methods can be customised at this point by providing the module with a customised configuration file (see section [Default parameters and customization of the toolbox](DefaultsAndCustomization) for examples and guidelines). 
+For each B1 mapping protocol (1-4), one `*_B1map` (in p.u.) and one `*_B1ref` (for anatomical reference) files are created
+and saved in the `Results/Supplementary` directory. The output images are associated with JSON metadata including
+the type of B1 map processed and the processing parameters. For UNICORT, only the B1map in p.u. is created
+(in the same space as the qMRI maps) with no anatomical reference. For pre-processed B1 transmit bias field maps provided by the user, the input files are not renamed to match the naming convention above. Default acquisition and processing parameters for the UNICORT, 3D\_EPI and 3D\_AFI methods can be customised at this point by providing the module with a customised configuration file (see section [Default parameters and customization of the toolbox](DefaultsAndCustomization) for examples and guidelines).
 
 Except for UNICORT, where the B1 transmit bias field directly derived from the qMRI data, and the `no_B1_correction` option, where no anatomical reference is given, the hMRI-toolbox co-registers the anatomical image with the multi-echo RF-spoiled gradient echo data before applying the B1 transmit bias correction.
 
 ## RF sensitivity bias correction
 
-Four options are available to address RF sensitivity bias within the `Create hMRI maps` module: (1) no correction, (2) Unified Segmentation (US), (3) use one measured RF sensitivity map, (4) use three measured RF sensitivity maps, one per contrast. While options (2) and (3) assume that the sensitivity profile is consistent between contrasts (i.e. small inter-contrast subject movement), option (4) accounts for inter-contrast variation in RF sensitivity profile due to larger subject motion ([Papp2016](References)). Measured RF sensitivity maps methods (options 3,4) are preferred over data-driven US methods (option 2) for bias correction. The option of using no RF sensitivity bias correction (option 1) is not recommended. 
+Four options are available to address RF sensitivity bias within the `Create hMRI maps` module: (1) no correction, (2) Unified Segmentation (US), (3) use one measured RF sensitivity map, (4) use three measured RF sensitivity maps, one per contrast. While options (2) and (3) assume that the sensitivity profile is consistent between contrasts (i.e. small inter-contrast subject movement), option (4) accounts for inter-contrast variation in RF sensitivity profile due to larger subject motion ([Papp2016](References)). Measured RF sensitivity maps methods (options 3,4) are preferred over data-driven US methods (option 2) for bias correction. The option of using no RF sensitivity bias correction (option 1) is not recommended.
 
 ### Receive field sensitivity measurements.
 
-Since the receive field sensitivity of the body coil is assumed to be flat over the spatial extent of the head, if the same anatomy is imaged with the head coil and the body coil sequentially, using the same acquisition parameters and 
-assuming no motion, then the ratio of these two scans is the net head coil receive sensitivity field *f_R* divided by a constant.
+Since the receive field sensitivity of the body coil is assumed to be flat over the spatial extent of the head, if the same anatomy is imaged with the head coil and the body coil sequentially, using the same acquisition parameters and
+assuming no motion, then the ratio of these two scans is the net head coil receive sensitivity field *fR* divided by a constant.
 
-If receive field sensitivity measurements are available for each imaging contrast (one receive sensitivity field acquired either before or after each of the PDw, T1w and MTw contrasts), inter-scan variation of the sensitivity 
-modulation can be accounted for and used to optimally correct for the combined inter-scan motion and sensitivity modulation effects in the quantitative maps ([Papp2016](References)). Therefore the implemented RF sensitivity correction method (`Per contrast` option) combines the correction for motion-related relative receive sensitivity variations with rigid body realignment. 
+If receive field sensitivity measurements are available for each imaging contrast (one receive sensitivity field acquired either before or after each of the PDw, T1w and MTw contrasts), inter-scan variation of the sensitivity
+modulation can be accounted for and used to optimally correct for the combined inter-scan motion and sensitivity modulation effects in the quantitative maps ([Papp2016](References)). Therefore the implemented RF sensitivity correction method (`Per contrast` option) combines the correction for motion-related relative receive sensitivity variations with rigid body realignment.
 
-The low resolution measurements from the head and body coils (in this order) for each T1w, PDw and MTw acquistion
+The low resolution measurements from the head and body coils (in this order) for each T1w, PDw and MTw acquisition
 are expected as inputs to the RF sensitivity bias correction. A receive field sensitivity map is calculated for each contrast, and applied to the corresponding contrast to correct for any coil sensitivity driven signal intensity modulation.
 
 If RF sensitivity measurements are missing for some of the contrasts, or if only one single measurement is available,
-the same RF sensitivity bias correction can still be applied to all contrasts by chosing the corresponding `Single` option in the GUI. Only one pair of head coil and body coil images is required. Receiver field inhomogeneities will be corrected for although not accounting for inter-scan motion.
+the same RF sensitivity bias correction can still be applied to all contrasts by choosing the corresponding `Single` option in the GUI. Only one pair of head coil and body coil images is required. Receiver field inhomogeneities will be corrected for although not accounting for inter-scan motion.
 
-Note that the measured RF sensitivity maps will still suffer from residual variations associated with the 
-field-inhomogeneities of the body coil. One might combine the implemented RF sensitivity bias correction with the Unified Segmentation approach to minimise the residual modulation due to the body coil RF sensitivity field. The approach must be optimised for a typical body coil receive field profile. It has **not** been **validated** yet. 
+Note that the measured RF sensitivity maps will still suffer from residual variations associated with the
+field-inhomogeneities of the body coil. One might combine the implemented RF sensitivity bias correction with the Unified Segmentation approach to minimise the residual modulation due to the body coil RF sensitivity field. The approach must be optimised for a typical body coil receive field profile. It has **not** been **validated** yet.
 
 ### Data driven receive field estimation.
 
 If no receive field sensitivity map has been acquired, the `Unified Segmentation` option can be selected in the GUI.
 The receive field bias is then estimated from the calculated $A$ map using the Unified Segmentation approach ([Ashburner2005](References)). Accurate bias field estimation requires the use of a brain mask combining the white and grey matter probability maps. The latter are derived by segmentation of the calculated MT map (because of its higher contrast in the basal ganglia ([Helms2009](References)) or alternatively (if no MTw images are available), by segmentation of the calculated R1 map. The method may require tuning for the specific head RF receive coil and its sensitivity profile.
- 
+
 ## Imperfect spoiling correction
 
-The proposed MPM protocol uses RF and gradient spoiling to destroy unwanted transverse magnetisation. Imperfect spoiling can leave residual bias in the apparent R1 map if no further correction is used ([Preibisch and Deichmann 2009](References)). For specific MPM protocols using the customised sequences, the hMRI-toolbox provides spoiling correction coefficients to account for deviation from the Ernst equation. The coefficients are sequence-specific and can be determined by simulation ([Preibisch and Deichmann 2009](References)). Further refinements of this correction include diffusion effects on signal spoiling ([Yarnykh2007](References), [Lutti2012ISMRM](References), [Callaghan2015d](References)}. By default this correction is disabled but can be enabled through the [toolbox customisation](DefaultsAndCustomization#imperfect-rf-spoiling-correction). 
+The proposed MPM protocol uses RF and gradient spoiling to destroy unwanted transverse magnetisation. Imperfect spoiling can leave residual bias in the apparent R1 map if no further correction is used ([Preibisch and Deichmann 2009](References)). For specific MPM protocols using the customised sequences, the hMRI-toolbox provides spoiling correction coefficients to account for deviation from the Ernst equation. The coefficients are sequence-specific and can be determined by simulation ([Preibisch and Deichmann 2009](References)). Further refinements of this correction include diffusion effects on signal spoiling ([Yarnykh2007](References), [Lutti2012ISMRM](References), [Callaghan2015d](References)}. By default this correction is disabled but can be enabled through the [toolbox customisation](DefaultsAndCustomization#imperfect-rf-spoiling-correction).
 
 Future releases will include the following work-in-progress developments:    
 1. Possibility to select a customized set of RF spoiling correction parameters (implementation inspired by the customized B1 mapping acquisition and processing parameters).
-1. Additional module that efficiently calculates the protocol-specific correction parameters required to account for imperfect spoiling.
+2. Additional module that efficiently calculates the protocol-specific correction parameters required to account for imperfect spoiling.
 
-## The MPM model to estimate R2*, PD, R1 & MT maps
+## The MPM model to estimate R2\*, PD, R1 & MT maps
 
-The signal from the multi-echo PDw, T1w and MTw echoes can be described by the Ernst equation ([Ernst1966](References), [Helms2008](References), [Helms2008a](References)). 
+The signal from the multi-echo PDw, T1w and MTw echoes can be described by the Ernst equation ([Ernst1966](References), [Helms2008](References), [Helms2008a](References)).
 
-The effective transverse relaxation rate R2* can be derived from the TE dependence of the signal. The unified description of the multi-echo data from all three contrasts into a single signal model, denoted as ESTATICS [Weiskopf2014](References), provides a more robust estimation of R2* with a higher signal-to-noise ratio. 
+The effective transverse relaxation rate R2\* can be derived from the TE dependence of the signal. The unified description of the multi-echo data from two or more contrasts into a single signal model, denoted as ESTATICS [Weiskopf2014](References), provides a more robust estimation of R2\* with a higher signal-to-noise ratio.
 
-Using approximations of the signal equations for small repetition time TR and small flip angle, the longitudinal relaxation rate R1, the A* map (proportional to the proton density PD) and the magnetisation transfer MT can be estimated. 
+Using approximations of the signal equations for small repetition time TR and small flip angle, the longitudinal relaxation rate R1, the A* map (proportional to the proton density PD) and the magnetisation transfer MT can be estimated.
 
-At this point, the generated maps are biased by B1 transmit *f_T* and receive *f_R* field inhomogeneities. The toolbox provides flexible correction methods for these bias fields based on specific B1 transmit and receive fields measurements or image processing methods. While *f_T* influences the local apparent flip angle and hence all three (R1, PD, MT) maps, the RF sensitivity bias field *f_R* only influences the PD map. 
+At this point, the generated maps are biased by B1 transmit *fT* and receive *fR* field inhomogeneities. The toolbox provides flexible correction methods for these bias fields based on specific B1 transmit and receive fields measurements or image processing methods. While *fT* influences the local apparent flip angle and hence all three (R1, PD, MT) maps, the RF sensitivity bias field *fR* only influences the PD map.
 
-The toolbox can also handle the situation where only a subset of data is available. For example, R2*, R1 and PD can still be estimated when no MTw echoes are available, and R2* alone can be estimated when no MTw nor T1w echoes are available (single multi-echo PDw data).
+The toolbox can also handle the situation where only a subset of data is available. For example, R2\*, R1 and PD can still be estimated when no MTw echoes are available, and R2\* alone can be estimated when no MTw nor T1w echoes are available (single multi-echo PDw data).
 
 ## Output files
 
@@ -125,30 +125,30 @@ During data processing, many files are created that are of no interest for the e
 The temporary folders are created at the same location as the `Results` directory. They include:    
 - RFsensCalc: to process [(measured) RF sensitivity data](#receive-field-sensitivity-measurements) and apply [RF sensitivity bias correction](#rf-sensitivity-bias-correction) to the original images.
 - B1mapCalc: to process B1 mapping data for [B1 transmit bias correction](#b1-transmit-bias-correction).
-- MPMCalc: to generate the quantitative maps R1, R2*, PD and MT (or part of them, depending on the input).
+- MPMCalc: to generate the quantitative maps R1, R2\*, PD and MT (or part of them, depending on the input).
 
-The default parameter `hmri_def.cleanup` can be [customized](DefaultsAndCustomization#examples). By default, it is set to `false`. All temporary directories will be deleted when the *Create hMRI maps* module has completed (recommended to save disk space). *Reminder for [toolbox customization](DefaultsAndCustomization): never modify the defaults files located at the root of the `config` directory. Instead, use one of the template defaults files from `config/local' and save it under a meaningful name.* 
+The default parameter `hmri_def.cleanup` can be [customized](DefaultsAndCustomization#examples). By default, it is set to `false`. All temporary directories will be deleted when the *Create hMRI maps* module has completed (recommended to save disk space). *Reminder for [toolbox customization](DefaultsAndCustomization): never modify the defaults files located at the root of the `config` directory. Instead, use one of the template defaults files from `config/local' and save it under a meaningful name.*
 
 ### Example of outputs from the *Create hMRI maps* module
 *Output files from the Create hMRI maps module using the SE/STE B1 mapping and per-contrast RF sensitivity bias correction.*
 
 #### `Results directory` > Description      
-`<firstPDfileName>_MT.[nii|json]` > Estimated magnetization transfer map in p.u.    
-`<firstPDfileName>\_PD.[nii|json]` > Estimated proton density PD map in p.u.    
-`<firstPDfileName>\_R1.[nii|json]` > Estimated longitudinal relaxation rate R1 map in s-1    
-`<firstPDfileName>\_R2s\_OLS.[nii|json]` > Estimated transversal relaxation rate R2* map in s-1 (ESTATICS)    
+`<firstPDfileName>_MT.[nii|json]` > Estimated magnetisation transfer map in p.u.    
+`<firstPDfileName>_PD.[nii|json]` > Estimated proton density PD map in p.u.    
+`<firstPDfileName>_R1.[nii|json]` > Estimated longitudinal relaxation rate R1 map in s-1    
+`<firstPDfileName>_R2s_OLS.[nii|json]` > Estimated transversal relaxation rate R2\* map in s-1 (ESTATICS)    
 
 #### `Results/Supplementary directory` > Description     
 `hMRI_map_creation_rfsens_params.json` > RF sensitivity bias correction parameters (measured sensitivity maps)    
 `hMRI_map_creation_b1map_params.json` > B1 transmit map estimation: acquisition and processing parameters    
 `hMRI_map_creation_job_create_maps.json` > Create hMRI maps: acquisition and processing parameters    
 `hMRI_map_creation_mpm_params.json` > Acquisition and processing parameters used for the current job    
-`hMRI_map_creation_quality_assessment.json` > Quality assessement results    
-`<firstSESTEfileName>_B1map.[nii|json]` > Estimated B1 bias field *f_T* map (p.u.)    
+`hMRI_map_creation_quality_assessment.json` > Quality assessment results    
+`<firstSESTEfileName>_B1map.[nii|json]` > Estimated B1 bias field *fT* map (p.u.)    
 `<firstSESTEfileName>_B1ref.[nii|json]` > Anatomical reference for B1 bias field correction    
 `<firstPDfileName>_MTw_OLSfit_TEzero.[nii|json]` > MTw echoes extrapolated to TE=0    
 `<firstPDfileName>_PDw_OLSfit_TEzero.[nii|json]` > PDw echoes extrapolated to TE=0    
-`<firstPDfileName>_R2s.[nii|json]` > Estimated R2* map from simple exponential fit (PDw echoes)    
+`<firstPDfileName>_R2s.[nii|json]` > Estimated R2\* map from simple exponential fit (PDw echoes)    
 `<firstPDfileName>_T1w_OLSfit_TEzero.[nii|json]` > T1w echoes extrapolated to TE=0    
 
 ## Batch options
@@ -157,7 +157,7 @@ Help on batch options is automatically generated from the toolbox config files. 
 
 ## Setting up local defaults
 
-Since acquisition parameters as well as processing parameters can be site- and scanner-dependent, the defaults must be customizable. This topic is extensively described in section ["Default parameters and customization of the toolbox"](DefaultsAndCustomization). 
+Since acquisition parameters as well as processing parameters can be site- and scanner-dependent, the defaults must be customizable. This topic is extensively described in section ["Default parameters and customization of the toolbox"](DefaultsAndCustomization).
 
 ## Example
 
@@ -185,23 +185,23 @@ Warning messages are only meant to make you aware of some of the processing step
 
 #### RESULTS DESCRIPTION
 
-The four maps generated (MT, PT, R2s and R1) will be found in `derivative/Results`. These maps are the relevant ones for statistical analysis (see section on [Map Processing](Processing)). In `derivative/Results/Supplementary` are stored the processing parameters and various additional images. Given the strong inter-scan motion factor in the dataset (affecting the MTw data, see details [here](HmriDemoDataset)), the MT map is strongly artefacted. The R2* map is not affected by such inter-scan motion, althoug including data input from all three contrasts (PDw, T1w and MTw). The PD and R1 maps do not rely on the MTw data and do not suffer from the same inhomogeneity. In addition, the PD map is corrected for RF sensitivity bias by applying the US algorithm.
+The four maps generated (MT, PT, R2s and R1) will be found in `derivative/Results`. These maps are the relevant ones for statistical analysis (see section on [Map Processing](Processing)). In `derivative/Results/Supplementary` are stored the processing parameters and various additional images. Given the strong inter-scan motion factor in the dataset (affecting the MTw data, see details [here](HmriDemoDataset)), the MT map is strongly affected by artefacts. The R2\* map is not affected by such inter-scan motion, although including data input from all three contrasts (PDw, T1w and MTw). The PD and R1 maps do not rely on the MTw data and do not suffer from the same inhomogeneity. In addition, the PD map is corrected for RF sensitivity bias by applying the US algorithm.
 
 ![Visual check of the results](images/MapCreation_tutorial_check_maps_run02_RFsensUScorr.png)
 
 #### ALTERNATIVE PROCESSING - MORE ROBUST RF SENSITIVITY BIAS CORRECTION
 
-By default (as used in the above step-by-step description), when no RF sensitivity data are available, Unified Segmentation is used to estimate the Bias Field related to the receiver field profile. If RF sensitivity data are available (as is the case in the hMRI demo dataset), a more robust and especially more motion-insensitive correction can be applied. The following steps are to be taken in addition to the ones decribed above:
+By default (as used in the above step-by-step description), when no RF sensitivity data are available, Unified Segmentation is used to estimate the Bias Field related to the receiver field profile. If RF sensitivity data are available (as is the case in the hMRI demo dataset), a more robust and especially more motion-insensitive correction can be applied. The following steps are to be taken in addition to the ones described above:
 
-- In `RF sensitivity bias correction`, select `Per contrast`. This indicates that one RF sensitivity dataset has been acquired per contrast, i.e. for each of the MTw, PDw and T1w series. One separate RF sensitivity dataset will be required for each contrast. With such data, the corresponding RF sensitivity data will better account for inter-scan movements of the subject, making the RF sensitivity bias correction more robust to such movements. 
-- In `RF sensitivity bias correction` > `Per contrast` > `RF sensitivity maps for MTw images`, select the volumes found in `mfc_smaps_v1a_Array_0010` and `mfc_smaps_v1a_QBC_0011` (in that order). 
-- In `RF sensitivity bias correction` > `Per contrast` > `RF sensitivity maps for PDw images`, select the volumes found in `mfc_smaps_v1a_Array_0007` and `mfc_smaps_v1a_QBC_0008` (in that order). 
-- In `RF sensitivity bias correction` > `Per contrast` > `RF sensitivity maps for T1w images`, select the volumes found in `mfc_smaps_v1a_Array_0013` and `mfc_smaps_v1a_QBC_0014` (in that order). 
+- In `RF sensitivity bias correction`, select `Per contrast`. This indicates that one RF sensitivity dataset has been acquired per contrast, i.e. for each of the MTw, PDw and T1w series. One separate RF sensitivity dataset will be required for each contrast. With such data, the corresponding RF sensitivity data will better account for inter-scan movements of the subject, making the RF sensitivity bias correction more robust to such movements.
+- In `RF sensitivity bias correction` > `Per contrast` > `RF sensitivity maps for MTw images`, select the volumes found in `mfc_smaps_v1a_Array_0010` and `mfc_smaps_v1a_QBC_0011` (in that order).
+- In `RF sensitivity bias correction` > `Per contrast` > `RF sensitivity maps for PDw images`, select the volumes found in `mfc_smaps_v1a_Array_0007` and `mfc_smaps_v1a_QBC_0008` (in that order).
+- In `RF sensitivity bias correction` > `Per contrast` > `RF sensitivity maps for T1w images`, select the volumes found in `mfc_smaps_v1a_Array_0013` and `mfc_smaps_v1a_QBC_0014` (in that order).
 - Save and run the batch.
 
 #### *BETTER* RESULTS DESCRIPTION
 
-Thanks to the per-contrast RF sensitivity maps used for RF sensitivity bias correction, motion artefacts observed previously are strongly reduced (see MT map in particular). However, the RF sensitivity maps are not fully bias-free themselves! The RF sensitivity maps are calculated assuming that the body coil sensitivity profile in homogeneous, which is usually not the case on modern 2-channel body coils. Therefore, the calculated RF sensitivity maps are modulated by the body coil RF sensitivity profile, which will be visible on the calculated PD maps in particular. Overall, the improvement in terms of scan-rescan reproducibility and inter-scan motion insensitivity observed with the `Per contrast` option is still worth the hassle of acquiring and using such data. 
+Thanks to the per-contrast RF sensitivity maps used for RF sensitivity bias correction, motion artefacts observed previously are strongly reduced (see MT map in particular). However, the RF sensitivity maps are not fully bias-free themselves! The RF sensitivity maps are calculated assuming that the body coil sensitivity profile in homogeneous, which is usually not the case on modern 2-channel body coils. Therefore, the calculated RF sensitivity maps are modulated by the body coil RF sensitivity profile, which will be visible on the calculated PD maps in particular. Overall, the improvement in terms of scan-rescan reproducibility and inter-scan motion insensitivity observed with the `Per contrast` option is still worth the hassle of acquiring and using such data.
 
 ![Visual check of the results](images/MapCreation_tutorial_check_maps_run03_RFsensmapscorr.png)
 
