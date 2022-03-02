@@ -66,14 +66,13 @@ To visualise the maps, it is important to use appropriate windowing range. Typic
 - RF sensitivity maps: [0 2] a.u.
 
 A `Quality tools` module is currently under development, implementing a series of (basic) quality assessment tools, mainly based on visual inspection of the results, as a first step. 
-It is available in the following [QC (quality control) branch](https://github.molgen.mpg.de/ebalteau/hMRI-toolbox-public/tree/QC). 
-The branch is kept synched with the [last version of the toolbox](https://github.com/hMRI-group/hMRI-toolbox). 
+It is available in the following [QC (quality control) branch](https://github.com/hMRI-group/hMRI-toolbox/tree/QC). 
 The selected images are displayed with predefined windowing and saved as PNG files for quick visual inspection. 
 See the help available in the SPM Batch GUI of the `Quality tools` module.
 
 *WARNING - The current version of the `Quality tools` is not meant to automatically flag anomalies. 
 The assessment still relies on the expertise of the person visualizing the data! 
-Moreover, the PNG files saved don't show everything, and anomalies can still keep unnoticed.*
+Moreover, the PNG files saved don't show everything, and anomalies can still remain unnoticed.*
 
 The following example illustrates typical rendering of the maps (processed from the [MPM example dataset](HmriDemoDataset), 
 see [tutorial for map creation](MapCreation#example)) as rendered using SPM CheckReg and manual adjustment of the intensity ranges:    
