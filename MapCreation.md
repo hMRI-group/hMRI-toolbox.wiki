@@ -2,13 +2,13 @@
 
 # Map creation
 
-## Content
+## Contents
 
 [INTRODUCTION](#introduction)    
 [B1+ BIAS](#b1-transmit-bias-correction)     
 [RF SENSITIVITY BIAS](#rf-sensitivity-bias-correction)      
 [IMPERFECT SPOILING](#imperfect-spoiling-correction)       
-[THE MPM MODEL](the-mpm-model-to-estimate-r2-pd-r1--mt-maps)       
+[THE MPM MODEL](#the-mpm-model-to-estimate-r2-pd-r1--mt-maps)       
 [OUTPUT FILES](#output-files)       
 [BATCH OPTIONS](#batch-options)   
 [SETTING UP LOCAL DEFAULTS](#setting-up-local-defaults)   
