@@ -19,7 +19,7 @@ The hMRI toolbox is therefore the first step towards *in vivo* histology using M
 
 The flexible and modular nature of the toolbox makes it usable for a **wide range of data types**, from the full MPM protocol to subsets of it, including e.g. single contrast echo trains for mapping R2* or variable flip angle data for R1 and PD mapping using multi-echo or single-echo data. The spatial processing part of the toolbox can be applied to **any set of rotationally-invariant qMRI maps**, including diffusion MRI scalar parameter maps as well as the standard (R1, PD, MT and R2*) MPM maps.
 
-For a reference on the scientific background, methods and concepts please use this [pre-print manuscript](http://dx.doi.org/10.20347/WIAS.PREPRINT.2527) and cite it when publishing results compiled with the hMRI-toolbox (until it gets officially peer-reviewed and published).
+For a reference on the scientific background, methods and concepts please use the [hMRI-toolbox paper](https://doi.org/10.1016/j.neuroimage.2019.01.029) and cite it when publishing results compiled with the hMRI-toolbox.
 
 ## About the wiki
 
