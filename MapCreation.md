@@ -44,7 +44,7 @@ For details of the implemented methods we refer the reader to the respective ori
 
 4. **rf\_map**
 
-    The batch interface requires a pair of images (one anatomical image and one pre-processed B1 map, in that order) from a service sequence by Siemens (Erlangen, Germany) based on the acquisition of a spin-echo/stimulated echo as used for method 3D\_EPI above ([Lutti2010](References), [Lutti2012](References)). Rescaling to an *fT* map (p.u.) suitable for B1 transmit bias correction from the preprocessed map intensity *S* using the nominal flip angle *alpha* is done according to the following formula: *fT* = [(*S* - 2048) × 180 × 100]/[2048 × *alpha*] (source: Siemens Customer Services Knowledge Base, ID: 15480, "Evaluation of RF field (B1) Inhomogeneity with service sequence RF\_map").
+    The batch interface requires a pair of images (one anatomical image and one pre-processed B1 map, in that order) from a service sequence by Siemens (Erlangen, Germany) based on the acquisition of a spin-echo/stimulated echo as used for method 3D\_EPI above ([Lutti2010](References), [Lutti2012](References)). Rescaling to an *fT* map (p.u.) suitable for B1 transmit bias correction from the preprocessed map intensity *S* using the nominal flip angle *alpha* is done according to the following formula: *fT* = ((*S* - 2048) × 180 × 100)/(2048 × *alpha*) (source: Siemens Customer Services Knowledge Base, ID: 15480, "Evaluation of RF field (B1) Inhomogeneity with service sequence RF\_map").
 
 5. **pre-processed B1**
 
@@ -104,15 +104,15 @@ Future releases will include the following work-in-progress developments:
 
 ## The MPM model to estimate R2\*, PD, R1 & MT maps
 
-The signal from the multi-echo PDw, T1w and MTw echoes can be described by the Ernst equation ([Ernst1966](References), [Helms2008](References), [Helms2008a](References)).
+The signal from the multi-echo PDw, T1w and MTw echoes can be described by the Ernst equation ([Ernst1966](References), [Helms2008a](References), [Helms2008b](References)).
 
-The effective transverse relaxation rate R2\* can be derived from the TE dependence of the signal. The unified description of the multi-echo data from two or more contrasts into a single signal model, denoted as ESTATICS [Weiskopf2014](References), provides a more robust estimation of R2\* with a higher signal-to-noise ratio.
+The effective transverse relaxation rate R2\* can be derived from the echo time (TE) dependence of the signal. The unified description of the multi-echo data from two or more contrasts into a single signal model, denoted as ESTATICS ([Weiskopf2014](References)), provides a more robust estimation of R2\* with a higher signal-to-noise ratio.
 
-Using approximations of the signal equations for small repetition time TR and small flip angle, the longitudinal relaxation rate R1, the A* map (proportional to the proton density PD) and the magnetisation transfer MT can be estimated.
+Using approximations of the signal equations for small repetition time (TR), the longitudinal relaxation rate (R1) and the A map (proportional to the proton density PD) can be efficiently estimated from the PDw and T1w data. ([Helms2008a](References),[Edwards2021](References)). Using the additional assumption of a small excitation flip angle for the MTw data, the magnetisation transfer (MT) saturation can be estimated from the R1 and A maps and the MTw data ([Helms2008b](References)). By default the small angle approximation is also assumed when computing R1 and A maps, but this can be changed in the [toolbox defaults file](DefaultsAndCustomization#create-hmri-maps-parameters).
 
-At this point, the generated maps are biased by B1 transmit *fT* and receive *fR* field inhomogeneities. The toolbox provides flexible correction methods for these bias fields based on specific B1 transmit and receive fields measurements or image processing methods. While *fT* influences the local apparent flip angle and hence all three (R1, PD, MT) maps, the RF sensitivity bias field *fR* only influences the PD map.
+The toolbox provides flexible correction methods for transmit (*fT*) and receive (*fR*) bias fields based on specific B1 transmit and receive fields measurements or image processing methods. While *fT* influences the local apparent flip angle and hence all three (R1, A, MT) maps, the RF sensitivity bias field *fR* only influences the A map. Rescaling of the A map to a PD map (with mean white matter PD of 69%) is performed when sufficient data are available to account for  R2\* decay ([Balteau2018](References)) and *fT* and *fR* biases.
 
-The toolbox can also handle the situation where only a subset of data is available. For example, R2\*, R1 and PD can still be estimated when no MTw echoes are available, and R2\* alone can be estimated when no MTw nor T1w echoes are available (single multi-echo PDw data).
+The toolbox can also handle the situation where only a subset of data is available. For example, R2\*, R1 and PD can still be estimated when no MTw data are available, and R2\* alone can be estimated when no MTw nor T1w echoes are available (i.e. only multi-echo PDw data are available).
 
 ## Output files
 
