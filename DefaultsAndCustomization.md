@@ -100,7 +100,7 @@ These parameters are generally used across all the hMRI modules.
 - **segment** - default parameters for segmentation. This field is effectively the job to be handed to spm_preproc\_run.    
     By default, parameters are set to     
     - create tissue class images (`c*`) in the native space of the source image (`tissue(*).native = [1 0]`) for tissue classes 1-5
-    - save both BiasField and BiasCorrected volumes (channel.write = [1 1])
+    - save both BiasField and BiasCorrected volumes (`channel.write = [1 1]`)
     - recommended values from SPM12 (October 2017)
 
 ### B1 mapping processing parameters
@@ -264,7 +264,7 @@ Below, for each quadruplet of \[TR\_pdw TR\_t1w fa\_pdw fa\_t1w\] values, a prot
 - **imperfectSpoilCorr.ClassicFIL.tag** = 'Classic FIL protocol'
 - **imperfectSpoilCorr.ClassicFIL.P2_a** = [78.9228195006542,-101.113338489192,47.8783287525126];
 - **imperfectSpoilCorr.ClassicFIL.P2_b** = [-0.147476233142129,0.126487385091045,0.956824374979504];
-- **imperfectSpoilCorr.ClassicFIL.small_angle_approx** [ *true* ];
+- **imperfectSpoilCorr.ClassicFIL.small_angle_approx** = `true`;
 - **imperfectSpoilCorr.ClassicFIL.enabled** [ *hmri_def.imperfectSpoilCorr.enabled* ]
 
 ##### 2. new FIL/Helms protocol
@@ -274,7 +274,7 @@ Below, for each quadruplet of \[TR\_pdw TR\_t1w fa\_pdw fa\_t1w\] values, a prot
 - **imperfectSpoilCorr.NewFILHelms.tag** = 'New FIL/Helms protocol';
 - **imperfectSpoilCorr.NewFILHelms.P2_a** = [93.455034845930480,-120.5752858196904,55.911077913369060];
 - **imperfectSpoilCorr.NewFILHelms.P2_b** = [-0.167301931434861,0.113507432776106,0.961765216743606];
-- **imperfectSpoilCorr.NewFILHelms.small_angle_approx** [ *true* ];
+- **imperfectSpoilCorr.NewFILHelms.small_angle_approx** = `true`;
 - **imperfectSpoilCorr.NewFILHelms.enabled** [ *hmri_def.imperfectSpoilCorr.enabled* ]
 
 ##### 3. Siemens product sequence protocol used in Lausanne (G Krueger)
@@ -284,7 +284,7 @@ Below, for each quadruplet of \[TR\_pdw TR\_t1w fa\_pdw fa\_t1w\] values, a prot
 - **imperfectSpoilCorr.SiemPrLausGK.tag** = 'Siemens product Lausanne (GK) protocol';
 - **imperfectSpoilCorr.SiemPrLausGK.P2_a** = [67.023102027100880,-86.834117103841540,43.815818592349870];
 - **imperfectSpoilCorr.SiemPrLausGK.P2_b** = [-0.130876849571103,0.117721807209409,0.959180058389875];
-- **imperfectSpoilCorr.SiemPrLausGK.small_angle_approx** [ *true* ];
+- **imperfectSpoilCorr.SiemPrLausGK.small_angle_approx** = `true`;
 - **imperfectSpoilCorr.SiemPrLausGK.enabled** [ *hmri_def.imperfectSpoilCorr.enabled* ]
 
 ##### 4. High-res (0.8mm) FIL protocol
@@ -294,7 +294,7 @@ Below, for each quadruplet of \[TR\_pdw TR\_t1w fa\_pdw fa\_t1w\] values, a prot
 - **imperfectSpoilCorr.HResFIL.tag** = 'High-res FIL protocol';
 - **imperfectSpoilCorr.HResFIL.P2_a** = [1.317257319014170e+02,-1.699833074433892e+02,73.372595677371650];
 - **imperfectSpoilCorr.HResFIL.P2_b** = [-0.218804328507184,0.178745853134922,0.939514554747592];
-- **imperfectSpoilCorr.HResFIL.small_angle_approx** [ *true* ];
+- **imperfectSpoilCorr.HResFIL.small_angle_approx** = `true`;
 - **imperfectSpoilCorr.HResFIL.enabled** [ *hmri_def.imperfectSpoilCorr.enabled* ]
 
 ##### 5. NEW  High-res (0.8mm) FIL protocol
@@ -304,7 +304,7 @@ Below, for each quadruplet of \[TR\_pdw TR\_t1w fa\_pdw fa\_t1w\] values, a prot
 - **imperfectSpoilCorr.NHResFIL.tag** = 'New High-res FIL protocol';
 - **imperfectSpoilCorr.NHResFIL.P2_a** = [88.8623036106612,-114.526218941363,53.8168602253166];
 - **imperfectSpoilCorr.NHResFIL.P2_b** = [-0.132904017579521,0.113959390779008,0.960799295622202];
-- **imperfectSpoilCorr.NHResFIL.small_angle_approx** [ *true* ];
+- **imperfectSpoilCorr.NHResFIL.small_angle_approx** = `true`;
 - **imperfectSpoilCorr.NHResFIL.enabled** [ *hmri_def.imperfectSpoilCorr.enabled* ]
 
 ##### 6. NEW  1mm protocol - seq version v2k (default)
@@ -314,7 +314,7 @@ Below, for each quadruplet of \[TR\_pdw TR\_t1w fa\_pdw fa\_t1w\] values, a prot
 - **imperfectSpoilCorr.v2k.tag** = 'v2k protocol';
 - **imperfectSpoilCorr.v2k.P2_a** = [71.2817617982844,-92.2992876164017,45.8278193851731];
 - **imperfectSpoilCorr.v2k.P2_b** = [-0.137859046784839,0.122423212397157,0.957642744668469];
-- **imperfectSpoilCorr.v2k.small_angle_approx** [ *true* ];
+- **imperfectSpoilCorr.v2k.small_angle_approx** = `true`;
 - **imperfectSpoilCorr.v2k.enabled** [ *hmri_def.imperfectSpoilCorr.enabled* ]
 
 ##### 7. 800um protocol - seq version v3* released used by MEG group
@@ -326,7 +326,7 @@ NOTE: Correction parameters below were determined via Bloch-Torrey simulations b
 - **imperfectSpoilCorr.v3star.tag** = 'v3star protocol';
 - **imperfectSpoilCorr.v3star.P2_a** = [57.427573706259864,-79.300742898810441,39.218584751863879];
 - **imperfectSpoilCorr.v3star.P2_b** = [-0.121114060111119,0.121684347499374,0.955987357483519];
-- **imperfectSpoilCorr.v3star.small_angle_approx** [ *true* ];
+- **imperfectSpoilCorr.v3star.small_angle_approx** = `true`;
 - **imperfectSpoilCorr.v3star.enabled** [ *hmri_def.imperfectSpoilCorr.enabled* ]
 
 ##### Unknown protocol
