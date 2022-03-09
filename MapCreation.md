@@ -44,7 +44,7 @@ For details of the implemented methods we refer the reader to the respective ori
 
 4. **rf\_map**
 
-    The batch interface requires a pair of images (one anatomical image and one pre-processed B1 map, in that order) from a service sequence by Siemens (Erlangen, Germany) based on the acquisition of a spin-echo/stimulated echo as used for method 3D\_EPI above ([Lutti2010](References), [Lutti2012](References)). Rescaling to an *fT* map (p.u.) suitable for B1 transmit bias correction from the preprocessed map intensity *S* using the nominal flip angle *alpha* is done according to the following formula: *fT* = ((*S* - 2048) × 180 × 100)/(2048 × *alpha*) (source: Siemens Customer Services Knowledge Base, ID: 15480, "Evaluation of RF field (B1) Inhomogeneity with service sequence RF\_map").
+    The batch interface requires a pair of images output from a service sequence by Siemens (Erlangen, Germany; one anatomical image and one pre-processed B1 map, in that order) based on the acquisition of a spin-echo/stimulated echo as used for the 3D\_EPI method above ([Lutti2010](References)). Rescaling to an *fT* map (p.u.) suitable for B1 transmit bias correction from the signal intensity of the preprocessed map from the scanner, *S*, using the nominal flip angle *alpha* is performed in the toolbox according to the following formula: *fT* = ((*S* - 2048) × 180 × 100)/(2048 × *alpha*) (source: Siemens Customer Services Knowledge Base, ID: 15480, "Evaluation of RF field (B1) Inhomogeneity with service sequence RF\_map").
 
 5. **pre-processed B1**
 
