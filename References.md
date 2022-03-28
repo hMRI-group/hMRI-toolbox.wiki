@@ -46,6 +46,7 @@ neuroimaging experiments. *Sci Data*. 3:160044.
 - **Lutti A**, Hutton C, Finsterbusch J, Helms G, Weiskopf N (**2010**) Optimization and validation of methods for mapping of the radiofrequency transmit field at 3T. *Magn Reson Med* 64(1):229-38.
 - **Lutti A**, Stadler J, Josephs O, Windischberger C, Speck O, Bernarding J, Hutton C, Weiskopf N (**2012**) Robust and fast whole brain mapping of the RF transmit field B1 at 7T. *PLoS One.* 7(3):e32379.
 - **Lutti A**, Dick F, Sereno MI, Weiskopf N (**2014**) Using high-resolution quantitative mapping of R1 as an index of cortical myelination. *Neuroimage.* 93(2):176-88.
+- **Lutti A**, et al. (**2022**) Restoring statistical validity in group analyses of motion-corrupted MRI data. *Human Brain Mapping.* https://doi.org/10.1002/hbm.25767
 - **Mezer A**, Rokem A, Berman S, Hastie T, Wandell BA (**2016**) Evaluating quantitative proton-density-mapping methods. *Hum Brain Mapp* 37(10):3623-35.
 - **Neeb H**, Zilles K, Shah NJ (**2006**). A new method for fast quantitative mapping of absolute water content in vivo. *Neuroimage.* 31(3):1156-68.
 - **Mohammadi S**, Carey D, Dick F, Diedrichsen J, Sereno MI, Reisert M, Callaghan MF, Weiskopf N (**2015**) Whole-Brain In-vivo Measurements of the Axonal G-Ratio in a Group of 37 Healthy Volunteers. Front Neurosci 9, 441. [[doi](https://doi.org/10.3389/fnins.2015.00441)]
