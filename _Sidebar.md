@@ -4,7 +4,7 @@
 **[AUTO-REORIENT](AutoReorient)**     
 **[MAP CREATION](MapCreation)**     
 **[PROCESSING](Processing)**     
-**[QUIQI](QUIQI)**
+**[QUIQI](QUIQI)**                                 
 **[DEFAULTS & CUSTOMIZATION](DefaultsAndCustomization)**    
 **[TIPS & TRICKS](DebugMetadataAndLogFiles)**       
 **[DEVELOP & CONTRIBUTE](Contribute)**     
