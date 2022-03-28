@@ -17,7 +17,7 @@ Lutti et al. ‘Restoring statistical validity in group analyses of motion-corru
 
 ## INTRODUCTION
 QUIQI is a method that accounts for the degradation of data quality due to motion in the analysis of MRI data. This method is described in the above-mentioned scientific article. QUIQI was originally implemented using custom-made matlab scripts and functionalities provided by the SPM software (https://www.fil.ion.ucl.ac.uk/spm/). These scripts are available here: (https://github.com/LREN-physics/hMRI-toolbox/tree/quiqi_v1.0). A subset of the data analysed in the original article can be found here: doi:10.5281/zenodo.4647081.
-In order to help users implement this method for their own analysis, we provide here a GUI-based implementation of QUIQI built into the hMRI toolbox, dedicated to the analysis of neuroimaging data (https://hmri-group.github.io/hMRI-toolbox/). At the time of writing, the version of the hMRI toolbox with the QUIQI implementation is separate from the main toolbox branch. We expect merging of this version into the main branch to take place in the near future, following further development.
+In order to help users implement this method for their own analysis, we provide here a GUI-based implementation of QUIQI built into the hMRI toolbox, dedicated to the analysis of neuroimaging data (https://hmri-group.github.io/hMRI-toolbox/).
 
 ## REQUIREMENTS
 A running version of Matlab (https://ch.mathworks.com/products/matlab.html) and SPM (https://www.fil.ion.ucl.ac.uk/spm/) are pre-requisites for running these analyses. Please refer to https://hmri-group.github.io/hMRI-toolbox/ for help in installing and using the hMRI toolbox.
