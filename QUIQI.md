@@ -34,8 +34,14 @@ The ‘QUIQI BUILD’ module lies between the usual ‘Factorial design’ and �
 [[/images/QUIQI_build.png|QUIQI_build]]
 
 ### 2. QUIQI CHECK
-QUIQI CHECK lies at the very end of image analysis (see below, left). While this module is not necessary to correct for motion degradation effects in the MRI data, it is useful to assess the degree of remaining motion degradation after correction. On the model of Lutti et al., this module plots a histogram of the distribution of the image residual samples against the results from the fitting of these residuals as a polynomial function of the MDI. A high R2 value highlights heteroscedasticity of the noise distribution (see example below, with and without the use of QUIQI). Note that when multiple sets of MDI values are used for QUIQI (i.e. for the analysis of MRI data computed across multiple raw image volumes) all sets of MDI values are used for the polynomial fitting. Also, the maximum power of the polynomial fit can be set from the user interface (field ‘Fit power’).
+QUIQI CHECK lies at the very end of image analysis (see below). While this module is not necessary to correct for motion degradation effects in the MRI data, it is useful to assess the degree of remaining motion degradation after correction. On the model of Lutti et al., this module plots a histogram of the distribution of the image residual samples against the results of fitting these residuals with a polynomial function of the MDI. A high R<sup>2</sup> value highlights heteroscedasticity of the noise distribution (see example below, with and without the use of QUIQI). Note that when multiple sets of MDI values are used for QUIQI (i.e. for the analysis of MRI data computed across multiple raw image volumes) all sets of MDI values are used for the polynomial fitting. Also, the maximum power of the polynomial fit can be set from the user interface (field ‘Fit power’).
 
 [[/images/QUIQI_check1.png|QUIQI_check1]]
+
+**WITHOUT QUIQI**
+
 [[/images/QUIQI_check2.png|QUIQI_check2]]
+
+**WITH QUIQI**
+
 [[/images/QUIQI_check3.png|QUIQI_check3]]
