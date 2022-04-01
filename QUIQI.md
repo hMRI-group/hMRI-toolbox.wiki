@@ -16,7 +16,7 @@ Copyright (C) 2021 Laboratory for Neuroimaging Research
 Lutti et al. ‘Restoring statistical validity in group analyses of motion-corrupted MRI data’, Human Brain Mapping, 2022. https://doi.org/10.1002/hbm.25767
 
 ## INTRODUCTION
-QUIQI is a method that accounts for the degradation of data quality due to motion in the analysis of MRI data. This method is described in the above-mentioned scientific article. QUIQI was originally implemented using custom-made matlab scripts and functionalities provided by the SPM software (https://www.fil.ion.ucl.ac.uk/spm/). These scripts are available here: (https://github.com/LREN-physics/hMRI-toolbox/tree/quiqi_v1.0). A subset of the data analysed in the original article can be found here: doi:10.5281/zenodo.4647081.
+QUIQI is a method that accounts for the degradation of data quality due to motion in the analysis of MRI data. This method is described in the above-mentioned scientific article. QUIQI was originally implemented using custom-made matlab scripts and functionalities provided by the SPM software (https://www.fil.ion.ucl.ac.uk/spm/). These scripts are available here: (https://github.com/LREN-physics/hMRI-toolbox/tree/quiqi_v1.0). A subset of the data analysed in the original article can be found here: [doi:10.5281/zenodo.4647081](https://doi.org/10.5281/zenodo.4647081).
 In order to help users implement this method for their own analysis, we provide here a GUI-based implementation of QUIQI built into the hMRI toolbox, dedicated to the analysis of neuroimaging data (https://hmri.info).
 
 ## REQUIREMENTS
