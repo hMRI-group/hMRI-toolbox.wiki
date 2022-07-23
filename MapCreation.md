@@ -108,7 +108,7 @@ The signal from the multi-echo PDw, T1w and MTw echoes is modelled by the Ernst 
 
 The effective transverse relaxation rate R2\* is derived from the exponential TE dependence of the signal. The unified description of the multi-echo data from two or more contrasts into a single signal model, denoted as ESTATICS ([Weiskopf2014](References)), provides a more robust estimation of R2\* with a higher signal-to-noise ratio (SNR). The toolbox provides several estimation methods including log-linear ordinary least squares (OLS; the original ESTATICS method), log-linear weighted least squares (WLS; a little slower than ordinary least squares but accounts for the heteroskedasticity induced by the logarithm) and nonlinear least squares (NLLS; very slow but homoskedastic). For backwards compatibility OLS is used by default, but this can be changed in the [toolbox defaults file](DefaultsAndCustomization#create-hmri-maps-parameters).
 
-Using approximations of the signal equations for small repetition time (TR), the longitudinal relaxation rate (R1) and the A map (proportional to the proton density PD) can be efficiently estimated from the PDw and T1w data. ([Helms2008a](References),[Edwards2021](References)). Using the additional assumption of a small excitation flip angle for the MTw data, the magnetisation transfer (MT) saturation can be estimated from the R1 and A maps and the MTw data ([Helms2008b](References)). By default the small angle approximation is also assumed when computing R1 and A maps, but this can be changed in the [toolbox defaults file](DefaultsAndCustomization#create-hmri-maps-parameters).
+Using approximations of the signal equations for small repetition time (TR), the longitudinal relaxation rate (R1) and the A map (proportional to the proton density PD) can be efficiently estimated from the PDw and T1w data ([Helms2008a](References),[Edwards2021](References)). Using the additional assumption of a small excitation flip angle for the MTw data, the magnetisation transfer (MT) saturation can be estimated from the R1 and A maps and the MTw data ([Helms2008b](References)). By default the small angle approximation is also assumed when computing R1 and A maps, but this can be changed in the [toolbox defaults file](DefaultsAndCustomization#create-hmri-maps-parameters).
 
 The toolbox provides flexible correction methods for transmit (*fT*) and receive (*fR*) bias fields based on specific B1 transmit and receive fields measurements or image processing methods. While *fT* influences the local apparent flip angle and hence all three (R1, A, MT) maps, the RF sensitivity bias field *fR* only influences the A map. Rescaling of the A map to a PD map (with mean white matter PD of 69%) is performed when sufficient data are available to account for  R2\* decay ([Balteau2018](References)) and *fT* and *fR* biases.
 
@@ -132,24 +132,24 @@ The default parameter `hmri_def.cleanup` can be [customized](DefaultsAndCustomiz
 ### Example of outputs from the *Create hMRI maps* module
 *Output files from the Create hMRI maps module using the SE/STE B1 mapping and per-contrast RF sensitivity bias correction.*
 
-#### `Results directory` > Description      
-`<firstPDfileName>_MT.[nii|json]` > Estimated magnetisation transfer map in p.u.    
-`<firstPDfileName>_PD.[nii|json]` > Estimated proton density PD map in p.u.    
-`<firstPDfileName>_R1.[nii|json]` > Estimated longitudinal relaxation rate R1 map in s-1    
-`<firstPDfileName>_R2s_OLS.[nii|json]` > Estimated transversal relaxation rate R2\* map in s-1 (ESTATICS)    
+#### `Results directory` > Description 
+- `<firstPDfileName>_MT.[nii|json]` > Estimated magnetisation transfer map in p.u. 
+- `<firstPDfileName>_PD.[nii|json]` > Estimated proton density PD map in p.u. 
+- `<firstPDfileName>_R1.[nii|json]` > Estimated longitudinal relaxation rate R1 map in s^-1    
+- `<firstPDfileName>_R2s_<R2sMethod>.[nii|json]` > Estimated transversal relaxation rate R2\* map in s^-1 (ESTATICS), where `<R2sMethod>` is the R2\* fitting method (e.g. `OLS` or `WLS1`; see [Create hMRI maps parameters](DefaultsAndCustomization#create-hmri-maps-parameters)).
 
 #### `Results/Supplementary directory` > Description     
-`hMRI_map_creation_rfsens_params.json` > RF sensitivity bias correction parameters (measured sensitivity maps)    
-`hMRI_map_creation_b1map_params.json` > B1 transmit map estimation: acquisition and processing parameters    
-`hMRI_map_creation_job_create_maps.json` > Create hMRI maps: acquisition and processing parameters    
-`hMRI_map_creation_mpm_params.json` > Acquisition and processing parameters used for the current job    
-`hMRI_map_creation_quality_assessment.json` > Quality assessment results    
-`<firstSESTEfileName>_B1map.[nii|json]` > Estimated B1 bias field *fT* map (p.u.)    
-`<firstSESTEfileName>_B1ref.[nii|json]` > Anatomical reference for B1 bias field correction    
-`<firstPDfileName>_MTw_OLSfit_TEzero.[nii|json]` > MTw echoes extrapolated to TE=0    
-`<firstPDfileName>_PDw_OLSfit_TEzero.[nii|json]` > PDw echoes extrapolated to TE=0    
-`<firstPDfileName>_R2s.[nii|json]` > Estimated R2\* map from simple exponential fit (PDw echoes)    
-`<firstPDfileName>_T1w_OLSfit_TEzero.[nii|json]` > T1w echoes extrapolated to TE=0    
+- `hMRI_map_creation_rfsens_params.json` > RF sensitivity bias correction parameters (measured sensitivity maps)    
+- `hMRI_map_creation_b1map_params.json` > B1 transmit map estimation: acquisition and processing parameters    
+- `hMRI_map_creation_job_create_maps.json` > Create hMRI maps: acquisition and processing parameters    
+- `hMRI_map_creation_mpm_params.json` > Acquisition and processing parameters used for the current job    
+- `hMRI_map_creation_quality_assessment.json` > Quality assessment results    
+- `<firstSESTEfileName>_B1map.[nii|json]` > Estimated B1 bias field *fT* map (p.u.)    
+- `<firstSESTEfileName>_B1ref.[nii|json]` > Anatomical reference for B1 bias field correction    
+- `<firstPDfileName>_MTw_OLSfit_TEzero.[nii|json]` > MTw echoes extrapolated to TE=0    
+- `<firstPDfileName>_PDw_OLSfit_TEzero.[nii|json]` > PDw echoes extrapolated to TE=0    
+- `<firstPDfileName>_R2s.[nii|json]` > Estimated R2\* map from simple exponential fit (PDw echoes)    
+- `<firstPDfileName>_T1w_OLSfit_TEzero.[nii|json]` > T1w echoes extrapolated to TE=0    
 
 ## Batch options
 
