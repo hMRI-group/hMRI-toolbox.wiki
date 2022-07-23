@@ -166,14 +166,21 @@ NOTE: For acquisition parameters, default values are a fallback solution for B1 
 ### Create hMRI maps parameters
 
 #### GENERAL R1/PD/R2\*/MT MAP CREATION PARAMETERS
-
-- **R2sOLS** [ *true* ] - create an Ordinary Least Squares (OLS) R2\* map.
-- **fullOLS** [ *true* ] - define the OLS fit as default. OLS fit at TE=0 is used instead of averaged contrast images for the map calculation. This is the recommended method to get rid of any R2\* bias in the maps.
-- **interp** [ *3* ] - define a coherent interpolation factor used all through the map creation process. Default is 3, but if you want to keep SNR and resolution as close as possible to the original ones, it is recommended to use sinc interpolation (e.g. [ *-7* ]).
-
 - **small_angle_approx** [ *true* ] - whether to use the small angle approximation when computing R1 and PD. `true`: classic method from [Helms *et al.* 2008a](References). `false`: method that is also valid for large flip angles from [Edwards *et al.* 2021](References). Note that if imperfect spoiling correction is used, then the correction parameters must have been calculated using the same approximation level.
 
-- **qMRI_maps.QA** [ *true* ] - generate quality evaluation data.
+- **R2sOLS** [ *true* ] - create a combined R2\* map using all of the contrasts (ESTATICS; [Weiskopf *et al.* 2014](References)).
+- **R2s_fit_method** [ *'OLS'* ] - choose method of R2* fitting. This is a trade-off between speed and accuracy; see [Edwards *et al.* 2022](References) for more information. `'OLS'`: classic ESTATICS log-linear ordinary least squares model; fast but not as accurate as WLS1. `'WLS1'`: log-linear weighted least squares ESTATICS with one iteration; slower than OLS but significantly more accurate because it accounts for the heteroskedasticity induced by the logarithm. Uses parallelization over voxels to speed up calculation. `'WLS2'` and `'WLS3'`: log-linear weighted least squares ESTATICS with 2 or 3 iterations of the weight estimation (which should theoretically improve the accuracy); did not show great improvement over WLS1 in test data. `'NLLS_OLS'` and `'NLLS_WLS1'`: nonlinear least squares ESTATICS using either OLS or WLS1, respectively, to provide the initial parameter estimates. Not affected by heteroskedasticity, but very slow, even with parallelization over voxels. `'OLS'` is default for backwards compatibility with older versions of the toolbox, but we recommend trying `'WLS1'` when accuracy is important.
+- **neco4R2sfit** [ *4* ] - minimum number of echoes to calculate R2\* map. Strictly speaking, the minimum is 2. For a robust estimation, the minimum number of echoes required depends on many factors, amongst which:     
+    - SNR/resolution
+    - distribution/spacing between TEs: note that early echoes are more affected by the specific contrast, violating the assumption of a common decay between contrasts.
+    - number of contrasts available (fewer echoes per contrast required for 3 (PDw, T1w, MTw) contrasts as compared to 2 or even 1).
+
+  To be on the safe side, a minimum of 6 echoes is recommended ([Weiskopf *et al.* 2014](References)). Further studies are required to come up with more detailed and informed guidelines. Use fewer echoes at your own risk...!
+- **fullOLS** [ *true* ] - `true`: then ESTATICS fit at TE=0 is used for the further map calculation steps. This is the recommended method to get rid of any R2\* bias in the other quantitative maps. `false`: the average over echoes for each contrast is used. 
+
+- **interp** [ *3* ] - define a coherent interpolation factor used all through the map creation process. Default is 3, but if you want to keep SNR and resolution as close as possible to the original ones, it is recommended to use sinc interpolation (e.g. [ *-7* ]).
+
+- **qMRI_maps.QA** [ *true* ] - generate quality assurance evaluation data.
 
 - **qMRI_maps.ACPCrealign** [ *false* ] - to realign qMRI maps to MNI. This parameter is kept for backward compatibility. It corresponds to the realignment implemented as part of the map calculation (see `hmri_create_MTProt.m`). It is recommended to rather reorient all images prior any processing using the Auto-Reorient module provided with the toolbox (type `help hmri_autoreorient` for details or open the SPM > Tools > hMRI Tools > Auto-Reorient module in the Batch GUI).
 
@@ -188,14 +195,6 @@ NOTE: For acquisition parameters, default values are a fallback solution for B1 
     - **sep** [ *[4 2]* ]
     - **cost_fun** [ *'nmi'* ]
     - **fwhm** [ *[7 7]* ]
-
-
-- **neco4R2sfit** [ *4* ] - minimum number of echoes to calculate R2\* map. Strictly speaking, the minimum is 2. For a robust estimation, the minimum number of echoes required depends on many factors, amongst which:     
-    - SNR/resolution
-    - distribution/spacing between TEs: note that early echoes are more affected by the specific contrast, violating the assumption of a common decay between contrasts.
-    - number of contrasts available (fewer echoes per contrast required for 3 (PDw, T1w, MTw) contrasts as compared to 2 or even 1).     
-
-  To be on the safe side, a minimum of 6 echoes is recommended [Weiskopf *et al.* 2014](References). Further studies are required to come up with more detailed and informed guidelines. Use fewer echoes at your own risk...!
 
 - **UNICORT.PD** [ *false* ] - if *true*, uses the UNICORT-derived B1 transmit field bias for PD map calculation. ADVANCED USER ONLY. WARNING: this method has not been validated for PD calculation!
 - **UNICORT.MT** [ *false* ] - if *true*, uses the UNICORT-derived B1 transmit field bias for MT map calculation. ADVANCED USER ONLY. WARNING: this method has not been validated for MT calculation!     

@@ -42,7 +42,7 @@ For users of the hMRI toolbox who do not plan to modify the code by themselves, 
 If you are an advanced user, you might want to clone the hMRI toolbox repository and keep your version regularly up-to-date. 
 The following Git command line will create a hMRI-toolbox directory in the current directory and clone 
 the toolbox repository within that directory:     
-```text
+```bash
 $ git clone https://github.com/hMRI-group/hMRI-toolbox.git
 ```
 
@@ -62,6 +62,9 @@ The redirection script is a short script to be copied to your SPM/toolbox direct
 - Start Matlab and the SPM (fMRI) user interface: ```spm fmri```,
 - Start the Batch GUI (Batch button in the SPM Menu). 
 - Check whether you can access the hMRI toolbox: ```SPM > Tools > hMRI Tools```
+
+### Unit tests
+A number of unit tests are provided in `hMRI/hmri_code_tests`. To run these you must first ensure that the hMRI toolbox is on your Matlab path, then navigate to that folder and run `runtests` in Matlab. Please note that some tests require data to be downloaded to the `hmri_code_tests` directory. If you have write access, then these data can be downloaded using `hMRI/hmri_code_tests/hmri_get_ut_data.m` to fix these errors.
 
 ## Download dataset & protocol examples
 

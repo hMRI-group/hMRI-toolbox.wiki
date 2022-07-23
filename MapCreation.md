@@ -16,7 +16,7 @@
 
 ## Introduction
 
-The `Create hMRI maps` module computes quantitative as well as semi-quantitative estimates of R2\*, R1, PD and MT from unprocessed multi-echo T1-, PD- and MT-weighted RF-spoiled gradient echo acquisitions ([Helms2008](References); [Helms2008a](References); [Weiskopf2013](References); [Weiskopf2014](References)). The Map creation module corrects the qMRI estimates for spatial [receive](#rf-sensitivity-bias-correction) and [transmit](#b1-transmit-bias-correction) ﬁeld inhomogeneities based on additional reference data, if available ([Lutti2010](References); [Lutti2012](References); [Papp2016](References)) or using image processing methods ([Weiskopf2013](References); [Weiskopf2011](References)).
+The `Create hMRI maps` module computes quantitative as well as semi-quantitative estimates of R2\*, R1, PD and MT from unprocessed multi-echo T1-, PD- and MT-weighted RF-spoiled gradient echo acquisitions ([Helms2008](References); [Helms2008a](References); [Weiskopf2013](References); [Weiskopf2014](References)). The Map creation module corrects the qMRI estimates for spatial [receive](#rf-sensitivity-bias-correction) and [transmit](#b1-transmit-bias-correction) field inhomogeneities based on additional reference data, if available ([Lutti2010](References); [Lutti2012](References); [Papp2016](References)) or using image processing methods ([Weiskopf2013](References); [Weiskopf2011](References)).
 
 
 ## B1 (transmit) bias correction
@@ -92,7 +92,7 @@ field-inhomogeneities of the body coil. One might combine the implemented RF sen
 ### Data driven receive field estimation.
 
 If no receive field sensitivity map has been acquired, the `Unified Segmentation` option can be selected in the GUI.
-The receive field bias is then estimated from the calculated $A$ map using the Unified Segmentation approach ([Ashburner2005](References)). Accurate bias field estimation requires the use of a brain mask combining the white and grey matter probability maps. The latter are derived by segmentation of the calculated MT map (because of its higher contrast in the basal ganglia ([Helms2009](References)) or alternatively (if no MTw images are available), by segmentation of the calculated R1 map. The method may require tuning for the specific head RF receive coil and its sensitivity profile.
+The receive field bias is then estimated from the calculated A map using the Unified Segmentation approach ([Ashburner2005](References)). Accurate bias field estimation requires the use of a brain mask combining the white and grey matter probability maps. The latter are derived by segmentation of the calculated MT map (because of its higher contrast in the basal ganglia ([Helms2009](References)) or alternatively (if no MTw images are available), by segmentation of the calculated R1 map. The method may require tuning for the specific head RF receive coil and its sensitivity profile.
 
 ## Imperfect spoiling correction
 
@@ -104,9 +104,9 @@ Future releases will include the following work-in-progress developments:
 
 ## The MPM model to estimate R2\*, PD, R1 & MT maps
 
-The signal from the multi-echo PDw, T1w and MTw echoes can be described by the Ernst equation ([Ernst1966](References), [Helms2008a](References), [Helms2008b](References)).
+The signal from the multi-echo PDw, T1w and MTw echoes is modelled by the Ernst equation ([Ernst1966](References), [Helms2008a](References), [Helms2008b](References)) with an exponential decay with echo time (TE).
 
-The effective transverse relaxation rate R2\* can be derived from the echo time (TE) dependence of the signal. The unified description of the multi-echo data from two or more contrasts into a single signal model, denoted as ESTATICS ([Weiskopf2014](References)), provides a more robust estimation of R2\* with a higher signal-to-noise ratio.
+The effective transverse relaxation rate R2\* is derived from the exponential TE dependence of the signal. The unified description of the multi-echo data from two or more contrasts into a single signal model, denoted as ESTATICS ([Weiskopf2014](References)), provides a more robust estimation of R2\* with a higher signal-to-noise ratio (SNR). The toolbox provides several estimation methods including log-linear ordinary least squares (OLS; the original ESTATICS method), log-linear weighted least squares (WLS; a little slower than ordinary least squares but accounts for the heteroskedasticity induced by the logarithm) and nonlinear least squares (NLLS; very slow but homoskedastic). For backwards compatibility OLS is used by default, but this can be changed in the [toolbox defaults file](DefaultsAndCustomization#create-hmri-maps-parameters).
 
 Using approximations of the signal equations for small repetition time (TR), the longitudinal relaxation rate (R1) and the A map (proportional to the proton density PD) can be efficiently estimated from the PDw and T1w data. ([Helms2008a](References),[Edwards2021](References)). Using the additional assumption of a small excitation flip angle for the MTw data, the magnetisation transfer (MT) saturation can be estimated from the R1 and A maps and the MTw data ([Helms2008b](References)). By default the small angle approximation is also assumed when computing R1 and A maps, but this can be changed in the [toolbox defaults file](DefaultsAndCustomization#create-hmri-maps-parameters).
 
