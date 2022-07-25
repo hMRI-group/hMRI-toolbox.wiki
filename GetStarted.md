@@ -17,7 +17,7 @@ Before using the hMRI toolbox, please read the [README.md](../blob/master/README
 
 ### Matlab 
 
-You'll need Matlab to run the hMRI toolbox. Matlab versions from release R2012b (MATLAB 8.0) and more recent ones have been used to develop and test the software. Earlier versions are not supported.
+You'll need Matlab to run the hMRI toolbox. Matlab versions from release R2016b (MATLAB 9.1) and up have been used to develop and test the software. Some functionality may still work in earlier versions of Matlab, but this is not officially supported.
 
 ### SPM
 

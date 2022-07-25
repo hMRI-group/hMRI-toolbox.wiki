@@ -146,10 +146,10 @@ The default parameter `hmri_def.cleanup` can be [customized](DefaultsAndCustomiz
 - `hMRI_map_creation_quality_assessment.json` > Quality assessment results    
 - `<firstSESTEfileName>_B1map.[nii|json]` > Estimated B1 bias field *fT* map (p.u.)    
 - `<firstSESTEfileName>_B1ref.[nii|json]` > Anatomical reference for B1 bias field correction    
-- `<firstPDfileName>_MTw_OLSfit_TEzero.[nii|json]` > MTw echoes extrapolated to TE=0    
-- `<firstPDfileName>_PDw_OLSfit_TEzero.[nii|json]` > PDw echoes extrapolated to TE=0    
+- `<firstPDfileName>_MTw_<R2sMethod>fit_TEzero.[nii|json]` > MTw echoes extrapolated to TE=0, where `<R2sMethod>` is the R2\* fitting method
+- `<firstPDfileName>_PDw_<R2sMethod>fit_TEzero.[nii|json]` > PDw echoes extrapolated to TE=0, where `<R2sMethod>` is the R2\* fitting method
 - `<firstPDfileName>_R2s.[nii|json]` > Estimated R2\* map from simple exponential fit (PDw echoes)    
-- `<firstPDfileName>_T1w_OLSfit_TEzero.[nii|json]` > T1w echoes extrapolated to TE=0    
+- `<firstPDfileName>_T1w_<R2sMethod>fit_TEzero.[nii|json]` > T1w echoes extrapolated to TE=0, where `<R2sMethod>` is the R2\* fitting method
 
 ## Batch options
 

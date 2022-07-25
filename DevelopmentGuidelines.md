@@ -1,15 +1,15 @@
 # Unit testing
 ## minimal unit test for functions
-Unittest functions (and with them their filenames) should end on `Test`. So assuming you have a funtion `example` in a file `example.m` you should create a test file `exampleTest.m` with the following function in it:
+Unit test functions (and with them their filenames) should end with `Test`. So assuming you have a function `example` in a file `example.m` you should create a test file `exampleTest.m` with the following function in it:
 ```matlab
 %% Main function to generate tests
 function tests = exampleTest
     tests = functiontests(localfunctions);
 end
 ```
-This enables the unittest environment.
+This enables the unit test environment.
 
-In this file you can now add test functions. Each of those test function must do a qualification at its end. Available qualifications are:  https://de.mathworks.com/help/matlab/matlab_prog/types-of-qualifications.html. Assuming our function `example` computes the square root of the input the first test case could be this:
+In this file you can now add test functions. Each of those test functions must do a qualification at its end. Available qualifications are: https://de.mathworks.com/help/matlab/matlab_prog/types-of-qualifications.html. Assuming our function `example` computes the square root of the input the first test case could be this:
 ```matlab
 function testFunctionA(testData)
     actRoot = example(3*3);
@@ -17,7 +17,7 @@ function testFunctionA(testData)
     verifyEqual(testData,actRoot,expRoot)
 end
 ```
-In there `testData` is the internal data structure to keep track of the testing (and thus is given to the qualification `verifyEqual` as first parameter). If you have multiple test cases you want to check, just add another test function. All of them will be tested.
+`testData` is the internal data structure to keep track of the testing (and thus is given to the qualification `verifyEqual` as first parameter). If you have multiple test cases you want to check, just add another test function. All of them will be tested.
 
 The tests can be run via `runtests` with the name of the testfile as parameter. In our case `runtests('exampleTest.m')`
 
@@ -40,4 +40,4 @@ fwrite(file,jsonencode(a));
 fclose(file);
 ```
 
-(see also [mathworks' tutorial for unittests](https://de.mathworks.com/help/matlab/matlab_prog/write-simple-test-case-with-functions.html))
+(see also [mathworks' tutorial for unit tests](https://de.mathworks.com/help/matlab/matlab_prog/write-simple-test-case-with-functions.html))
