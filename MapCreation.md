@@ -29,42 +29,45 @@ For details of the implemented methods we refer the reader to the respective ori
 
 1. **3D\_EPI**
 
-    *EPI spin-echo (SE)/stimulated-echo (STE) method ([Lutti2010](References), [Lutti2012](References)).*     
-    All consecutive pairs of SE/STE images corresponding to the different flip angle nominal values of the SE/STE RF pulses must be loaded as **B1 input**. B0 field mapping images must also be provided for the correction of distortions in the EPI images. Both magnitude images and the pre-subtracted phase image must be selected, in that order, as **B0 input**.
+    *EPI spin-echo (SE)/stimulated-echo (STE) method ([Lutti2010](References), [Lutti2012](References)).*   
 
+    All consecutive pairs of SE/STE images corresponding to the different flip angle nominal values of the SE/STE RF pulses must be loaded as **B1 input**. B0 field mapping images must also be provided for the correction of distortions in the EPI images. Both magnitude images and the pre-subtracted phase image must be selected, in that order, as **B0 input**.
 2. **3D\_AFI**
 
-    *Actual Flip Angle Imaging (AFI) method ([Yarnykh2007](References)).*     
-    A pair of magnitude images acquired with two different repetition times (TR) must be loaded as **B1 input**. The hMRI-toolbox then calculates the B1 transmit bias field map as described in [Yarnykh2007](References).
+    *Actual Flip Angle Imaging (AFI) method ([Yarnykh2007](References)).*
 
+    A pair of magnitude images acquired with two different repetition times (TR) must be loaded as **B1 input**. The hMRI-toolbox then calculates the B1 transmit bias field map as described in [Yarnykh2007](References).
 3. **tfl\_b1\_map**
 
-    *TFL B1 mapping ([Chung2010](References)).*    
-    For this method, the batch interface requires a pair of images (one anatomical image and one flip angle map, in that order) from a service sequence by Siemens (version available from VE11 on) based on a turbo flash (TFL) sequence with and without a pre-saturation pulse ([Chung2010](References)). The flip angle map used as input contains the measured flip angle multiplied by 10. After rescaling (p.u.) and smoothing, the output *fT* map is ready to be used for B1 transmit bias correction.
+    *TFL B1 mapping ([Chung2010](References)).*
 
+    For this method, the batch interface requires a pair of images (one anatomical image and one flip angle map, in that order) from a service sequence by Siemens (version available from VE11 on) based on a turbo flash (TFL) sequence with and without a pre-saturation pulse ([Chung2010](References)). The flip angle map used as input contains the measured flip angle multiplied by 10. After rescaling (p.u.) and smoothing, the output *fT* map is ready to be used for B1 transmit bias correction.
 4. **rf\_map**
 
     The batch interface requires a pair of images output from a service sequence by Siemens (Erlangen, Germany; one anatomical image and one pre-processed B1 map, in that order) based on the acquisition of a spin-echo/stimulated echo as used for the 3D\_EPI method above ([Lutti2010](References)). Rescaling to an *fT* map (p.u.) suitable for B1 transmit bias correction from the signal intensity of the preprocessed map from the scanner, *S*, using the nominal flip angle *alpha* is performed in the toolbox according to the following formula: *fT* = ((*S* - 2048) × 180 × 100)/(2048 × *alpha*) (source: Siemens Customer Services Knowledge Base, ID: 15480, "Evaluation of RF field (B1) Inhomogeneity with service sequence RF\_map").
+5. **DAM\_b1\_map**
 
-5. **pre-processed B1**
+    *Double Angle Mapping B1 map.*
 
-    Any B1 transmit bias field map precalculated using one of the above methods or another method can be used as pre-processed **B1 input**. The user must select one anatomical reference (for registration) and one B1 map, in that order. The anatomical reference is typically a magnitude image from the B1 mapping dataset, and must be in the same space as the B1 transmit bias field map. If the B1 map is not expressed in percent units (p.u.) of the nominal flip angle, a scaling factor can be introduced to bring it to the right units. NOTE: the current BIDS proposal for B1 maps is to have a "B1" value of 1 where the nominal flip angle is achieved. For such B1 map, a scaling factor of 100 will be needed.
+    The batch interface requires a pair of images, the first with flip angle 2*alpha and the second with flip angle alpha (e.g. 120°/60°).
+    This method can also be used for Saturated Double Angle Mapping (SDAM) data.
+6. **pre-processed B1**
 
-6. **UNICORT**
+    Any B1 transmit bias field map precalculated using one of the above methods or another method can be used as pre-processed **B1 input**. The user must select one anatomical reference (for registration) and one B1 map, in that order. The anatomical reference is typically a magnitude image from the B1 mapping dataset, and must be in the same space as the B1 transmit bias field map. If the B1 map is not expressed in percent units (p.u.) of the nominal flip angle, a scaling factor can be introduced to bring it to the right units. NOTE: [BIDS-compatible B1 maps](https://bids-specification.readthedocs.io/en/latest/glossary.html#tb1map-suffixes) have a "B1" value of 1 where the nominal flip angle is achieved. For such B1 map, a scaling factor of 100 will be needed.
+7. **UNICORT**
 
-    *Data driven estimation of the B1 transmit bias field map using the UNICORT approach ([Weiskopf2011](References)).*    
+    *Data driven estimation of the B1 transmit bias field map using the UNICORT approach ([Weiskopf2011](References)).*
+
     If none of the above mentioned methods applies because no appropriate B1 transmit bias field mapping data were acquired, the UNICORT option is recommended to remove the transmit field bias in the R1 map and estimate the B1 transmit bias field map from the qMRI data. UNICORT parameters may need tuning to the specific RF transmit coil used as it was developed and optimised for Siemens Trio.    
     Most importantly, the regularisation parameters must be adapted. The settings will depend on how much non-uniformity there is in the data. If there is no non-uniformity, then the regularisation should be high. If there is lots, then there should be less regularisation.
-
-
-7. **no\_B1\_correction**
+8. **no\_B1\_correction**
 
     With this option, no correction for transmit inhomogeneities is applied, i.e., *fT* = 1.
 
-For each B1 mapping protocol (1-4), one `*_B1map` (in p.u.) and one `*_B1ref` (for anatomical reference) files are created
-and saved in the `Results/Supplementary` directory. The output images are associated with JSON metadata including
-the type of B1 map processed and the processing parameters. For UNICORT, only the B1map in p.u. is created
-(in the same space as the qMRI maps) with no anatomical reference. For pre-processed B1 transmit bias field maps provided by the user, the input files are not renamed to match the naming convention above. Default acquisition and processing parameters for the UNICORT, 3D\_EPI and 3D\_AFI methods can be customised at this point by providing the module with a customised configuration file (see section [Default parameters and customization of the toolbox](DefaultsAndCustomization) for examples and guidelines).
+For each B1 mapping protocol (1-6), one `*_B1map` (in p.u.) and one `*_B1ref` (for anatomical reference) file is created and saved in the `Results/Supplementary` directory. 
+The output images are associated with JSON metadata including the type of B1 map processed and the processing parameters. 
+For UNICORT, only the `*_B1map` in p.u. is created (in the same space as the qMRI maps) with no anatomical reference. 
+Default acquisition and processing parameters for the UNICORT, 3D\_EPI and 3D\_AFI methods can be customised at this point by providing the module with a customised configuration file (see section [Default parameters and customization of the toolbox](DefaultsAndCustomization) for examples and guidelines).
 
 Except for UNICORT, where the B1 transmit bias field directly derived from the qMRI data, and the `no_B1_correction` option, where no anatomical reference is given, the hMRI-toolbox co-registers the anatomical image with the multi-echo RF-spoiled gradient echo data before applying the B1 transmit bias correction.
 
