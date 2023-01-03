@@ -16,27 +16,25 @@ Some parameters are meant to be easily and safely modified by any user, while ot
 
 ## Organization of the defaults
 
-Defaults parameters provided by the toolbox are stored in the  [`config`](../blob/master/config) (root) directory of the toolbox.
+Defaults of the parameters that can be used to modify the behaviour of the toolbox are stored in the [`config`](../blob/master/config) (root) directory of the toolbox.
 These **standard default parameters** should never be modified.
-Template files to define local, **customized default parameters** are stored in the  [`config/local`](../blob/master/config/local) directory.
+**Customized** default parameter files should be stored in the [`config/local`](../blob/master/config/local) directory.
+Template files to define these local default parameters can be found in [`config/local`](../blob/master/config/local).
 These template files can be modified appropriately and saved under a meaningful name to be loaded in the `Configure toolbox` module and used in the `Create hMRI maps` and `Process hMRI maps` modules.
+Example files to turn on useful features of the toolbox can be found in the  [`examples`](../blob/master/examples) directory.
 
-Unlike the processing parameters, the acquisition parameters are retrieved from the input images
-if [metadata](MetadataLibrary) are available. Acquisition parameters specified in the defaults are only provided as a
-fallback solution when no metadata are available. Since acquisition parameters are more likely to vary
-from protocol to protocol, the use of metadata is strongly recommended (see [JSON metadata and DICOM import](MetadataLibrary)). For some non-product sequences though, metadata might not be retrievable and default acquisition parameters must be customized (see below).
+Unlike the processing parameters, the acquisition parameters are retrieved from the input images if [metadata](MetadataLibrary) are available. Acquisition parameters specified in the defaults are only provided as a fallback solution when no metadata are available. 
+Since acquisition parameters are likely to vary from protocol to protocol, the use of metadata is strongly recommended (see [JSON metadata and DICOM import](MetadataLibrary)). 
+For some non-product sequences, though, metadata might not be retrievable and default acquisition parameters must be customized (see below).
 
 During data processing, default parameters are stored in a global variable `hmri_def` and default values can be retrieved using [`hmri_get_defaults.m`](../blob/master/hmri_get_defaults.m).
 
 ## Customization of the defaults
 
 The default parameters can be customised to match the user's own site- or protocol-specific setup.
-Templates for customised default files are stored in the [`config/local`](../blob/master/config/local) directory
-and can be modified and saved with meaningful names by the user.
-Note that some parameters should only be modified by advanced users
-who are aware of the underlying theory and implementation of the toolbox.
-The user can refer to the [`hmri_local_defaults.m`](../blob/master/config/local/hmri_local_defaults.m) help where parameters are divided between
-basic parameters and advanced parameters, and to the [list](#list-of-parameters) below.
+Templates for customised default files are stored in the [`config/local`](../blob/master/config/local) directory and can be modified and saved with meaningful names by the user.
+Note that some parameters should only be modified by advanced users who are aware of the underlying theory and implementation of the toolbox.
+The user can refer to the [`hmri_local_defaults.m`](../blob/master/config/local/hmri_local_defaults.m) help where parameters are divided between basic parameters and advanced parameters, and to the [list](#list-of-parameters) below.
 
 ### Customize global parameters
 
@@ -68,8 +66,8 @@ In the `Create hMRI maps` module of the SPM Batch GUI, select the `B1 type`. If 
 
 ## List of parameters
 
-All parameters are stored in a global variable `hmri_def` which
-is a structure containing the fields described below. Default values can easily be retrieved using [`hmri_get_defaults.m`](../blob/master/hmri_get_defaults.m). Most fields are listed below as **name** [ *default value* ] - description.
+All parameters are stored in a global variable `hmri_def` which is a structure containing the fields described below. 
+Default values can easily be retrieved using [`hmri_get_defaults.m`](../blob/master/hmri_get_defaults.m). Most fields are listed below as **name** [ *default value* ] - description.
 
 [Global parameters](#global-parameters)    
 [B1 mapping processing parameters](#b1-mapping-processing-parameters)     
@@ -109,19 +107,20 @@ Relevant default parameters are listed below for each type of B1 mapping input. 
 
 NOTE: For acquisition parameters, default values are a fallback solution for B1 data processing when no metadata are available. Use of metadata is recommended to retrieve site- & protocol-specific parameters and ensure appropriate data handling and processing.
 
-#### i3D\_EPI - EPI SPIN-ECHO (SE)/STIMULATED-ECHO (STE) METHOD [[Lutti *et al.* 2009 & 2012](References)].
+#### i3D\_EPI - EPI SPIN-ECHO (SE)/STIMULATED-ECHO (STE) METHOD [[Lutti *et al.* 2010 & 2012](References)].
 
 - B0 & B1 processing parameters - **hmri_def.b1map.i3D_EPI.b1proc**    
-    - **T1** [ *1192* ]: average brain T1 [ms]. Default value is strictly valid at 3T only.
-    - **eps** [ *0.0001* ]
-    - **Nonominalvalues** [ *5* ]: number of nominal flip angle values used for parameter estimation
-    - **HZTHRESH** [ *110* ]: threshold in Hz. Areas of high potential distortions due to B0 field inhomogeneities are masked out the final B1 map. The threshold must be increased on scanners with reduced field homogeneity.
-    - **SDTHRESH** [ *5* ]
-    - **ERODEB1** [ *1* ]: erosion.
-    - **PADB1** [ *3* ]: padding.
-    - **B1FWHM** [ *8* ]: smoothing kernel in mm.
-    - **match_vdm** [ *1* ]: for distortion correction.
-    - **b0maskbrain** [ *1* ]: apply brain mask for distortion correction.
+    - **T1** [ *1192* ]: average brain T1 (ms). Default value is strictly valid only for in vivo brain imaging at 3T. The T1 value is used to account for T1 recovery during the mixing time between the SE and the STE.
+    - **eps** [ *0.0001* ]: regularisation value added to the denominator of the STE/SE ration to avoid division by small numbers giving very large values. 
+    - **Nonominalvalues** [ *5* ]: number of SE/STE pairs to used for parameter estimation. The `Nonominalvalues` number of pairs giving the B1 estimate with the lowest standard deviation over the pairs will be used.
+    - **nAmbiguousAngles** [ *2* ]: how many `[90*(n-1),90+90*(n-1)]` degree ranges to test to overcome acos ambiguity. Minimum of 2, more than 3 probably not needed for reasonable SE/STE flip angle pairs.
+    - **HZTHRESH** [ *110* ]: threshold in Hz. Areas of high potential distortions due to B0 field inhomogeneities are masked out the final B1 map. The threshold may need to be increased on scanners with reduced field homogeneity, but bear in mind that the larger the field deviation, the larger the potential bias in the B1 map.
+    - **SDTHRESH** [ *5* ]: B1 is estimated by choosing the combination of angles which gives the smallest standard deviation. This threshold masks out voxels where the optimal standard deviation over the angles is large. The appropriate threshold will vary with `Nonominalvalues`.
+    - **ERODEB1** [ *1* ]: the B1 mask is eroded to avoid edge artefacts and then padded to fill in holes and cover the whole brain. This gives the erosion kernel size.
+    - **PADB1** [ *3* ]: padding kernel size.
+    - **B1FWHM** [ *8* ]: smoothing kernel size in mm.
+    - **match_vdm** [ *1* ]: whether to use the FieldMap toolbox to write the forward warped magnitude image (i.e. magnitude image from fieldmap acquisition, coregistered & resliced to anat image).
+    - **b0maskbrain** [ *1* ]: whether to generate a brain mask for distortion correction.
 
 - B1 acquisition parameters - **hmri_def.b1map.i3D_EPI.b1acq**      
     - **beta** [ *115:-5:65* ]: range of nominal flip angles used. *Note: the SE/STE B1 mapping sequence uses a set of RF pulses with nominal flip angles beta, 2 × beta and beta to create pairs of spin echo and stimulated echo images.*
@@ -135,8 +134,8 @@ NOTE: For acquisition parameters, default values are a fallback solution for B1 
 
 #### i3D\_AFI - ACTUAL FLIP ANGLE IMAGING (AFI) METHOD [[Yarnykh *et al.* 2007](References)]
 
-- **TR2TR1ratio** [ *5* ]: ratio between the two TRs used to acquire the data (acquisition parameter).
-- **alphanom** [ *60* ]: nominal flip angle (acquisition parameter).
+- **TR2TR1ratio** [ *5* ]: ratio between the two TRs used to acquire the data (acquisition parameter). This will be ignored if an array of TR values is found in the metadata.
+- **alphanom** [ *60* ]: (degrees) nominal flip angle (acquisition parameter).
 
 #### TFL\_B1\_MAP [[Chung *et al.* 2010](References)]
 
