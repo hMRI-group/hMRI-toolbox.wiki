@@ -49,11 +49,6 @@ In the SPM Batch GUI, select the `Configure toolbox` module first. It must be in
 
 ### Customize B1 mapping acquisition and processing parameters
 
-B1 mapping and B1 bias correction parameters can be customized for three types of B1 bias correction methods:    
-- 3D_AFI
-- 3D_EPI
-- UNICORT
-
 Most of the time, no customization is required for B1 mapping parameters. However, when required, the customization comes handy e.g. to handle data without available metadata (this includes data from a B1 mapping protocol unknown from the toolbox). Such an [example](#examples) is provided at the bottom of this page.
 
 The standard default parameters for B1 mapping acquisition are defined in
@@ -138,16 +133,58 @@ NOTE: For acquisition parameters, default values are a fallback solution for B1 
 
 #### i3D\_AFI - ACTUAL FLIP ANGLE IMAGING (AFI) METHOD [[Yarnykh *et al.* 2007](References)]
 
-- **TR2TR1ratio** [ *5* ]: ratio between the two TRs used to acquire the data (acquisition parameter). This will be ignored if an array of TR values is found in the metadata.
-- **alphanom** [ *60* ]: (degrees) nominal flip angle (acquisition parameter). This is normally read from the metadata.
+- Acquisition parameters **hmri_def.b1map.i3D_AFI.b1acq**
+    - **TR2TR1ratio** [ *5* ]: ratio between the two TRs used to acquire the data (acquisition parameter). This will be ignored if an array of TR values is found in the metadata.
+    - **alphanom** [ *60* ]: (degrees) nominal flip angle (acquisition parameter). This is normally read from the metadata.
+
+- Masking parameters (disabled by default) **hmri_def.b1map.i3D_AFI.b1mask**
+    - **domask** [ *false* ]: whether to mask using [`hmri_create_pm_brain_mask`](../blob/master/hmri_create_pm_brain_mask.m)
+    - **fwhm** [ *5* ]: option for `hmri_create_pm_brain_mask`
+    - **nerode** [ *2* ]: option for `hmri_create_pm_brain_mask`
+    - **ndilate** [ *4* ]: option for `hmri_create_pm_brain_mask`
+    - **thresh** [ *0.5* ]: % option for `hmri_create_pm_brain_mask`
+
+- Smoothing parameters **hmri_def.b1map.i3D_AFI.b1proc**
+    - **B1FWHM** [ *8* ] (mm): full-width half maximum of smoothing kernel for B1 map. Set to 0 to disable smoothing. If **domask** is `true`, then smoothing will only be done within the mask.
+
+#### DAM - DOUBLE ANGLE MAPPING
+
+- Acquisition parameters **hmri_def.b1map.DAM.b1acq**
+    - **alphanom** [ *60* ]: (degrees) nominal flip angle (acquisition parameter). This is normally read from the metadata.
+
+- Masking parameters (disabled by default) **hmri_def.b1map.DAM.b1mask**
+    - **domask** [ *false* ]: whether to mask using [`hmri_create_pm_brain_mask`](../blob/master/hmri_create_pm_brain_mask.m)
+    - **fwhm** [ *5* ]: option for `hmri_create_pm_brain_mask`
+    - **nerode** [ *2* ]: option for `hmri_create_pm_brain_mask`
+    - **ndilate** [ *4* ]: option for `hmri_create_pm_brain_mask`
+    - **thresh** [ *0.5* ]: % option for `hmri_create_pm_brain_mask`
+
+- Smoothing parameters **hmri_def.b1map.DAM.b1proc**
+    - **B1FWHM** [ *8* ] (mm): full-width half maximum of smoothing kernel for B1 map. Set to 0 to disable smoothing. If **domask** is `true`, then smoothing will only be done within the mask.
 
 #### TFL\_B1\_MAP [[Chung *et al.* 2010](References)]
 
-- No parameter relevant for customization.
+- Masking parameters (disabled by default) **hmri_def.b1map.tfl_b1_map.b1mask**
+    - **domask** [ *false* ]: whether to mask using [`hmri_create_pm_brain_mask`](../blob/master/hmri_create_pm_brain_mask.m)
+    - **fwhm** [ *5* ]: option for `hmri_create_pm_brain_mask`
+    - **nerode** [ *2* ]: option for `hmri_create_pm_brain_mask`
+    - **ndilate** [ *4* ]: option for `hmri_create_pm_brain_mask`
+    - **thresh** [ *0.5* ]: % option for `hmri_create_pm_brain_mask`
+
+- Smoothing parameters **hmri_def.b1map.tfl_b1_map.b1proc**
+    - **B1FWHM** [ *8* ] (mm): full-width half maximum of smoothing kernel for B1 map. Set to 0 to disable smoothing. If **domask** is `true`, then smoothing will only be done within the mask.
 
 #### RF\_MAP - SE/STE METHOD FROM A SERVICE SEQUENCE BY SIEMENS
 
-- No parameter relevant for customization.
+- Masking parameters (disabled by default) **hmri_def.b1map.rf_map.b1mask**
+    - **domask** [ *false* ]: whether to mask using [`hmri_create_pm_brain_mask`](../blob/master/hmri_create_pm_brain_mask.m)
+    - **fwhm** [ *5* ]: option for `hmri_create_pm_brain_mask`
+    - **nerode** [ *2* ]: option for `hmri_create_pm_brain_mask`
+    - **ndilate** [ *4* ]: option for `hmri_create_pm_brain_mask`
+    - **thresh** [ *0.5* ]: % option for `hmri_create_pm_brain_mask`
+
+- Smoothing parameters **hmri_def.b1map.rf_map.b1proc**
+    - **B1FWHM** [ *8* ] (mm): full-width half maximum of smoothing kernel for B1 map. Set to 0 to disable smoothing. If **domask** is `true`, then smoothing will only be done within the mask.
 
 #### UNICORT approach [[Weiskopf *et al.* 2011](References)]
 
@@ -159,8 +196,16 @@ NOTE: For acquisition parameters, default values are a fallback solution for B1 
 #### PRE-PROCESSED B1
 
 - Any B1 map pre-calculated using one of the above methods or another method can be used as pre-processed B1 input.
-- A scaling factor can be entered to convert the pre-processed B1 map into appropriate units (the toolbox expects B1 maps in [p.u.] of the nominal flip angle).
-- No parameter relevant for customization.
+- A scaling factor can be entered in the batch to convert the pre-processed B1 map into appropriate units (the toolbox expects B1 maps in [p.u.] of the nominal flip angle).
+- Masking can optionally be applied (disabled by default) **hmri_def.b1map.pre_processed_B1.b1mask**
+    - **domask** [ *false* ]: whether to mask using [`hmri_create_pm_brain_mask`](../blob/master/hmri_create_pm_brain_mask.m)
+    - **fwhm** [ *5* ]: option for `hmri_create_pm_brain_mask`
+    - **nerode** [ *2* ]: option for `hmri_create_pm_brain_mask`
+    - **ndilate** [ *4* ]: option for `hmri_create_pm_brain_mask`
+    - **thresh** [ *0.5* ]: % option for `hmri_create_pm_brain_mask`
+
+- Smoothing can optionally be performed (disabled by default) **hmri_def.b1map.pre_processed_B1.b1proc**
+    - **B1FWHM** [ *0* ] (mm): full-width half maximum of smoothing kernel for B1 map. Set to 0 to disable smoothing. If **domask** is `true`, then smoothing will only be done within the mask.
 
 #### NO B1 BIAS CORRECTION
 
