@@ -109,7 +109,7 @@ NOTE: For acquisition parameters, default values are a fallback solution for B1 
     - **eps** [ *0.0001* ]: regularisation value added to the denominator of the STE/SE ration to avoid division by small numbers giving very large values. 
     - **Nonominalvalues** [ *5* ]: number of SE/STE pairs to used for parameter estimation. The `Nonominalvalues` number of pairs giving the B1 estimate with the lowest standard deviation over the pairs will be used.
     - **nAmbiguousAngles** [ *2* ]: how many `[90*(n-1),90+90*(n-1)]` degree ranges to test to overcome acos ambiguity. Minimum of 2, more than 3 probably not needed for reasonable SE/STE flip angle pairs.
-    - **HZTHRESH** [ *110* ]: threshold in Hz. Areas of high potential distortions due to B0 field inhomogeneities are masked out the final B1 map. The threshold may need to be increased on scanners with reduced field homogeneity, but bear in mind that the larger the field deviation, the larger the potential bias in the B1 map.
+    - **HZTHRESH** [ *110* ]: threshold in Hz. Areas of high potential distortions due to B0 field inhomogeneities are masked out in the final B1 map, as strong B0 inhomogeneities can give rise to bias in the B1 map. The threshold may need to be increased on scanners with reduced field homogeneity, but bear in mind that the larger the field deviation, the larger the potential bias in the B1 map.
     - **SDTHRESH** [ *5* ]: B1 is estimated by choosing the combination of angles which gives the smallest standard deviation. This threshold masks out voxels where the optimal standard deviation over the angles is still large, even for the optimal angles. The appropriate threshold will vary with `Nonominalvalues`.
     - **ERODEB1** [ *1* ]: the B1 mask is eroded to avoid edge artefacts and then padded to fill in holes and cover the whole brain. This parameter gives the erosion kernel size.
     - **PADB1** [ *3* ]: padding kernel size.
@@ -145,7 +145,7 @@ NOTE: For acquisition parameters, default values are a fallback solution for B1 
     - **thresh** [ *0.5* ]: % option for `hmri_create_pm_brain_mask`
 
 - Smoothing parameters **hmri_def.b1map.i3D_AFI.b1proc**
-    - **B1FWHM** [ *8* ] (mm): full-width half maximum of smoothing kernel for B1 map. Set to 0 to disable smoothing. If **domask** is `true`, then smoothing will only be done within the mask.
+    - **B1FWHM** [ *8* ]: (mm) full-width half maximum of smoothing kernel for B1 map. Set to 0 to disable smoothing. If **domask** is `true`, then smoothing will only be done within the mask.
 
 #### DAM - DOUBLE ANGLE MAPPING
 
@@ -160,7 +160,7 @@ NOTE: For acquisition parameters, default values are a fallback solution for B1 
     - **thresh** [ *0.5* ]: % option for `hmri_create_pm_brain_mask`
 
 - Smoothing parameters **hmri_def.b1map.DAM.b1proc**
-    - **B1FWHM** [ *8* ] (mm): full-width half maximum of smoothing kernel for B1 map. Set to 0 to disable smoothing. If **domask** is `true`, then smoothing will only be done within the mask.
+    - **B1FWHM** [ *8* ]: (mm) full-width half maximum of smoothing kernel for B1 map. Set to 0 to disable smoothing. If **domask** is `true`, then smoothing will only be done within the mask.
 
 #### TFL\_B1\_MAP [[Chung *et al.* 2010](References)]
 
@@ -172,7 +172,7 @@ NOTE: For acquisition parameters, default values are a fallback solution for B1 
     - **thresh** [ *0.5* ]: % option for `hmri_create_pm_brain_mask`
 
 - Smoothing parameters **hmri_def.b1map.tfl_b1_map.b1proc**
-    - **B1FWHM** [ *8* ] (mm): full-width half maximum of smoothing kernel for B1 map. Set to 0 to disable smoothing. If **domask** is `true`, then smoothing will only be done within the mask.
+    - **B1FWHM** [ *8* ]: (mm) full-width half maximum of smoothing kernel for B1 map. Set to 0 to disable smoothing. If **domask** is `true`, then smoothing will only be done within the mask.
 
 #### RF\_MAP - SE/STE METHOD FROM A SERVICE SEQUENCE BY SIEMENS
 
@@ -184,7 +184,7 @@ NOTE: For acquisition parameters, default values are a fallback solution for B1 
     - **thresh** [ *0.5* ]: % option for `hmri_create_pm_brain_mask`
 
 - Smoothing parameters **hmri_def.b1map.rf_map.b1proc**
-    - **B1FWHM** [ *8* ] (mm): full-width half maximum of smoothing kernel for B1 map. Set to 0 to disable smoothing. If **domask** is `true`, then smoothing will only be done within the mask.
+    - **B1FWHM** [ *8* ]: (mm) full-width half maximum of smoothing kernel for B1 map. Set to 0 to disable smoothing. If **domask** is `true`, then smoothing will only be done within the mask.
 
 #### UNICORT approach [[Weiskopf *et al.* 2011](References)]
 
@@ -205,7 +205,7 @@ NOTE: For acquisition parameters, default values are a fallback solution for B1 
     - **thresh** [ *0.5* ]: % option for `hmri_create_pm_brain_mask`
 
 - Smoothing can optionally be performed (disabled by default) **hmri_def.b1map.pre_processed_B1.b1proc**
-    - **B1FWHM** [ *0* ] (mm): full-width half maximum of smoothing kernel for B1 map. Set to 0 to disable smoothing. If **domask** is `true`, then smoothing will only be done within the mask.
+    - **B1FWHM** [ *0* ]: (mm) full-width half maximum of smoothing kernel for B1 map. Set to 0 to disable smoothing. If **domask** is `true`, then smoothing will only be done within the mask.
 
 #### NO B1 BIAS CORRECTION
 
@@ -218,15 +218,17 @@ NOTE: For acquisition parameters, default values are a fallback solution for B1 
 
 - **R2sOLS** [ *true* ] - create a combined R2\* map using all of the contrasts (ESTATICS; [Weiskopf *et al.* 2014](References)).
 - **R2s_fit_method** [ *'OLS'* ] - choose method of R2* fitting. This is a trade-off between speed and accuracy; see [Edwards *et al.* 2022](References) for more information. `'OLS'`: classic ESTATICS log-linear ordinary least squares model; fast but not as accurate as WLS1. `'WLS1'`: log-linear weighted least squares ESTATICS with one iteration; slower than OLS but significantly more accurate because it accounts for the heteroskedasticity induced by the logarithm. Uses parallelization over voxels to speed up calculation. `'WLS2'` and `'WLS3'`: log-linear weighted least squares ESTATICS with 2 or 3 iterations of the weight estimation (which should theoretically improve the accuracy); did not show great improvement over WLS1 in test data. `'NLLS_OLS'` and `'NLLS_WLS1'`: nonlinear least squares ESTATICS using either OLS or WLS1, respectively, to provide the initial parameter estimates. Not affected by heteroskedasticity, but very slow, even with parallelization over voxels. `'OLS'` is default for backwards compatibility with older versions of the toolbox, but we recommend trying `'WLS1'` when accuracy is important.
-- **neco4R2sfit** [ *4* ] - minimum number of echoes to calculate R2\* map. Strictly speaking, the minimum is 2. For a robust estimation, the minimum number of echoes required depends on many factors, amongst which:     
+
+- **neco4R2sfit** [ *4* ] - minimum number of echoes to calculate R2\* map. Strictly speaking, the minimum is 2. For a robust estimation, the minimum number of echoes required depends on many factors, including:     
     - SNR/resolution
     - distribution/spacing between TEs: note that early echoes are more affected by the specific contrast, violating the assumption of a common decay between contrasts.
     - number of contrasts available (fewer echoes per contrast required for 3 (PDw, T1w, MTw) contrasts as compared to 2 or even 1).
 
   To be on the safe side, a minimum of 6 echoes is recommended ([Weiskopf *et al.* 2014](References)). Further studies are required to come up with more detailed and informed guidelines. Use fewer echoes at your own risk...!
+
 - **fullOLS** [ *true* ] - `true`: then ESTATICS fit at TE=0 is used for the further map calculation steps. This is the recommended method to get rid of any R2\* bias in the other quantitative maps. `false`: the average over echoes for each contrast is used. 
 
-- **interp** [ *3* ] - define a coherent interpolation factor used all through the map creation process. Default is 3, but if you want to keep SNR and resolution as close as possible to the original ones, it is recommended to use sinc interpolation (e.g. [ *-7* ]).
+- **interp** [ *3* ] - define a coherent interpolation factor used all through the map creation process. Default is 3, but if you want to keep SNR and resolution as close as possible to the original images, it is recommended to use sinc interpolation (e.g. [ *-7* ]).
 
 - **qMRI_maps.QA** [ *true* ] - generate quality assurance evaluation data.
 
@@ -274,16 +276,15 @@ NOTE: For acquisition parameters, default values are a fallback solution for B1 
 
 #### IMPERFECT RF SPOILING CORRECTION
 
-The correction parameters used in `hmri_create_MTProt.m` to correct for imperfect RF spoiling in R1 map calculation are based on [[Preibisch and Deichmann, 2009](References)]. The correction requires that a B1+ be available (in addition to PD- and T1-weighted images). The correction parameters used in the hMRI toolbox can be calculated using a dedicated module in the toolbox.  See [[Corbin & Callaghan 2021](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8436769/)] for guidance on calculation including the choice of T2 time and the moment of the spoiler gradients and the diffusion-spoiling effects of the readout.
+The correction parameters used in `hmri_create_MTProt.m` to correct for imperfect RF spoiling in R1 map calculation are based on [[Preibisch and Deichmann, 2009](References)]. The correction requires that a B1+ be available (in addition to PD- and T1-weighted images). The correction parameters used in the hMRI toolbox can be calculated using a dedicated module in the toolbox. See [[Corbin & Callaghan 2021](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8436769/)] for guidance on calculation including the choice of T2 time and the moment of the spoiler gradients and the diffusion-spoiling effects of the readout.
 
-The correction values P2\_a and P2\_b given in this section have been pre-calculated for a range of acquisition parameters most commonly found in our MPM protocols (namely the Echo Times (TE), Repetition Times (TR) and Flip Angles (FA) of the respective multi-echo FLASH acquisitions). In future versions, the calculation will be more generally extended to other sets of acquisition parameters as an additional module. Currently, no RF spoiling correction will be applied if no matching is found between the MPM acquisition parameters and the parameters sets defined below. Please [contact](Contacts) us if you wish to correct for imperfect spoiling effects and your acquisition parameters are not among the standard ones defined below.
+The correction values P2\_a and P2\_b given in this section have been pre-calculated for a range of acquisition parameters most commonly found in our MPM protocols (namely the Echo Times (TE), Repetition Times (TR) and Flip Angles (FA) of the respective multi-echo FLASH acquisitions). In future versions, the calculation will be more generally extended to other sets of acquisition parameters as an additional module. Currently, no RF spoiling correction will be applied if no match is found between the MPM acquisition parameters and the parameters sets defined below. Please [contact](Contacts) us if you wish to correct for imperfect spoiling effects and your acquisition parameters are not among the standard ones defined below.
 
 If the correction values were computed using the small angle approximation for R1 estimation, then they will need to be recomputed without the small angle approximation if they are to be applied to an R1 map computed without the small angle approximation.
 
-Given the possible confusion and resulting mistake (imperfect spoiling correction applied to the wrong sequence), when TR and FA values match one of the listed cases below, the option is disabled by default. When enabling the imperfect spoiling correction, make sure the coefficients retrieved in the list below are definitely calculated for the protocol used!
+Given the possible confusion and resulting mistake (imperfect spoiling correction applied to the wrong sequence), when TR and FA values match one of the listed cases below, the option is disabled by default. When enabling the imperfect spoiling correction, make sure the coefficients retrieved were definitely calculated for the protocol used!
 
 - **imperfectSpoilCorr.enabled** [ *false* ]
-
 
 #### Default MPM acquisition parameters (*v2k protocol*, Prisma)
 
