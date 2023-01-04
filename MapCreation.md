@@ -19,7 +19,7 @@
 The `Create hMRI maps` module computes quantitative as well as semi-quantitative estimates of R2\*, R1, PD and MT from unprocessed multi-echo T1-, PD- and MT-weighted RF-spoiled gradient echo acquisitions ([Helms2008](References); [Helms2008a](References); [Weiskopf2013](References); [Weiskopf2014](References)). The Map creation module corrects the qMRI estimates for spatial [receive](#rf-sensitivity-bias-correction) and [transmit](#b1-transmit-bias-correction) field inhomogeneities based on additional reference data, if available ([Lutti2010](References); [Lutti2012](References); [Papp2016](References)) or using image processing methods ([Weiskopf2013](References); [Weiskopf2011](References)).
 
 
-## B1 (transmit) bias correction
+## B1+ (transmit) bias correction
 
 The map creation module includes the determination of B1 transmit bias field maps
 (*fT* expressed in p.u. of the nominal flip angle) for transmit bias correction
@@ -69,28 +69,40 @@ The output images are associated with JSON metadata including the type of B1 map
 For UNICORT, only the `*_B1map` in p.u. is created (in the same space as the qMRI maps) with no anatomical reference. 
 Default acquisition and processing parameters for the UNICORT, 3D\_EPI and 3D\_AFI methods can be customised at this point by providing the module with a customised configuration file (see section [Default parameters and customization of the toolbox](DefaultsAndCustomization) for examples and guidelines).
 
-Except for UNICORT, where the B1 transmit bias field directly derived from the qMRI data, and the `no_B1_correction` option, where no anatomical reference is given, the hMRI-toolbox co-registers the anatomical image with the multi-echo RF-spoiled gradient echo data before applying the B1 transmit bias correction.
+Except for UNICORT, where the B1 transmit bias field directly derived from the qMRI data, and the `no_B1_correction` option, where no anatomical reference is needed, the hMRI-toolbox co-registers the anatomical image with the multi-echo RF-spoiled gradient echo data before applying the B1 transmit bias correction.
 
 ## RF sensitivity bias correction
 
-Four options are available to address RF sensitivity bias within the `Create hMRI maps` module: (1) no correction, (2) Unified Segmentation (US), (3) use one measured RF sensitivity map, (4) use three measured RF sensitivity maps, one per contrast. While options (2) and (3) assume that the sensitivity profile is consistent between contrasts (i.e. small inter-contrast subject movement), option (4) accounts for inter-contrast variation in RF sensitivity profile due to larger subject motion ([Papp2016](References)). Measured RF sensitivity maps methods (options 3,4) are preferred over data-driven US methods (option 2) for bias correction. The option of using no RF sensitivity bias correction (option 1) is not recommended.
+Four options are available to address RF sensitivity bias within the `Create hMRI maps` module: (1) no correction, (2) Unified Segmentation (US), (3) use one measured RF sensitivity map, (4) use three measured RF sensitivity maps, one per contrast. 
+While options (2) and (3) assume that the sensitivity profile is consistent between contrasts (i.e. small inter-contrast subject movement), option (4) accounts for inter-contrast variation in RF sensitivity profile due to larger subject motion ([Papp2016](References),[Balbastre2022](References)). 
+Measured RF sensitivity maps methods (options 3,4) are preferred over data-driven US methods (option 2) for bias correction. 
+The option of using no RF sensitivity bias correction (option 1) is not recommended.
 
-### Receive field sensitivity measurements.
+### Receive field sensitivity measurements
 
-Since the receive field sensitivity of the body coil is assumed to be flat over the spatial extent of the head, if the same anatomy is imaged with the head coil and the body coil sequentially, using the same acquisition parameters and
-assuming no motion, then the ratio of these two scans is the net head coil receive sensitivity field *fR* divided by a constant.
+#### Body and head coil measurements ([Papp2016](References))
+The underlying assumption of this method is that the receive field sensitivity of the body coil is much flatter than that of an array head coil.
+Thus, if the anatomy is imaged with the head coil and the body coil sequentially, using the same acquisition parameters and assuming no motion, then the ratio of these two scans is the net head coil receive sensitivity field *fR* divided by a sensistivity field close to a constant.
 
-If receive field sensitivity measurements are available for each imaging contrast (one receive sensitivity field acquired either before or after each of the PDw, T1w and MTw contrasts), inter-scan variation of the sensitivity
-modulation can be accounted for and used to optimally correct for the combined inter-scan motion and sensitivity modulation effects in the quantitative maps ([Papp2016](References)). Therefore the implemented RF sensitivity correction method (`Per contrast` option) combines the correction for motion-related relative receive sensitivity variations with rigid body realignment.
+If receive field sensitivity measurements are available for each imaging contrast (one receive sensitivity field acquired either before or after each of the PDw, T1w and MTw contrasts), inter-scan variation of the sensitivity modulation can be accounted for and used to optimally correct for the combined inter-scan motion and sensitivity modulation effects in the quantitative maps. 
+Therefore the implemented RF sensitivity correction method (`Per contrast` option) combines the correction for motion-related relative receive sensitivity variations with rigid body realignment.
 
-The low resolution measurements from the head and body coils (in this order) for each T1w, PDw and MTw acquisition
-are expected as inputs to the RF sensitivity bias correction. A receive field sensitivity map is calculated for each contrast, and applied to the corresponding contrast to correct for any coil sensitivity driven signal intensity modulation.
+The low resolution measurements from the head and body coils (in this order) for each T1w, PDw and MTw acquisition are expected as inputs to the RF sensitivity bias correction. A receive field sensitivity map is calculated for each contrast, and applied to the corresponding contrast to correct for any coil sensitivity driven signal intensity modulation.
 
-If RF sensitivity measurements are missing for some of the contrasts, or if only one single measurement is available,
-the same RF sensitivity bias correction can still be applied to all contrasts by choosing the corresponding `Single` option in the GUI. Only one pair of head coil and body coil images is required. Receiver field inhomogeneities will be corrected for although not accounting for inter-scan motion.
+If RF sensitivity measurements are missing for some of the contrasts, or if only one single measurement is available, the same RF sensitivity bias correction can still be applied to all contrasts by choosing the corresponding `Single` option in the GUI. 
+Only one pair of head coil and body coil images is then required. 
+Receiver field inhomogeneities will be corrected for although not accounting for inter-scan motion.
 
-Note that the measured RF sensitivity maps will still suffer from residual variations associated with the
-field-inhomogeneities of the body coil. One might combine the implemented RF sensitivity bias correction with the Unified Segmentation approach to minimise the residual modulation due to the body coil RF sensitivity field. The approach must be optimised for a typical body coil receive field profile. It has **not** been **validated** yet.
+Note that the measured RF sensitivity maps will still suffer from residual variations associated with the field-inhomogeneities of the body coil.
+Because of this, this method is followed by an application of the Unified Segmentation approach to minimise the residual modulation due to the body coil RF sensitivity field.
+
+#### Only head coil measurements ([Balbastre2022](References))
+In cases where body coil images are not available or cannot be measured (e.g. at 7T where many scanners do not have a body coil), it is still possible to correct for the inter-scan variation of the sensitivity modulation.
+This is achieved by measuring a low resolution image with the same acquisition parameters before each contrast.
+After choosing the `Per contrast` option, each "head coil" image should be the per-contrast low resolution image, and the "body coil" images should all be the low resolution image measured before the PDw acquisition.
+
+As in the previous case, the measured RF sensitivity maps will suffer from residual variations associated with the field-inhomogeneities of the head coil.
+Because of this, this method is followed by an application of the Unified Segmentation approach to minimise the residual modulation due to the body coil RF sensitivity field.
 
 ### Data driven receive field estimation.
 
@@ -101,9 +113,8 @@ The receive field bias is then estimated from the calculated A map using the Uni
 
 The proposed MPM protocol uses RF and gradient spoiling to destroy unwanted transverse magnetisation. Imperfect spoiling can leave residual bias in the apparent R1 map if no further correction is used ([Preibisch and Deichmann 2009](References)). For specific MPM protocols using the customised sequences, the hMRI-toolbox provides spoiling correction coefficients to account for deviation from the Ernst equation. The coefficients are sequence-specific and can be determined by simulation ([Preibisch and Deichmann 2009](References)). Further refinements of this correction include diffusion effects on signal spoiling ([Yarnykh2007](References), [Lutti2012ISMRM](References), [Callaghan2015d](References)}. By default this correction is disabled but can be enabled through the [toolbox customisation](DefaultsAndCustomization#imperfect-rf-spoiling-correction).
 
-Future releases will include the following work-in-progress developments:    
-1. Possibility to select a customized set of RF spoiling correction parameters (implementation inspired by the customized B1 mapping acquisition and processing parameters).
-2. Additional module that efficiently calculates the protocol-specific correction parameters required to account for imperfect spoiling.
+A module that efficiently calculates the protocol-specific correction parameters required to account for imperfect spoiling may be found within the toolbox. 
+See [Corbin2021](References) for guidance on calculation including the choice of T2 time and the moment of the spoiler gradients and the diffusion-spoiling effects of the readout.
 
 ## The MPM model to estimate R2\*, PD, R1 & MT maps
 
