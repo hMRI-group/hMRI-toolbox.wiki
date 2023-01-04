@@ -115,18 +115,22 @@ NOTE: For acquisition parameters, default values are a fallback solution for B1 
     - **Nonominalvalues** [ *5* ]: number of SE/STE pairs to used for parameter estimation. The `Nonominalvalues` number of pairs giving the B1 estimate with the lowest standard deviation over the pairs will be used.
     - **nAmbiguousAngles** [ *2* ]: how many `[90*(n-1),90+90*(n-1)]` degree ranges to test to overcome acos ambiguity. Minimum of 2, more than 3 probably not needed for reasonable SE/STE flip angle pairs.
     - **HZTHRESH** [ *110* ]: threshold in Hz. Areas of high potential distortions due to B0 field inhomogeneities are masked out the final B1 map. The threshold may need to be increased on scanners with reduced field homogeneity, but bear in mind that the larger the field deviation, the larger the potential bias in the B1 map.
-    - **SDTHRESH** [ *5* ]: B1 is estimated by choosing the combination of angles which gives the smallest standard deviation. This threshold masks out voxels where the optimal standard deviation over the angles is large. The appropriate threshold will vary with `Nonominalvalues`.
-    - **ERODEB1** [ *1* ]: the B1 mask is eroded to avoid edge artefacts and then padded to fill in holes and cover the whole brain. This gives the erosion kernel size.
+    - **SDTHRESH** [ *5* ]: B1 is estimated by choosing the combination of angles which gives the smallest standard deviation. This threshold masks out voxels where the optimal standard deviation over the angles is still large, even for the optimal angles. The appropriate threshold will vary with `Nonominalvalues`.
+    - **ERODEB1** [ *1* ]: the B1 mask is eroded to avoid edge artefacts and then padded to fill in holes and cover the whole brain. This parameter gives the erosion kernel size.
     - **PADB1** [ *3* ]: padding kernel size.
     - **B1FWHM** [ *8* ]: smoothing kernel size in mm.
     - **match_vdm** [ *1* ]: whether to use the FieldMap toolbox to write the forward warped magnitude image (i.e. magnitude image from fieldmap acquisition, coregistered & resliced to anat image).
     - **b0maskbrain** [ *1* ]: whether to generate a brain mask for distortion correction.
 
+- B1 validation options for BIDS-input data - **hmri_def.b1map.i3D_EPI.b1validation**
+    - **checkTEs** [ *false* ]: whether to do input validation using image TEs. Assumes SE has shorter TE than STE in metadata ([qMRI-BIDS assumption](https://bids-specification.readthedocs.io/en/latest/appendices/qmri.html#tb1epi-specific-notes)). Disabled by default as this assumption is not valid for the metadata in the DICOMs from some sequences.
+    - **useBidsFlipAngleField** [ *false* ]: read nominal flip angles from qMRI-BIDS [FlipAngle](https://bids-specification.readthedocs.io/en/latest/appendices/qmri.html#tb1epi-specific-notes) metadata. Disabled by default as this metadata is often not set appropriately.
+
 - B1 acquisition parameters - **hmri_def.b1map.i3D_EPI.b1acq**      
-    - **beta** [ *115:-5:65* ]: range of nominal flip angles used. *Note: the SE/STE B1 mapping sequence uses a set of RF pulses with nominal flip angles beta, 2 × beta and beta to create pairs of spin echo and stimulated echo images.*
+    - **beta** [ *115:-5:65* ]: (degrees) range of nominal flip angles used. *Note: the SE/STE B1 mapping sequence uses a set of RF pulses with nominal flip angles beta, 2 × beta and beta to create pairs of spin echo and stimulated echo images.*
     - **TM** [ *31.2* ]: mixing time (stimulated echo).
     - **tert** [ *540e-3\*24* ]: total EPI readout time (EchoSpacing × numberPElines).
-    - **blipDIR** [ *1* ]: sign of blip-encoded k-space sampling (phase encoding direction).
+    - **blipDIR** [ *+1* ]: sign of blip-encoded k-space sampling (phase encoding direction).
 
 - B0 acquisition parameters - **hmri_def.b1map.i3D_EPI.b0acq**     
     - **shortTE** [ *10* ]: shortest echo time in ms
@@ -135,7 +139,7 @@ NOTE: For acquisition parameters, default values are a fallback solution for B1 
 #### i3D\_AFI - ACTUAL FLIP ANGLE IMAGING (AFI) METHOD [[Yarnykh *et al.* 2007](References)]
 
 - **TR2TR1ratio** [ *5* ]: ratio between the two TRs used to acquire the data (acquisition parameter). This will be ignored if an array of TR values is found in the metadata.
-- **alphanom** [ *60* ]: (degrees) nominal flip angle (acquisition parameter).
+- **alphanom** [ *60* ]: (degrees) nominal flip angle (acquisition parameter). This is normally read from the metadata.
 
 #### TFL\_B1\_MAP [[Chung *et al.* 2010](References)]
 
