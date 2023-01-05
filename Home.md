@@ -59,6 +59,9 @@ how to customise them and when!
 Description of the tools available to automatise data processing and control results quality.
 Guidelines and good practices to make sure your data are processed as expected, with the help of information stored in the metadata associated to the images & maps and in the parameters and messages log files.
 
+**[BIDS compatibility](BIDS)**      
+Documentation of the latest status of compatibility of the hMRI toolbox with the [qMRI-BIDS standard](https://bids-specification.readthedocs.io/en/latest/appendices/qmri.html) for organising brain imaging data.
+
 **[DEVELOP & CONTRIBUTE](Contribute)**        
 Contributing to the hMRI-toolbox can be done in many ways and at many levels, from users to experienced developers, from using the mailing list to implement a new feature.
 
