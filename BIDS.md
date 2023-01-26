@@ -15,3 +15,6 @@ The following tools can be used to parse BIDS datasets to feed them into the hMR
 ## Limitations
 - Output filenames are not qMRI-BIDS compatible; this means scripting must be used to rename the outputs (see [Tools](#tools)).
 - For reasons of maintaining backwards compatibility with old 3D-EPI SE/STE B1-mapping datasets where these parameters were not set in a BIDS-compatible way, reading the `EchoTime` and `FlipAngle` metadata from 3D-EPI SE/STE B1-mapping datasets must be enabled by the user; see [here](DefaultsAndCustomization#b1-mapping-processing-parameters) or [this example B1-defaults file](../blob/master/examples/hmri_b1_local_defaults_bids.m) for how to do this.
+
+## BIDS-ified example dataset
+A conversion of the [hMRI toolbox example dataset](https://doi.org/10.1016/j.dib.2019.104132) to a BIDS-compatible format can be found as `ds-mpm` [here](https://doi.org/10.17605/OSF.IO/K4BS5).
