@@ -234,9 +234,9 @@ NOTE: For acquisition parameters, default values are a fallback solution for B1 
 
 - **qMRI_maps.ACPCrealign** [ *false* ] - to realign qMRI maps to MNI. This parameter is kept for backward compatibility. It corresponds to the realignment implemented as part of the map calculation (see `hmri_create_MTProt.m`). It is recommended to rather reorient all images prior any processing using the Auto-Reorient module provided with the toolbox (type `help hmri_autoreorient` for details or open the SPM > Tools > hMRI Tools > Auto-Reorient module in the Batch GUI).
 
-- **coreg2PDw** [ *true* ] - coregistration of all input images to the average (or TE=0 fit) PDw image. The coregistration step can be disabled using this flag (not recommended, only useful for simulated data). ADVANCED USER ONLY.
+- **coreg2PDw** [ *true* ] - whether to perform coregistration of T1w images, MTw images, and B1 bias map to the average PDw image. The coregistration step can be disabled using this flag (not recommended, only useful for simulated data or data that have already been coregistered by the user before being input into the toolbox). ADVANCED USER ONLY.
 
-- **coreg_flags** - coregistration parameters for weighted images to the average (or TE=0 fit) PDw image; see `spm_coreg.m` in [SPM](https://github.com/spm/spm12) for details.
+- **coreg_flags** - coregistration parameters for registering T1w and MTw weighted images to the average PDw image; see `spm_coreg.m` in [SPM](https://github.com/spm/spm12) for details.
     - **sep** [ *[4 2]* ]: For high resolution (< 0.8 mm) data, we have found that adding extra steps to the registration can improve map quality, e.g. for 0.5 mm data we have found [4 2 1 0.5] to be needed to avoid registration artefacts, but this comes at the expense of slowing down map creation.
     - **cost_fun** [ *'nmi'* ]
     - **fwhm** [ *[7 7]* ]
