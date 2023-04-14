@@ -21,7 +21,7 @@ You'll need Matlab to run the hMRI toolbox. Matlab versions from release R2018a 
 
 ### SPM
 
-The hMRI toolbox relies on SPM functionalities and has been developed starting from [SPM12 (version 12.3 - r6906)](http://www.fil.ion.ucl.ac.uk/spm/software/spm12/). It is recommended to have the [latest release of SPM](http://www.fil.ion.ucl.ac.uk/spm/software/spm12/) at hand and make sure you added the SPM root directory to your Matlab Path.
+The hMRI toolbox relies on SPM functionalities and has been developed starting from [SPM12 (version 12.3 - r6906)](http://www.fil.ion.ucl.ac.uk/spm/software/spm12/). It is recommended to have the [latest release of SPM12](http://www.fil.ion.ucl.ac.uk/spm/software/spm12/) at hand and to make sure you have added the SPM root directory to your Matlab Path.
 
 ### Git
 
