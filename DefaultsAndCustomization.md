@@ -90,7 +90,7 @@ These parameters are generally used across all the hMRI modules.
 
 - **autoreorient_template** - default template for [auto-reorientation](AutoReorient).
 
-- **segment** - default parameters for segmentation. This field is effectively the job to be handed to spm_preproc\_run.    
+- **segment** - default parameters for segmentation. This field is effectively the job to be handed to spm\_preproc\_run.    
     By default, parameters are set to     
     - create tissue class images (`c*`) in the native space of the source image (`tissue(*).native = [1 0]`) for tissue classes 1-5
     - save both BiasField and BiasCorrected volumes (`channel.write = [1 1]`)
@@ -397,7 +397,7 @@ The recommended Tissue Probability Maps (TPM) for segmentation in the Process hM
 
 ## Examples
 
-Below are provided examples illustrating how the toolbox can be customized, concretely. They are based on the hMRI sample dataset, available [here][hMRI-dataset-zip-to-download]. All examples provided in the Wiki are available in the [`hMRI\examples`](../blob/master/examples) directory.
+Below are provided examples illustrating how the toolbox can be customized, concretely. They are based on the hMRI sample dataset, available [here][hMRI-dataset-zip-to-download]. All examples provided in the Wiki are available in the [`hMRI/examples`](../blob/master/examples) directory.
 
 ### Global parameters customization
 
