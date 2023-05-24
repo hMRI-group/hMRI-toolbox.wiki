@@ -266,7 +266,7 @@ NOTE: For acquisition parameters, default values are a fallback solution for B1 
 
 #### PD MAP CALCULATION
 
-- **PDproc.PDmap** [ *true* ] - flag to proceed calculating a Proton Density map. Requires a B1 map. Will be automatically set to *false* if no B1 map is available
+- **PDproc.calibr** [ *true* ] - whether to calibrate the PD map based on PD(WM) = 69% [Tofts 2003]. Will be automatically set to *false* if no B1 map is available
 - **PDproc.WBMaskTh** [ *0.1* ] - threshold for calculation of whole-brain mask from TPMs. Used to correct for Receiving B1 field inhomogeneities in PD maps.
 - **PDproc.WMMaskTh** [ *0.95* ] - threshold for calculation of white matter mask from TPMs. Used to calibrate the PD value within the white matter (69%).
 - **PDproc.biasreg** [ *10^(-5)* ] - segmentation parameter (see Unified Segmentation in SPM12)
