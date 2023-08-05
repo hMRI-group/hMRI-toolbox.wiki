@@ -134,7 +134,7 @@ NOTE: For acquisition parameters, default values are a fallback solution for B1 
 #### i3D\_AFI - ACTUAL FLIP ANGLE IMAGING (AFI) METHOD [[Yarnykh *et al.* 2007](References)]
 
 - Acquisition parameters **hmri_def.b1map.i3D_AFI.b1acq**
-    - **TR2TR1ratio** [ *0.2* ]:  % TR of second input volume over TR of first input volume (acquisition parameter). This will be ignored if the two separate TRs are individually specified in the respective metadata field of each volume or an `alTR` array of TR values is found in the metadata.
+    - **TR2TR1ratio** [ *0.2* ]: TR of second input volume divided by TR of first input volume (acquisition parameter). This will be ignored if the two separate TRs are individually specified in the respective metadata field of each volume or an `alTR` array of TR values is found in the metadata.
     - **alphanom** [ *60* ]: (degrees) nominal flip angle (acquisition parameter). This is normally read from the metadata.
 
 - Masking parameters (disabled by default) **hmri_def.b1map.i3D_AFI.b1mask**
