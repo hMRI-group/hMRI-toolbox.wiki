@@ -11,7 +11,8 @@ Before using the hMRI toolbox, please read the [README.md](../blob/master/README
 [DOWNLOAD DATASET & PROTOCOL EXAMPLES](#download-dataset--protocol-examples)      
 [TUTORIALS](#tutorials)            
 [HELP & RESOURCES](#help-and-resources)       
-[NOTE ON RUNTIMES](#note-on-runtimes)      
+[NOTE ON RUNTIMES](#note-on-runtimes)
+[COMPILATION of the TOOLBOX](#Compilation-of-the-toolbox)      
  
 ## Software requirements
 
