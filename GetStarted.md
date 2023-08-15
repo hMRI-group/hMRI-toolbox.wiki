@@ -105,3 +105,22 @@ known for the corresponding processes in SPM.
 
 
 [hMRI-dataset-zip-to-download]: HmriDemoDataset
+
+
+## Compilation of the toolbox
+In order to get the compiled version of SPM with the hMRI toolbox, please follow the below steps:
+
+1. `git clone https://github.com/spm/spm12.git` that clones the spm12.
+2. follow the directions in the documentation and get the hMRI toolbox.
+3. copy the hMRI-toolbox folder to `spm12/toolbox`
+4. on matlab obtain the compilation of spm12 by executing: `spm_make_standalone`
+
+After these steps the standalone version is located in the standalone folder in the same directory as SPM12.
+
+As an example, it is possible to run the compiled version of hMRI toolbox by typing in the linux commandline:
+
+```
+/path/to/standalone > ./run_spm12.sh  /data/software fmri
+```
+
+Of course, before doing all these, you need to check that your matlab already has the runtime environment. In order to check for this, go to your matlab folder and check whether you have the runtime folder containing the directory glnxa64.  In the above example the runtime folder needs to be located in `/data/software`
