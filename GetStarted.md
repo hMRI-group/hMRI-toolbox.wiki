@@ -6,13 +6,13 @@ Before using the hMRI toolbox, please read the [README.md](../blob/master/README
 
 ## Content    
 
-[SOFTWARE REQUIREMENTS](#software-requirements)     
-[INSTALL THE TOOLBOX](#install-the-toolbox)     
-[DOWNLOAD DATASET & PROTOCOL EXAMPLES](#download-dataset--protocol-examples)      
-[TUTORIALS](#tutorials)            
-[HELP & RESOURCES](#help-and-resources)       
-[NOTE ON RUNTIMES](#note-on-runtimes)                       
-[COMPILATION OF THE TOOLBOX](#compilation-of-the-toolbox)      
+[SOFTWARE REQUIREMENTS](#software-requirements)  
+[INSTALL THE TOOLBOX](#install-the-toolbox)  
+[DOWNLOAD DATASET & PROTOCOL EXAMPLES](#download-dataset--protocol-examples)  
+[TUTORIALS](#tutorials)  
+[HELP & RESOURCES](#help-and-resources)  
+[NOTE ON RUNTIMES](#note-on-runtimes)                     
+[COMPILATION OF THE TOOLBOX](#compilation-of-the-toolbox)  
  
 ## Software requirements
 
@@ -44,7 +44,7 @@ If you are an advanced user, you might want to clone the hMRI toolbox repository
 The following Git command line will create a hMRI-toolbox directory in the current directory and clone 
 the toolbox repository within that directory:     
 ```bash
-$ git clone https://github.com/hMRI-group/hMRI-toolbox.git
+git clone https://github.com/hMRI-group/hMRI-toolbox.git
 ```
 
 If you wish to further develop the toolbox, we recommend you fork the repository. 
@@ -54,18 +54,19 @@ For more details on forking and more development guidelines, please refer to the
 
 The redirection script is a short script to be copied to your SPM/toolbox directory. It will point to the full implementation of the hMRI toolbox, thus making it available as an SPM tool. The following steps describe how to proceed:
 
-- Create *(empty)* directory ```hMRI``` into ```<path-to-your-spm>/toolbox```    
-- Copy ```hMRI-Toolbox/install/tbx_cfg_hmri_redirect.m``` into ```<path-to-your-spm>/toolbox/hMRI```
-- Add the hMRI-Toolbox root directory (containing the unzipped release or your local repository including the full implementation of the hMRI-Toolbox) to your Matlab Path. NOTE: in Matlab, choose the `Add Folder...` option. Don't use the `Add with Subfolders...` option. The appropriate subfolders will be automatically added when starting the toolbox.
+- Create the *(empty)* directory `hMRI` in `<path-to-your-spm>/toolbox`    
+- Copy `hMRI-Toolbox/install/tbx_cfg_hmri_redirect.m` into `<path-to-your-spm>/toolbox/hMRI`
+- Add the hMRI-Toolbox root directory (containing the unzipped release or your local repository including the full implementation of the hMRI-Toolbox) to your Matlab Path. NOTE: in Matlab, choose the `Add Folder...` option. Do not use the `Add with Subfolders...` option. The appropriate subfolders will be automatically added when starting the toolbox.
 
 ### Very first test
 
-- Start Matlab and the SPM (fMRI) user interface: ```spm fmri```,
+- Start Matlab and the SPM (fMRI) user interface: `spm fmri`,
 - Start the Batch GUI (Batch button in the SPM Menu). 
-- Check whether you can access the hMRI toolbox: ```SPM > Tools > hMRI Tools```
+- Check whether you can access the hMRI toolbox: `SPM > Tools > hMRI Tools`
 
 ### Unit tests
-A number of unit tests are provided in `hMRI/hmri_code_tests`. To run these you must first ensure that the hMRI toolbox is on your Matlab path, then navigate to that folder and run `runtests` in Matlab. Please note that some tests require data to be downloaded to the `hmri_code_tests` directory. If you have write access, then these data can be downloaded using `hMRI/hmri_code_tests/hmri_get_ut_data.m` to fix these errors.
+
+A number of unit tests are provided in `hMRI/hmri_code_tests`. To run these you must first ensure that the hMRI toolbox is on your Matlab path, then navigate to that folder and run `runtests` in Matlab.
 
 ## Download dataset & protocol examples
 
@@ -73,7 +74,7 @@ A full dataset is available for [download][hMRI-dataset-zip-to-download], as wel
 
 ## Tutorials
 
-Examples and tutorials are based on the hMRI demo dataset available [here][hMRI-dataset-zip-to-download]. Examples can also be found in the [`hMRI/examples`](../blob/master/examples) directory. 
+Examples and tutorials are based on the hMRI demo dataset available [here][hMRI-dataset-zip-to-download].
 
 #### LIST OF AVAILABLE EXAMPLES:    
 - [Map creation step-by-step example](MapCreation#example)
@@ -81,9 +82,9 @@ Examples and tutorials are based on the hMRI demo dataset available [here][hMRI-
 
 ## Help and resources
 
-The present **Wiki** is the main source of information to learn about how to use the toolbox and how it works, together with the toolbox paper ([pre-print](http://dx.doi.org/10.20347/WIAS.PREPRINT.2527)).
+The present **Wiki** is the main source of information to learn about how to use the toolbox and how it works, together with the [toolbox paper](https://doi.org/10.1016/j.neuroimage.2019.01.029).
  
-On top of this Wiki, help information can be found in the **Help section of each matlab script** 
+In addition to this Wiki, help information can also be found in the **Help section of each matlab script** 
 (or by typing `help <function>` in Matlab) and in the **SPM Batch GUI** in the Help box at the bottom of the Batch window. 
 
 If you cannot find the expected information above, 
@@ -95,7 +96,7 @@ If you still cannot find an answer to your question or a solution to your issue,
 or open a new issue. Guidelines and practical information on using the mailing list and the issue tracking 
 system can be found on the [Develop & Contribute](Contribute) wiki page. 
 
-## Note on runtimes
+## Note on run times
 
 The runtime of the various processes depends of course on the available hardware. 
 On a MacBookPro with i7 (2.9GHz) with 16GB RAM and Mac OS 10.13.6 (High Sierra) with Matlab 2017b 
@@ -104,11 +105,8 @@ This includes the transmit and receive bias correction. The spatial processing o
 on adjusted SPM functionalities. Thus, the runtime for this part of the toolbox is very similar to the runtime 
 known for the corresponding processes in SPM.
 
-
-[hMRI-dataset-zip-to-download]: HmriDemoDataset
-
-
 ## Compilation of the toolbox
+
 In order to get the compiled version of SPM with the hMRI toolbox, please follow the below steps:
 
 1. `git clone https://github.com/spm/spm12.git` that clones the spm12.
@@ -125,3 +123,5 @@ As an example, it is possible to run the compiled version of hMRI toolbox by typ
 ```
 
 Of course, before doing all these, you need to check that your matlab already has the runtime environment. In order to check for this, go to your matlab folder and check whether you have the runtime folder containing the directory glnxa64.  In the above example the runtime folder needs to be located in `/data/software`
+
+[hMRI-dataset-zip-to-download]: HmriDemoDataset
