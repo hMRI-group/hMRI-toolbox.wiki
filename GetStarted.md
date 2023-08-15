@@ -12,7 +12,7 @@ Before using the hMRI toolbox, please read the [README.md](../blob/master/README
 [TUTORIALS](#tutorials)            
 [HELP & RESOURCES](#help-and-resources)       
 [NOTE ON RUNTIMES](#note-on-runtimes)                       
-[COMPILATION of the TOOLBOX](#compilation-of-the-toolbox)      
+[COMPILATION OF THE TOOLBOX](#compilation-of-the-toolbox)      
  
 ## Software requirements
 
