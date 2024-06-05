@@ -122,7 +122,6 @@ Of course, before doing all these, you need to check that your matlab already ha
 In addition if you already have a batch, say `testbatch.mat`, that you would like to run in the compilation directly on the command line, this time you need to use the command (`after` placing your `testbatch.mat` in the standalone folder `/path/to/standalone`):
 ```
 /path/to/standalone > ./run_spm12.sh /data/software batch testbatch.mat
-
 ```
 
 [hMRI-dataset-zip-to-download]: HmriDemoDataset
