@@ -2,7 +2,8 @@
 **[GET STARTED](GetStarted)**    
 **[METADATA & DICOM IMPORT](MetadataLibrary)**     
 **[AUTO-REORIENT](AutoReorient)**     
-**[MAP CREATION](MapCreation)**     
+**[MAP CREATION](MapCreation)**   
+**[DENOISING](Denoising)**  
 **[PROCESSING](Processing)**     
 **[QUIQI](QUIQI)**                                 
 **[DEFAULTS & CUSTOMIZATION](DefaultsAndCustomization)**    
