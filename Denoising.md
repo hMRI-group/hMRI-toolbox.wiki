@@ -61,6 +61,7 @@ What is most important in these examples is what is removed and whether or not i
 ### 0.5 mm PD data (only magnitude, 8 Echoes, .img/.hdr files)
 
 - Echo 1:
+
 ![PDecho1](https://github.com/hMRI-group/hMRI-toolbox/assets/124582866/c7847b93-3b22-45c9-a334-5c0f1dfb7985)
 
 
