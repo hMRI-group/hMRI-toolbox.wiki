@@ -1,4 +1,4 @@
-The purpose of this module is to implement different types of methods to for denoising of raw/processed MRI images.  On the batch GUI different methods can be accessed by choosing the method under `Denoising method for raw/processed images`. We give a description below for each available method.
+The purpose of this module is to implement different types of methods for denoising of raw/processed MRI images.  On the batch GUI different methods can be accessed by choosing the method under `Denoising method for raw/processed images`. We give a description below for each available method.
 
 # LCPCA-Denoising
 
@@ -21,7 +21,7 @@ The module has pretty much all the functionalities that the other modules posses
 
 - Extended metadata writing to the resulting denoised images that carries the denoising parameters.
 
-- Including in the resulting images the acquisition parameters (if available) so that the denoised images can be fed back to the toolbox through dependencies.
+- Included in the metadata of the resulting images is the acquisition parameters (if available) so that the denoised images can be fed back to the toolbox through dependencies.
 
 ## Matlabbatch GUI input parameters
 
