@@ -37,7 +37,7 @@ The module has pretty much all the functionalities that the other modules posses
 
 5. **Neighborhood size**
 
-### Example Test Images
+## Example Test Images
 
 What is most important in these examples is what is removed and whether or not it is the Gaussian noise. As seen in the histograms, the removed part is Gaussian.  In each case, the description of 4 images (as a matrix) is as follows:
 
