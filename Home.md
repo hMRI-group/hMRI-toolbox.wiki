@@ -46,6 +46,7 @@ A simple tool to reorient all images towards the MNI space prior to map creation
 Tools to create quantitative and semi-quantitative R1, R2*, MT and PD maps. 
 
 **[DENOISING](Denoising)** 
+
 Different methods to denoise images. 
 
 **[PROCESSING](Processing)**     
