@@ -1,4 +1,4 @@
-The purpose of this module is implement different types of methods to denoise raw/processed MRI images.  On the batch GUI different methods can be accessed by choosing the method under `Denoising method for raw/processed images`. We give a description below for each available method.
+The purpose of this module is to implement different types of methods to for denoising of raw/processed MRI images.  On the batch GUI different methods can be accessed by choosing the method under `Denoising method for raw/processed images`. We give a description below for each available method.
 
 # LCPCA-Denoising
 
@@ -43,7 +43,7 @@ This parameter is the factor of the local noise level to remove PCA components. 
 
 5. **Neighborhood size**
 
-This parameter sets the size of the local PCA neighborhood. Though the default size is 4, a size of 3 works better in lower resolutions. The default set value is 4.
+This parameter sets the size of the local PCA neighborhood. Though the default size is 4, a size of 3 works better in lower resolutions. The default set value here is 4.
 
 ## Example Test Images
 
