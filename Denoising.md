@@ -2,8 +2,6 @@ The purpose of this module is implement different types of methods to denoise ra
 
 # LCPCA-Denoising
 
-## Description
-
 This module implements the Lcpca denoising:
 
 Bazin, et al. (2019) "Denoising High-Field Multi-Dimensional MRI With Local
