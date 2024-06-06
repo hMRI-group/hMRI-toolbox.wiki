@@ -43,7 +43,10 @@ DICOM to NIFTI conversion retrieving the whole DICOM header, tools for metadata 
 A simple tool to reorient all images towards the MNI space prior to map creation and data processing.
 
 **[MAP CREATION](MapCreation)**     
-Tools to create quantitative and semi-quantitative R1, R2*, MT and PD maps.  
+Tools to create quantitative and semi-quantitative R1, R2*, MT and PD maps. 
+
+**[DENOISING](Denoising)** 
+Different methods to denoise images. 
 
 **[PROCESSING](Processing)**     
 Spatial and statistical processing of the quantitative and semi-quantitative maps.      
