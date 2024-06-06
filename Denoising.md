@@ -91,3 +91,5 @@ What is most important in these examples is what is removed and whether or not i
 - Bazin, et al. (2019) "Denoising High-Field Multi-Dimensional MRI With Local
 Complex PCA", Front. Neurosci. doi:10.3389/fnins.2019.01066
 - https://github.com/piloubazin/imcn-imaging
+- More details, acknowledgements etc. could be accessed in the detailed initial PR description:
+[Initial denoising module PR](https://github.com/hMRI-group/hMRI-toolbox/pull/97)
