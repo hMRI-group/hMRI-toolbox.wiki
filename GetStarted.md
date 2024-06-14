@@ -109,17 +109,17 @@ known for the corresponding processes in SPM.
 
 Compilation of the toolbox is available as an asset at:
 
-[compilation of toolbox](https://github.com/hMRI-group/hMRI-toolbox/releases/tag/v0.6.1)
+[Compilation of hMRI-toolbox](https://github.com/hMRI-group/hMRI-toolbox/releases/tag/v0.6.1)
 
-After downloading and unzipping the file `standalone-hMRItoolboxv0.6.1.zip`, it is possible to run the compiled version of hMRI-toolbox by typing in the linux commandline:
+After downloading and unzipping the file `standalone-hMRItoolboxv0.6.1.zip`, it is possible to run the compiled version of hMRI-toolbox by typing in the linux commandline the following command:
 
 ```
 /path/to/standalone > ./run_spm12.sh  /data/software fmri
 ```
 
-Of course, before doing all these, you need to check that your matlab already has the runtime environment. In order to check for this, go to your matlab folder and check whether you have the runtime folder containing the directory glnxa64.  In the above example the runtime folder needs to be located in `/data/software`
+Of course, before doing all these, you need to check that your Matlab already has the runtime environment. In order to check for this, go to your matlab folder and check whether you have the runtime folder containing the directory glnxa64.  In the above example the runtime folder needs to be located in `/data/software`
 
-In addition if you already have a batch, say `testbatch.mat`, that you would like to run in the compilation directly on the command line, this time you need to use the command (`after` placing your `testbatch.mat` in the standalone folder `/path/to/standalone`):
+In addition if you already have a batch, e.g. `testbatch.mat`, that you would like to run in the compilation directly on the command line, **after** placing your `testbatch.mat` in the standalone folder `/path/to/standalone`, this time you need to use the command:
 ```
 /path/to/standalone > ./run_spm12.sh /data/software batch testbatch.mat
 ```
