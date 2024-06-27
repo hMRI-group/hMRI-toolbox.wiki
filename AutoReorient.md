@@ -17,6 +17,12 @@ First PDw echo > SPM/canonical/avg152PD.nii
 First MTw echo > SPM/canonical/avg152PD.nii     
 ```
 
-If no specific output directory is selected, then the original orientation of the images will be overwritten. If an output directory is selected then the images are copied to the ouput directory in a AutoReorient folder before being reoriented, therefore leaving  the original data untouched.
+If no specific output directory is selected, then the original orientation of the images will be overwritten. If an output directory is selected then the images are copied to the ouput directory in a **AutoReorient** folder before being reoriented, therefore leaving  the original data untouched. Furthermore, **AutoReorient** folder contains the file `AutoReorient_output.json` which can be read into a Matlab struct containing the following fields:
+```
+- files  : the list (cell array of strings) of reoriented images listed in the same order as the input (ref, then other).
+- M      : the rigid-body transformation matrix
+- invM   : the rigid-body transformation matrix inverted
+```
+that is to say the transformation applied to the images (and its inverse) can be recovered if needed.
 
 The reoriented images can be collected as dependencies for further processing, either all at once (Dependencies > Grouped) or as individual output images (Dependencies > Individual) which is more convenient to connect the Auto-reorient module to the next Create hMRI maps module.
