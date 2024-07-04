@@ -30,6 +30,7 @@ The module has pretty much all the functionalities that the other modules posses
 If you have `only one type of contrast` this should be entered into the PDw field at the beginning. Each specific contrast has two further components: 
 
 -**Magnitude input (required)**: Magnitude images need to be entered here and they are required.  If you are planning to enter (optional) phase images as well, you need to enter both sets of images in the same order.
+
 -**Phase input (optional)**: The phase input is optional and can be left as is, if you do not wish to enter any phase images.
 
 2. **Processing parameters**
