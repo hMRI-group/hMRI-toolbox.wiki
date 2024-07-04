@@ -25,23 +25,22 @@ The module has pretty much all the functionalities that the other modules posses
 
 ## Matlabbatch GUI input parameters
 
-1. **Magnitude input (required)**
+1. Enter images to be denoised as contrasts: PDw (required), T1w (optional), MTw (optional)
+If you have only one type of contrast this should be entered into the PDw field at the beginning. Each specific contrast has two further components: 
 
-Magnitude images need to be entered here and they are required.  If you are planning to enter (optional) phase images as well, you need to enter both sets of images in the same order.
+-- **Magnitude input (required)**: Magnitude images need to be entered here and they are required.  If you are planning to enter (optional) phase images as well, you need to enter both sets of images in the same order.
 
-2. **Phase input (optional)**
+--**Phase input (optional)**: The phase input is optional and can be left as is, if you do not wish to enter any phase images.
 
-The phase input is optional and can be left as is, if you do not wish to enter any phase images.
-
-3. **Processing parameters**
+2. **Processing parameters**
 
 You can either stick with metadata and standard defaults parameters (recommended) or select your own customised defaults file. For possible modification of default parameters, please be careful about which parameters are required and which parameters are optional.
 
-4. **Standard deviation cut off**
+3. **Standard deviation cut off**
 
 This parameter is the factor of the local noise level to remove PCA components. Higher values remove more components. The optimal cutoff can be increased when including more images. We recommend the following cut-off sizes for various image numbers: 5-10: 1.05, 10-20: 1.10, 20+: 1.20.  The default set value (which should work well for most datasets) is 1.05.
 
-5. **Neighborhood size**
+4. **Neighborhood size**
 
 This parameter sets the size of the local PCA neighborhood. Though the default size is 4, a size of 3 works better in lower resolutions. The default set value here is 4.
 
