@@ -78,7 +78,7 @@ While options (2) and (3) assume that the sensitivity profile is consistent betw
 Measured RF sensitivity maps methods (options 3,4) are preferred over data-driven US methods (option 2) for bias correction. 
 The option of using no RF sensitivity bias correction (option 1) is not recommended.
 
-### Receive field sensitivity measurements
+### Receive field sensitivity measurements (RF-per-contrast and RF-once options)
 
 #### Body and head coil measurements ([Papp2016](References))
 The underlying assumption of this method is that the receive field sensitivity of the body coil is much flatter than that of an array head coil.
@@ -104,7 +104,7 @@ After choosing the `Per contrast` option, each "head coil" image should be the p
 As in the previous case, the measured RF sensitivity maps will suffer from residual variations associated with the field-inhomogeneities of the head coil.
 Because of this, this method is followed by an application of the Unified Segmentation approach to minimise the residual modulation due to the body coil RF sensitivity field.
 
-### Data driven receive field estimation.
+### Data driven receive field estimation (Unified Segmentation option)
 
 If no receive field sensitivity map has been acquired, the `Unified Segmentation` option can be selected in the GUI.
 The receive field bias is then estimated from the calculated A map using the Unified Segmentation approach ([Ashburner2005](References)). Accurate bias field estimation requires the use of a brain mask combining the white and grey matter probability maps. The latter are derived by segmentation of the calculated MT map (because of its higher contrast in the basal ganglia ([Helms2009](References)) or alternatively (if no MTw images are available), by segmentation of the calculated R1 map. The method may require tuning for the specific head RF receive coil and its sensitivity profile.
