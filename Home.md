@@ -48,7 +48,7 @@ Tools to create quantitative and semi-quantitative R1, R2*, MT and PD maps.
 **[DENOISING](Denoising)**       
 Provides different methods to denoise raw/processed MRI images. 
 
-**[COMBINE TWO SUCCESSIVE MPM DATASETS](Combine two successive MPM datasets)**       
+**[COMBINE TWO SUCCESSIVE MPM DATASETS](Combine-two-successive-MPM-datasets)**       
 Robust combination of two MPMs from successive runs using error maps.
 
 **[PROCESSING](Processing)**     
