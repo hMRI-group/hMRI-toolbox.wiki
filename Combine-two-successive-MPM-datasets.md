@@ -31,4 +31,8 @@ This submodule uses the above error maps as weights to robustly combine quantita
 
 If no reference image is entered, by default the map from the first run will be used as a reference to which all data will be resampled.
 
+### References
+- Mohammadi, Siawoosh, et al. "Error quantification in multi-parameter mapping facilitates robust estimation and enhanced group level sensitivity." NeuroImage 262 (2022): 119529.
+- Original pull request: https://github.com/hMRI-group/hMRI-toolbox/pull/49
+
 
