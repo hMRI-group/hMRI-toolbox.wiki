@@ -1,6 +1,6 @@
 The running of this module requires the outputs of `Create Maps` module obtained with a specific local defaults file.  In the second step, these intermediate outputs are used in this module to combine two successive MPM datasets.  We clarify the details below.   
 
-## Obtain error maps
+## Obtain error maps:
 
 By using the following hmri local defaults file in the `Create Maps` module
 
@@ -20,7 +20,7 @@ anon_s2018-02-28_18-26-185345-00001-00224-1_RFSC_MTsat_param_error.nii
 
 These error maps now can be used in the `Combine two successive MPM datasets` module, in order to obtain a robust combination of two acquisitions.
 
-## Combine two successive MPM datasets
+## Combine two successive MPM datasets:
 
 This submodule uses the above error maps as weights to robustly combine quantitative maps from two successive acquisitions.  On the Matlab batch, the inputs are:
 - Output directory choice
