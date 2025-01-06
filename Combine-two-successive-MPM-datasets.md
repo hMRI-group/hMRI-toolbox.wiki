@@ -24,12 +24,12 @@ These error maps now can be used in the `Combine two successive MPM datasets` mo
 
 ## Combine two successive MPM datasets:
 
-This submodule uses the above error maps as weights to robustly combine quantitative maps from two successive acquisitions.  The resulting MPM parameters show better performance in variability compared to the single repeat or averaged counter-parts (Mohammadi et al. 2022).  
+This submodule uses the above error maps as weights to robustly combine quantitative maps from two successive acquisitions, resulting in an arithmetic mean, a robust combination and an error map (for the robust combination) for each pair of the provided MPM maps (Mtsat, PD, R1).  The resulting maps show better performance in variability compared to the single repeat or averaged counter-parts (Mohammadi et al. 2022).  
 
 On the Matlab batch, the inputs are:
 - Output directory choice
-- Mtsat, PD and R1 maps from first run
-- Mtsat, PD and R1 maps from second run
+- MTsat, PD and R1 maps from first run
+- MTsat, PD and R1 maps from second run
 - Weight images (error maps) for first run
 - Weight images (error maps) for second run  
 - Reference image (optional)
