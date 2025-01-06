@@ -4,7 +4,7 @@
 **[AUTO-REORIENT](AutoReorient)**     
 **[MAP CREATION](MapCreation)**   
 **[DENOISING](Denoising)**   
-**[COMBINE MPM DATASETS](Combine-two-successive-MPM-datasets)**   
+**[COMBINE TWO SUCCESSIVE MPM DATASETS](Combine-two-successive-MPM-datasets)**   
 **[PROCESSING](Processing)**     
 **[QUIQI](QUIQI)**                                 
 **[DEFAULTS & CUSTOMIZATION](DefaultsAndCustomization)**    
