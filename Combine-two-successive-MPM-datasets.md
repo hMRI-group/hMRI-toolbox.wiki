@@ -49,7 +49,7 @@ anon_s2018-02-28_18-26-185345-00001-00224-1_RFSC_R1_AM.nii
 anon_s2018-02-28_18-26-185345-00001-00224-1_RFSC_R1_param_error_RO_errormap.nii
 anon_s2018-02-28_18-26-185345-00001-00224-1_RFSC_R1_RO.nii
 ```
-where the naming conventions `_AM`, `_RO` and `RO_errormap` respectively denote the `arithmetic mean`, `robust combination` and `error map for the robust combination` of the two successive acquisitions of the corresponding MPM maps (MTsat, PD, R1).
+where the naming conventions `_AM`, `_RO` and `_RO_errormap` respectively denote the `arithmetic mean`, `robust combination` and `robust combination error maps` of the two successive acquisitions of the corresponding MPM maps (MTsat, PD, R1).
 
 
 
