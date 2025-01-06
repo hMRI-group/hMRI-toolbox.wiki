@@ -3,7 +3,7 @@
 **[METADATA & DICOM IMPORT](MetadataLibrary)**     
 **[AUTO-REORIENT](AutoReorient)**     
 **[MAP CREATION](MapCreation)**   
-**[DENOISING](Denoising)**
+**[DENOISING](Denoising)**   
 **[COMBINE MPM DATASETS](Combine-two-successive-MPM-datasets)**
 **[PROCESSING](Processing)**     
 **[QUIQI](QUIQI)**                                 
