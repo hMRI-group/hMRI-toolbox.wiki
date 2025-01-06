@@ -37,7 +37,7 @@ On the Matlab batch, the inputs are:
 
 If no reference image is entered, by default the map from the first run will be used as a reference to which all data will be resampled.
 
-## Notes on parameters in the hmri local defaults file:
+## Notes on parameters in the [hmri-local-defaults-errormaps](https://github.com/hMRI-group/hMRI-toolbox/blob/master/examples/hmri_local_defaults_errormaps.m):
 
 The following parameter 
 ```
