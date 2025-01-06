@@ -1,6 +1,6 @@
-The running of this module requires the outputs of `Create Maps` module which are obtained with a specific local defaults file.  In the second step, these intermediate outputs are used in this module to combine two successive MPM datasets.  We clarify the details below.   
+The running of this module requires the outputs of `Create Maps` module which are generated with a specific local defaults file.  In the second step, these intermediate outputs are used in this module to combine two successive MPM datasets.  We clarify the details below.   
 
-## Obtain error maps:
+## Generate error maps:
 
 The error maps obtained here give the voxelwise error of the quantitative maps for quality assurance.  Thereby, an evaluation of local data variations and artifacts are obtained without a need for additional data (Mohammadi et al. 2022).
 
