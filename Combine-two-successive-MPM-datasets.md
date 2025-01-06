@@ -37,6 +37,22 @@ On the Matlab batch, the inputs are:
 
 If no reference image is entered, by default the map from the first run will be used as a reference to which all data will be resampled.
 
+Upon successful completion of the module, located in the (above) chosen `output` directory are the following images:
+```
+anon_s2018-02-28_18-26-185345-00001-00224-1_RFSC_MTsat_AM.nii
+anon_s2018-02-28_18-26-185345-00001-00224-1_RFSC_MTsat_param_error_RO_errormap.nii
+anon_s2018-02-28_18-26-185345-00001-00224-1_RFSC_MTsat_RO.nii
+anon_s2018-02-28_18-26-185345-00001-00224-1_RFSC_PD_AM.nii
+anon_s2018-02-28_18-26-185345-00001-00224-1_RFSC_PD_param_error_RO_errormap.nii
+anon_s2018-02-28_18-26-185345-00001-00224-1_RFSC_PD_RO.nii
+anon_s2018-02-28_18-26-185345-00001-00224-1_RFSC_R1_AM.nii
+anon_s2018-02-28_18-26-185345-00001-00224-1_RFSC_R1_param_error_RO_errormap.nii
+anon_s2018-02-28_18-26-185345-00001-00224-1_RFSC_R1_RO.nii
+```
+where the naming conventions `_AM`, `_RO` and `RO_errormap` respectively denote the `arithmetic mean`, `robust combination` and `error map for the robust combination` of the two successive acquisitions of the corresponding MPM maps (MTsat, PD, R1).
+
+
+
 ## Notes on parameters in the [hmri-local-defaults-errormaps](https://github.com/hMRI-group/hMRI-toolbox/blob/master/examples/hmri_local_defaults_errormaps.m):
 
 The following parameter 
