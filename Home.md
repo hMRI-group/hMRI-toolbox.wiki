@@ -45,10 +45,10 @@ A simple tool to reorient all images towards the MNI space prior to map creation
 **[MAP CREATION](MapCreation)**     
 Tools to create quantitative and semi-quantitative R1, R2*, MT and PD maps. 
 
-**[DENOISING](Denoising)**     
+**[DENOISING](Denoising)**       
 Provides different methods to denoise raw/processed MRI images. 
 
-**[Combine two successive MPM datasets](Combine two successive MPM datasets)**     
+**[COMBINE TWO SUCCESSIVE MPM DATASETS](Combine two successive MPM datasets)**       
 Robust combination of two MPMs from successive runs using error maps.
 
 **[PROCESSING](Processing)**     
