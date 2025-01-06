@@ -1,8 +1,10 @@
-The running of this module requires the outputs of `Create Maps` module obtained with a specific local defaults file.  In the second step, these intermediate outputs are used in this module to combine two successive MPM datasets.  We clarify the details below.   
+The running of this module requires the outputs of `Create Maps` module which are obtained with a specific local defaults file.  In the second step, these intermediate outputs are used in this module to combine two successive MPM datasets.  We clarify the details below.   
 
 ## Obtain error maps:
 
-By using the following hmri local defaults file in the `Create Maps` module
+The error maps obtained here give the voxelwise error of the quantitative maps for quality assurance.  Thereby, an evaluation of local data variations and artifacts are obtained without a need for additional data (Mohammadi et al. 2022).
+
+In the `Create Maps` module, by using the following hmri local defaults file 
 
 [hmri-local-defaults-errormaps](https://github.com/hMRI-group/hMRI-toolbox/blob/master/examples/hmri_local_defaults_errormaps.m)
 
@@ -18,11 +20,13 @@ anon_s2018-02-28_18-26-185345-00001-00224-1_RFSC_R1_param_error.nii
 anon_s2018-02-28_18-26-185345-00001-00224-1_RFSC_MTsat_param_error.nii
 ```
 
-These error maps now can be used in the `Combine two successive MPM datasets` module, in order to obtain a robust combination of two acquisitions.
+These error maps now can be used in the `Combine two successive MPM datasets` module, in order to obtain a robust combination of two acquisitions. 
 
 ## Combine two successive MPM datasets:
 
-This submodule uses the above error maps as weights to robustly combine quantitative maps from two successive acquisitions.  On the Matlab batch, the inputs are:
+This submodule uses the above error maps as weights to robustly combine quantitative maps from two successive acquisitions.  The resulting MPM parameters show better performance in variability compared to the single repeat or averaged counter-parts (Mohammadi et al. 2022).  
+
+On the Matlab batch, the inputs are:
 - Output directory choice
 - Mtsat, PD and R1 maps from first run
 - Mtsat, PD and R1 maps from second run
