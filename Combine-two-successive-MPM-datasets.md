@@ -16,7 +16,7 @@ anon_s2018-02-28_18-26-185345-00001-00224-1_RFSC_R1_param_error.nii
 anon_s2018-02-28_18-26-185345-00001-00224-1_RFSC_MTsat_param_error.nii
 ```
 
-These error maps now can be used in the `Combine two successive MPM datasets` module.
+These error maps now can be used in the `Combine two successive MPM datasets` module, in order to obtain a robust combination of two aquisitions.
 
 ## Combine two successive MPM datasets
 
