@@ -44,9 +44,9 @@ The following parameter
 hmri_def.wcombparams.kt         = 10; 
 ```
 might need to be adjusted based on the dataset and the protocol. In a nutshell, the percentage parameter `kt = hmri_def.wcombparams.kt/100` provides the steepness argument in the calculation of the local Fermi function on this line:
-```
+
 https://github.com/hMRI-group/hMRI-toolbox/blob/12d8b28e9176e510144be9eb407510ad50bb7bf4/hmri_wcomb_2mpms.m#L134
-```
+
 Examples of how to choose this parameter can be found in (Mohammadi et al. 2022, Supplementary Materials: S1: Efficiency of robust combination and the Fermi function).
 
 
