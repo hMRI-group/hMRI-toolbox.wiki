@@ -20,3 +20,15 @@ These error maps now can be used in the `Combine two successive MPM datasets` mo
 
 ## Combine two successive MPM datasets
 
+This submodule uses the above error maps as weights to robustly combine quantitative maps from two successive acquisitions.  On the Matlab batch, the inputs are:
+- Output directory choice
+- Mtsat, PD and R1 maps from first run
+- Weight images (error maps) for first run
+- Weight images (error maps) for second run  
+- Mtsat, PD and R1 maps from second run 
+- Reference image (optional)
+- Brain mask (optional)
+
+If no reference image is entered, by default the map from the first run will be used as a reference to which all data will be resampled.
+
+
