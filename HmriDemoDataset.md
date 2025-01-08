@@ -15,7 +15,7 @@ The hMRI demo dataset is used and referred to across the whole toolbox, for tuto
 *TEMPORARY NOTE: the dataset and protocol examples (detailed list of sequences and acquisition parameters) are currently available from the [hMRI toolbox](http://hmri.info) home page, section* `hMRI Example Data and MRI Protocols`*.*
 
 - Demo dataset ([ZIP archive](https://owncloud.gwdg.de/index.php/s/znxsMrPUB2TJsLz)), please use this alternative link if `ZIP archive` fails (passcode: demodata): ([ZIP archive alternative](https://owncloud.gwdg.de/index.php/s/XFSL5zjAWFpKKHv)) .
-- Corresponding protocol `hmri_sample_dataset_protocol_800um_64ch.pdf` ([PDF printout][download-link])
+- Corresponding protocol `hmri_sample_dataset_protocol_800um_64ch.pdf` (see protocols in [PDF printout](https://owncloud.gwdg.de/index.php/s/znxsMrPUB2TJsLz))
 - Other MPM protocol examples, including Siemens and Philips scanners.
 
 ## Description of the experiment
