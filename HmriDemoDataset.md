@@ -79,6 +79,6 @@ The ZIP archive contains the following data:
 - `mfc_smaps_v1a_QBC_0014`: RF sensitivity mapping data (body coil) 
 - `t1w_mfc_3dflash_v1i_R4_0015`: 8 echoes with T1-weighting
 
-For the full protocol, please see protocols in [DEMO DATA](download-link).
+For the full protocol, please see protocols in [DEMO DATA][download-link]
 
 [download-link]: https://owncloud.gwdg.de/index.php/s/znxsMrPUB2TJsLz
