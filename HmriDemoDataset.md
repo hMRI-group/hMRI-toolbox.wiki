@@ -15,7 +15,7 @@ The hMRI demo dataset is used and referred to across the whole toolbox, for tuto
 *TEMPORARY NOTE: the dataset and protocol examples (detailed list of sequences and acquisition parameters) are currently available from the [hMRI toolbox](http://hmri.info) home page, section* `hMRI Example Data and MRI Protocols`*.*
 
 - Demo dataset ([DEMO DATA](https://owncloud.gwdg.de/index.php/s/znxsMrPUB2TJsLz)), please use this alternative link if `DEMO DATA` fails (passcode: demodata): ([ZIP archive alternative](https://owncloud.gwdg.de/index.php/s/XFSL5zjAWFpKKHv)) .
-- Corresponding protocol `hmri_sample_dataset_protocol_800um_64ch.pdf` (see protocols in [DEMO DATA](https://owncloud.gwdg.de/index.php/s/znxsMrPUB2TJsLz))
+- Corresponding protocol `hmri_sample_dataset_protocol_800um_64ch.pdf` (please see protocols in [DEMO DATA](https://owncloud.gwdg.de/index.php/s/znxsMrPUB2TJsLz))
 - Other MPM protocol examples, including Siemens and Philips scanners.
 
 ## Description of the experiment
@@ -79,6 +79,6 @@ The ZIP archive contains the following data:
 - `mfc_smaps_v1a_QBC_0014`: RF sensitivity mapping data (body coil) 
 - `t1w_mfc_3dflash_v1i_R4_0015`: 8 echoes with T1-weighting
 
-The full protocol is available and can be downloaded as a [PDF printout][download-link].
+For the full protocol, please see protocols in [DEMO DATA](download-link).
 
-[download-link]: https://owncloud.gwdg.de/index.php/s/iv2TOQwGy4FGDDZ
+[download-link]: https://owncloud.gwdg.de/index.php/s/znxsMrPUB2TJsLz
