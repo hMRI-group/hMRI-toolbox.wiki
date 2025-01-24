@@ -12,7 +12,7 @@ The hMRI demo dataset is used and referred to across the whole toolbox, for tuto
  
 ## Download
 
-The hMRI-toolbox demodata can be `git clone`ed or downloaded from either of the following links: ([Github](https://github.com/hMRI-group/hMRI-toolbox-demodata) | [OwnCloud](https://owncloud.gwdg.de/index.php/s/znxsMrPUB2TJsLz) | [Mega](https://mega.nz/folder/OnxDALZa#bFe0xKJTuuUeGXrYnlX8dA))
+The hMRI-toolbox demodata can be `git clone`ed or downloaded from one of the following links: ([Github](https://github.com/hMRI-group/hMRI-toolbox-demodata) | [OwnCloud](https://owncloud.gwdg.de/index.php/s/znxsMrPUB2TJsLz) | [Mega](https://mega.nz/folder/OnxDALZa#bFe0xKJTuuUeGXrYnlX8dA))
 
 The above links contain the following material and info:
 
