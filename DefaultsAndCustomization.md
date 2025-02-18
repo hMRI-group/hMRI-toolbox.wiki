@@ -274,6 +274,32 @@ NOTE: For acquisition parameters, default values are a fallback solution for B1 
 - **PDproc.nr_echoes_forA** [ *6* ] - number of PD-weighted echoes to be used to calculate the PD map. In order to minimize R2\* bias on the PD estimates and gain in robustness for bias-field correction, the number of echoes should be minimum ("average" calculated over the first echo only) for PD calculation. However, with T2\*-weighting bias correction (see below), a higher number of echoes is preferred in order to provide good SNR [[Balteau *et al*. 2018](References)].
 - **PDproc.T2scorr** [ *true* ] - to correct the A map for T2\*-weighting bias before PD map calculation. Not necessary if the fullOLS option is enabled [[Balteau *et al*. 2018](References)].
 
+#### ERROR MAP CALCULATION
+Parameters used when computing and using errormaps. See [[Mohammadi *et al*. 2022](References)] for details.
+- **errormaps** [ *false* ] - whether to compute error maps
+
+##### Thresholds for error maps
+Lower bounds on R1, PD and MTsat to avoid dividing by small numbers in parameter-wise SNR estimates of R1/dR1, PD/dPD and MTsat/dMTsat
+- **qMRI\_maps\_thresh.dR1** [ *1e-4* ]
+- **qMRI\_maps\_thresh.dPD** [ *1e-2* ]
+- **qMRI\_maps\_thresh.dMT** [ *1e-4* ]
+
+Upper bounds on SNR maps dR1/R1, dPD/PD and dMTsat/MTsat
+- **qMRI\_maps\_thresh.SNR_R1** [ *1e3* ]
+- **qMRI\_maps\_thresh.SNR_PD** [ *1e3* ]
+- **qMRI\_maps\_thresh.SNR_MT** [ *1e3* ]
+
+##### Weighted combination options
+These might have to be adjusted for different datasets:
+- **wcombparams.kt** [ *10* ] - This parameter is relevant and might have to be adjusted per protocol (defined in percent). Examples can be found in Mohammadi et al., NeuroImage, 2022, Supplementary Materials: S1: Efficiency of robust combination and the Fermi function
+- **wcombparams.am** [ *true* ] - whether arithmetic mean is written out, in addition to robust combination
+- **wcombparams.errormaps** [ *true* ] - whether robust combination of error maps is generated and written out
+
+The following parameters are for experts only:
+- **wcombparams.res** [ *-4* ] - Resampling factor, determines interpolation method (details can be found in [spm_slice_vol.m](https://github.com/spm/spm12/blob/main/spm_slice_vol.m))
+- **wcombparams.smthk** [ *0* ] - If larger than zero, the error maps will be spatially smoothed with a Gaussian kernel of FWHM = smthk
+- **wcombparams.dim** [ *3* ] - Dimension along which slices will be taken; weights will be smoothed perpendicular to this
+
 #### IMPERFECT RF SPOILING CORRECTION
 
 The correction parameters used in `hmri_create_MTProt.m` to correct for imperfect RF spoiling in R1 map calculation are based on [[Preibisch and Deichmann, 2009](References)]. The correction requires that a B1+ map be available (in addition to PD- and T1-weighted images). The correction parameters used in the hMRI toolbox can be calculated using a dedicated module in the toolbox. See [[Corbin & Callaghan. 2021](References)] for guidance on calculation including the choice of T2 time and the moment of the spoiler gradients and the diffusion-spoiling effects of the readout.
