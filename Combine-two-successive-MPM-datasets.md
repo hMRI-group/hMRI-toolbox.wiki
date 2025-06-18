@@ -70,6 +70,7 @@ dR1, dPD, and dMT have the same units as the corresponding maps, to recall here:
 - R1 map [1/sec]
 - PD map (water concentration) [p.u.]
 - MT saturation map [p.u.]
+
 The corresponding mSNR maps are unitless.
 
 ## References
