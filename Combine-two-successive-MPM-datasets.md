@@ -65,7 +65,12 @@ might need to be adjusted based on the dataset and the protocol. In a nutshell, 
 
 Examples of how to choose this parameter can be found in (Mohammadi et al. 2022, Supplementary Materials: S1: Efficiency of robust combination and the Fermi function).
 
-
+## Units of error maps
+dR1, dPD, and dMT have the same units as the corresponding maps, to recall here:
+- R1 map [1/sec]
+- PD map (water concentration) [p.u.]
+- MT saturation map [p.u.]
+The corresponding mSNR maps are unitless.
 
 ## References
 - Mohammadi, Siawoosh, et al. "Error quantification in multi-parameter mapping facilitates robust estimation and enhanced group level sensitivity." NeuroImage 262 (2022): 119529.
