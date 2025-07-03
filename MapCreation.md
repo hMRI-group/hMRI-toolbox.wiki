@@ -116,7 +116,7 @@ The proposed MPM protocol uses RF and gradient spoiling to destroy unwanted tran
 A module that efficiently calculates the protocol-specific correction parameters required to account for imperfect spoiling may be found within the toolbox. 
 See [Corbin2021](References) for guidance on calculation including the choice of T2 time and the moment of the spoiler gradients and the diffusion-spoiling effects of the readout.
 
-Imperfect spoiling correction is not applied if `no B1 map` or`UNICORT` options are chosen in B1+ (transmit) bias correction.
+Imperfect spoiling correction is not applied if `no_B1_correction` or`UNICORT` options are chosen in B1+ (transmit) bias correction.
 
 ## The MPM model to estimate R2\*, PD, R1 & MT maps
 
