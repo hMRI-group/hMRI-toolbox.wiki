@@ -74,7 +74,7 @@ dR1, dPD, and dMT have the same units as the corresponding maps, to recall here:
 The corresponding mSNR maps are unitless.
 
 ## Relationships to other processing options within the toolbox:
-- If imperfect spoiling correction (ISC) is enabled, ISC primarily applied to R1 map is also reflected to dR1, thereby ISC is also applied to dR1.  Please note that no ISC is applied either to R1 (therefore to dR1) in case `no B1 map` or `UNICORT` options are chosen in `B1+ (transmit) bias correction`.
+- If imperfect spoiling correction (ISC) is enabled, ISC primarily applied to R1 map is also reflected to dR1, thereby ISC is also applied to dR1.  Please note that no ISC is applied either to R1 (therefore to dR1) in case `no_B1_correction` or `UNICORT` options are chosen in `B1+ (transmit) bias correction`.
 
 ## References
 - Mohammadi, Siawoosh, et al. "Error quantification in multi-parameter mapping facilitates robust estimation and enhanced group level sensitivity." NeuroImage 262 (2022): 119529.
