@@ -109,14 +109,14 @@ Because of this, this method is followed by an application of the Unified Segmen
 If no receive field sensitivity map has been acquired, the `Unified Segmentation` option can be selected in the GUI.
 The receive field bias is then estimated from the calculated A map using the Unified Segmentation approach ([Ashburner2005](References)). Accurate bias field estimation requires the use of a brain mask combining the white and grey matter probability maps. The latter are derived by segmentation of the calculated MT map (because of its higher contrast in the basal ganglia ([Helms2009](References)) or alternatively (if no MTw images are available), by segmentation of the calculated R1 map. The method may require tuning for the specific head RF receive coil and its sensitivity profile.
 
-## Imperfect spoiling correction (ISC)
+## Imperfect spoiling correction
 
 The proposed MPM protocol uses RF and gradient spoiling to destroy unwanted transverse magnetisation. Imperfect spoiling can leave residual bias in the apparent R1 map if no further correction is used ([Preibisch and Deichmann 2009](References)). For specific MPM protocols using the customised sequences, the hMRI-toolbox provides spoiling correction coefficients to account for deviation from the Ernst equation. The coefficients are sequence-specific and can be determined by simulation ([Preibisch and Deichmann 2009](References)). Further refinements of this correction include diffusion effects on signal spoiling ([Yarnykh2007](References), [Lutti2012ISMRM](References), [Callaghan2015d](References)}. By default this correction is disabled but can be enabled through the [toolbox customisation](DefaultsAndCustomization#imperfect-rf-spoiling-correction).
 
 A module that efficiently calculates the protocol-specific correction parameters required to account for imperfect spoiling may be found within the toolbox. 
 See [Corbin2021](References) for guidance on calculation including the choice of T2 time and the moment of the spoiler gradients and the diffusion-spoiling effects of the readout.
 
-ISC is not applied if `no B1 map` or`UNICORT` options are chosen in B1+ (transmit) bias correction.
+Imperfect spoiling correction is not applied if `no B1 map` or`UNICORT` options are chosen in B1+ (transmit) bias correction.
 
 ## The MPM model to estimate R2\*, PD, R1 & MT maps
 
