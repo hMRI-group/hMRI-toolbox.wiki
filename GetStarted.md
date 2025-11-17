@@ -118,14 +118,16 @@ Compilation of the toolbox is available as an asset at:
 After downloading and unzipping the file `standalone-hMRItoolboxv0.6.1.zip`, it is possible to run the compiled version of hMRI-toolbox by typing in the linux commandline the following command:
 
 ```
-/path/to/standalone > ./run_spm12.sh  /data/software fmri
+cd /path/to/standalone
+./run_spm12.sh  /data/software fmri
 ```
 
 Of course, before doing all these, you need to check that your Matlab already has the runtime environment. In order to check for this, go to your matlab folder and check whether you have the runtime folder containing the directory glnxa64.  In the above example the runtime folder needs to be located in `/data/software`
 
 In addition if you already have a batch, e.g. `testbatch.mat`, that you would like to run in the compilation directly on the command line, **after** placing your `testbatch.mat` in the standalone folder `/path/to/standalone`, this time you need to use the command:
 ```
-/path/to/standalone > ./run_spm12.sh /data/software batch testbatch.mat
+cd /path/to/standalone
+./run_spm12.sh /data/software batch testbatch.mat
 ```
 
 [hMRI-dataset-zip-to-download]: HmriDemoDataset
