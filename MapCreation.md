@@ -73,14 +73,26 @@ Except for UNICORT, where the B1 transmit bias field directly derived from the q
 
 ## RF sensitivity bias correction
 
-Four options are available to address RF sensitivity bias within the `Create hMRI maps` module: (1) no correction, (2) Unified Segmentation (US), (3) use one measured RF sensitivity map, (4) use three measured RF sensitivity maps, one per contrast. 
-While options (2) and (3) assume that the sensitivity profile is consistent between contrasts (i.e. small inter-contrast subject movement), option (4) accounts for inter-contrast variation in RF sensitivity profile due to larger subject motion ([Papp2016](References),[Balbastre2022](References)). 
-Measured RF sensitivity maps methods (options 3,4) are preferred over data-driven US methods (option 2) for bias correction. 
-The option of using no RF sensitivity bias correction (option 1) is not recommended.
+Four options are available to address RF sensitivity bias within the `Create hMRI maps` module: 
+1. no correction (not recommended!),
+2. Unified Segmentation (US), 
+3. using one measured RF sensitivity map for all contrasts,
+4. using three measured RF sensitivity maps, one per contrast. 
 
-### Receive field sensitivity measurements (RF-per-contrast and RF-once options)
+Options 2. and 3. assume that the sensitivity profile is consistent between contrasts (i.e. small inter-contrast subject movement), while option (4) accounts for inter-contrast variation in RF sensitivity profile due to (large) participant motion ([Papp2016](References),[Balbastre2022](References)). 
+Measured RF sensitivity maps methods (options 3. and 4.) are preferred over data-driven US methods (option 2.) for bias correction.
 
-#### Body and head coil measurements ([Papp2016](References))
+### Data driven receive field estimation (2. Unified Segmentation option)
+
+If no receive field sensitivity map has been acquired, the `Unified Segmentation` option can be selected in the GUI.
+The receive field bias is then estimated from the calculated A map using the Unified Segmentation approach ([Ashburner2005](References)). Accurate bias field estimation requires the use of a brain mask combining the white and grey matter probability maps. The latter are derived by segmentation of the calculated MT map (because of its higher contrast in the basal ganglia ([Helms2009](References)) or alternatively (if no MTw images are available), by segmentation of the calculated R1 map. The method may require tuning for the specific head RF receive coil and its sensitivity profile.
+
+### Receive field sensitivity measurements (option 3. one RF-sensitivity map for all contrasts or 4. RF-sensitivity map per-contrast)
+
+This method can be applied when there are low resolution head and body coil images acquired with the same contrast before the high resolution acquisitions ([Papp2016](References)), or low resolution head coil images acquired with the same contrast before each high resolution acquisition ([Balbastre2022](References)).
+Note that the head coil-only approach is easier to acquire and may even be preferred over the approach using body coil images even when these are available ([Balbastre2022](References)).
+
+#### Body and head coil measurements (possible for options 3. and 4.; [Papp2016](References))
 The underlying assumption of this method is that the receive field sensitivity of the body coil is much flatter than that of an array head coil.
 Thus, if the anatomy is imaged with the head coil and the body coil sequentially, using the same acquisition parameters and assuming no motion, then the ratio of these two scans is the net head coil receive sensitivity field *fR* divided by a sensistivity field close to a constant.
 
@@ -96,18 +108,16 @@ Receiver field inhomogeneities will be corrected for although not accounting for
 Note that the measured RF sensitivity maps will still suffer from residual variations associated with the field-inhomogeneities of the body coil.
 Because of this, this method is followed by an application of the Unified Segmentation approach to minimise the residual modulation due to the body coil RF sensitivity field.
 
-#### Only head coil measurements ([Balbastre2022](References))
+Note that the transmit B1 images are not currently corrected for receive field sensitivity, which may impact registration quality in cases of strong inhomogeneity, e.g. with surface coils.
+In that case, you may see improvement using just the head coil measurements for RF sensitivity correction.
+
+#### Only head coil measurements (possible only for option 4.; [Balbastre2022](References))
 In cases where body coil images are not available or cannot be measured (e.g. at 7T where many scanners do not have a body coil), it is still possible to correct for the inter-scan variation of the sensitivity modulation.
 This is achieved by measuring a low resolution image with the same acquisition parameters before each contrast.
 After choosing the `Per contrast` option, each "head coil" image should be the per-contrast low resolution image, and the "body coil" images should all be the low resolution image measured before the PDw acquisition.
 
 As in the previous case, the measured RF sensitivity maps will suffer from residual variations associated with the field-inhomogeneities of the head coil.
 Because of this, this method is followed by an application of the Unified Segmentation approach to minimise the residual modulation due to the body coil RF sensitivity field.
-
-### Data driven receive field estimation (Unified Segmentation option)
-
-If no receive field sensitivity map has been acquired, the `Unified Segmentation` option can be selected in the GUI.
-The receive field bias is then estimated from the calculated A map using the Unified Segmentation approach ([Ashburner2005](References)). Accurate bias field estimation requires the use of a brain mask combining the white and grey matter probability maps. The latter are derived by segmentation of the calculated MT map (because of its higher contrast in the basal ganglia ([Helms2009](References)) or alternatively (if no MTw images are available), by segmentation of the calculated R1 map. The method may require tuning for the specific head RF receive coil and its sensitivity profile.
 
 ## Imperfect spoiling correction
 
