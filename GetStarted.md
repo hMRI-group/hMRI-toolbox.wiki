@@ -12,13 +12,13 @@ Before using the hMRI toolbox, please read the [README.md](../blob/master/README
 [TUTORIALS](#tutorials)  
 [HELP & RESOURCES](#help-and-resources)  
 [NOTE ON RUNTIMES](#note-on-runtimes)                     
-[COMPILATION OF THE TOOLBOX](#compilation-of-the-toolbox)  
+[COMPILED VERSION OF THE HMRI TOOLBOX](#compiled-version-of-the-hMRI-toolbox) 
  
 ## Software requirements
 
 ### Matlab 
 
-You'll need Matlab to run the hMRI toolbox. Matlab versions from release R2018a (MATLAB 9.4) and up have been used to develop the software and in general, testing is performed with versions from R2019a (MATLAB 9.6, last 5 years). Some functionality may still work in earlier versions of Matlab, but this is not officially supported. Please note that a single Matlab version should be used to process all of a given dataset, as results can differ slightly between versions due to changes in Matlab's internal algorithms.
+You'll need Matlab to run the standard version of the hMRI toolbox. Matlab versions from release R2018a (MATLAB 9.4) and up have been used to develop the software and in general, testing is performed with versions from R2019a (MATLAB 9.6, last 5 years). Some functionality may still work in earlier versions of Matlab, but this is not officially supported. Please note that a single Matlab version should be used to process all of a given dataset, as results can differ slightly between versions due to changes in Matlab's internal algorithms. A compiled version of the toolbox which does not require a Matlab license [is also available](#compiled-version-of-the-hMRI-toolbox).
 
 ### SPM
 
@@ -109,25 +109,12 @@ This includes the transmit and receive bias correction. The spatial processing o
 on adjusted SPM functionalities. Thus, the runtime for this part of the toolbox is very similar to the runtime 
 known for the corresponding processes in SPM.
 
-## Compilation of the toolbox
+## Compiled version of the hMRI toolbox
 
-Compilation of the toolbox is available as an asset at:
+A compiled version of the hMRI toolbox which does not require a Matlab license is available as an asset at:
 
-[Compilation of hMRI-toolbox](https://github.com/hMRI-group/hMRI-toolbox/releases/tag/v0.6.1)
+[Compiled hMRI-toolbox](https://github.com/hMRI-group/hMRI-toolbox/releases/tag/v0.6.1)
 
-After downloading and unzipping the file `standalone-hMRItoolboxv0.6.1.zip`, it is possible to run the compiled version of hMRI-toolbox by typing in the linux commandline the following command:
-
-```
-cd /path/to/standalone
-./run_spm12.sh  /data/software fmri
-```
-
-Of course, before doing all these, you need to check that your Matlab already has the runtime environment. In order to check for this, go to your matlab folder and check whether you have the runtime folder containing the directory glnxa64.  In the above example the runtime folder needs to be located in `/data/software`
-
-In addition if you already have a batch, e.g. `testbatch.mat`, that you would like to run in the compilation directly on the command line, **after** placing your `testbatch.mat` in the standalone folder `/path/to/standalone`, this time you need to use the command:
-```
-cd /path/to/standalone
-./run_spm12.sh /data/software batch testbatch.mat
-```
+After downloading and unzipping the standalone hMRI toolbox zip file, the instructions [here](https://www.fil.ion.ucl.ac.uk/spm/docs/installation/standalone/) can be used to open the compiled version of SPM containing the hMRI toolbox that you unzipped.
 
 [hMRI-dataset-zip-to-download]: HmriDemoDataset
