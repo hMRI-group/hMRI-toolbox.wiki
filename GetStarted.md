@@ -111,9 +111,12 @@ known for the corresponding processes in SPM.
 
 ## Compiled version of the hMRI toolbox
 
-A version of the hMRI toolbox compiled for linux which does not require a Matlab license is available as an asset at
-[Compiled hMRI-toolbox](https://github.com/hMRI-group/hMRI-toolbox/releases/tag/v0.6.1).
-In order to use this, you will need to download a copy of the [Matlab runtime](https://mathworks.com/products/compiler/matlab-runtime.html) matching the version of Matlab which was used for the compilation. Below, we assume this has been installed to `/path/to/matlabruntime`.
+Versions of the hMRI toolbox compiled for linux which does not require a Matlab license are available.
+
+The easiest way to use the compiled versions is via [Neurodesk](https://neurodesk.org/), a collection of containerised neuroimaging tools.
+
+Alternatively, the compiled versions can be downloaded from [Compiled hMRI-toolbox](https://github.com/hMRI-group/hMRI-toolbox/releases/tag/v0.6.1).
+In order to use them, you will need to download a copy of the [Matlab runtime](https://mathworks.com/products/compiler/matlab-runtime.html) matching the version of Matlab which was used for the compilation. Below, we assume this has been installed to `/path/to/matlabruntime`.
 
 After downloading and unzipping the compiled version of the toolbox to `/path/to/standalone` we can run
 ```
