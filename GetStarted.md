@@ -18,7 +18,9 @@ Before using the hMRI toolbox, please read the [README.md](../blob/master/README
 
 ### Matlab 
 
-You'll need Matlab to run the standard version of the hMRI toolbox. Matlab versions from release R2018a (MATLAB 9.4) and up have been used to develop the software and in general, testing is performed with versions from R2019a (MATLAB 9.6, last 5 years). Some functionality may still work in earlier versions of Matlab, but this is not officially supported. Please note that a single Matlab version should be used to process all of a given dataset, as results can differ slightly between versions due to changes in Matlab's internal algorithms. A compiled version of the toolbox which does not require a Matlab license [is also available](#compiled-version-of-the-hMRI-toolbox).
+You'll need Matlab to run the standard version of the hMRI toolbox, though a compiled version of the toolbox which does not require a Matlab license [is also available](#compiled-version-of-the-hMRI-toolbox).
+
+Matlab versions from release R2018a (MATLAB 9.4) and up have been used to develop the software and in general, testing is performed with versions from R2019a (MATLAB 9.6, last 5 years). Some functionality may still work in earlier versions of Matlab, but this is not officially supported. Please note that a single Matlab version should be used to process all of a given dataset, as results can differ slightly between versions due to changes in Matlab's internal algorithms. 
 
 ### SPM
 
