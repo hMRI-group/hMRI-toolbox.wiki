@@ -111,10 +111,21 @@ known for the corresponding processes in SPM.
 
 ## Compiled version of the hMRI toolbox
 
-A compiled version of the hMRI toolbox which does not require a Matlab license is available as an asset at:
+A version of the hMRI toolbox compiled for linux which does not require a Matlab license is available as an asset at
+[Compiled hMRI-toolbox](https://github.com/hMRI-group/hMRI-toolbox/releases/tag/v0.6.1).
+In order to use this, you will need to download a copy of the [Matlab runtime](https://mathworks.com/products/compiler/matlab-runtime.html) matching the version of Matlab which was used for the compilation. Below, we assume this has been installed to `/path/to/matlabruntime`.
 
-[Compiled hMRI-toolbox](https://github.com/hMRI-group/hMRI-toolbox/releases/tag/v0.6.1)
+After downloading and unzipping
+```
+cd /path/to/standalone
+./run_spm12.sh /path/to/matlabruntime fmri
+```
 
-After downloading and unzipping the standalone hMRI toolbox zip file, the instructions [here](https://www.fil.ion.ucl.ac.uk/spm/docs/installation/standalone/) can be used to open the compiled version of SPM containing the hMRI toolbox that you unzipped.
+In addition if you already have a batch file, e.g. `testbatch.mat`, that you would like to run directly from the command line, this time you need to use the command:
+```
+./run_spm12.sh /path/to/matlabruntime batch testbatch.mat
+```
+
+More information about running standalone compiled versions of SPM can be found [here](https://www.fil.ion.ucl.ac.uk/spm/docs/installation/standalone/).
 
 [hMRI-dataset-zip-to-download]: HmriDemoDataset
