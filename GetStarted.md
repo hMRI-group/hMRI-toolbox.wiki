@@ -115,13 +115,13 @@ A version of the hMRI toolbox compiled for linux which does not require a Matlab
 [Compiled hMRI-toolbox](https://github.com/hMRI-group/hMRI-toolbox/releases/tag/v0.6.1).
 In order to use this, you will need to download a copy of the [Matlab runtime](https://mathworks.com/products/compiler/matlab-runtime.html) matching the version of Matlab which was used for the compilation. Below, we assume this has been installed to `/path/to/matlabruntime`.
 
-After downloading and unzipping
+After downloading and unzipping the compiled version of the toolbox to `/path/to/standalone` we can run
 ```
 cd /path/to/standalone
 ./run_spm12.sh /path/to/matlabruntime fmri
 ```
-
-In addition if you already have a batch file, e.g. `testbatch.mat`, that you would like to run directly from the command line, this time you need to use the command:
+to open the SPM fMRI GUI.
+If you already have a batch file, e.g. `testbatch.mat`, that you would like to run directly from the command line, you can instead use the command:
 ```
 ./run_spm12.sh /path/to/matlabruntime batch testbatch.mat
 ```
