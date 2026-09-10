@@ -1,4 +1,4 @@
-The purpose of this module is to implement different types of methods for denoising of raw/processed MRI images.  On the batch GUI different methods can be accessed by choosing the method under `Denoising method for raw/processed images`. We give a description below for each available method.
+The purpose of this module is to implement different types of methods for denoising of raw/processed MRI images. On the batch GUI different methods can be accessed by choosing the method under `Denoising method for raw/processed images`. We give a description below for each available method.
 
 # LC-PCA-Denoising
 
@@ -6,17 +6,17 @@ This module implements LC-PCA denoising from
 
 Bazin, et al. (2019) "Denoising High-Field Multi-Dimensional MRI With Local Complex PCA", Front. Neurosci. [doi:10.3389/fnins.2019.01066](https://doi.org/10.3389/fnins.2019.01066)
 
-The Java module for this denoising method was originally written by Pilou Bazin. In the denoising module, we implement a Java-Matlab interface together with the pre-compiled .jar files which makes it possible to run the Lcpca denoising in the Matlab environment, in the setting of hMRI-toolbox with both magnitude and phase (optional) images. In the `Example Test Images` section below, we offer a selection of example original-denoised images to illustrate that Gaussian noise was removed and the Java-Matlab interface is working.
+The Java module for this denoising method was originally written by Pilou Bazin. In the denoising module, we implement a Java-Matlab interface together with the pre-compiled .jar files which makes it possible to run LC-PCA denoising in the Matlab environment of hMRI-toolbox with both magnitude and (optional) phase images. In the `Example Test Images` section below, we offer a selection of example original/denoised images to illustrate that Gaussian noise was removed and the Java-Matlab interface is working.
 
 ## Notes to read before running
 
-This is not a big concern for magnitude-only data but for magnitude and phase data, you might need to increase the Java heap memory. In our case, for our data, ~10GB was enough, perhaps even less is enough but we did not check this.  Please set an appropriate Java heap memory size depending on your data set, if you do not want to bother about this, maybe set a high number.
+This is not a big concern for magnitude-only data but for magnitude and phase data, you might need to increase the Java heap memory. In our case, for our data, ~10GB was enough, perhaps even less is enough but we did not check this. Please set an appropriate Java heap memory size depending on your data set, if you do not want to bother about this, maybe set a high number.
 
-The module has pretty much all the functionalities that the other modules possess currently: 
+The module has pretty much all the functionalities that the other modules possess currently:
 
 - Creation of Results and Supplementary directories (supplementary directory contains the logs, processing parameters, local dimension and residual maps). Results contains the denoised images and metadata sidecar json files.
 
-- Creation of warnings-errors in case minimum requirements are not met and there are missing inputs.
+- Creation of warnings/errors in case minimum requirements are not met and there are missing inputs.
 
 - Extended metadata writing to the resulting denoised images that carries the denoising parameters.
 
@@ -26,12 +26,12 @@ The module has pretty much all the functionalities that the other modules posses
 
 1. **Enter images to be denoised as contrasts: PDw (required), T1w (optional), MTw (optional)**
 
-If you have `only one type of contrast` this should be entered into the PDw field at the beginning. Each specific contrast has two further components: 
+If you have `only one type of contrast` this should be entered into the PDw field at the beginning. Each specific contrast has two further components:
 
-+ **Magnitude input (required)**: 
-Magnitude images need to be entered here and they are required.  If you are planning to enter (optional) phase images as well, you need to enter both sets of images in the same order.
++ **Magnitude input (required)**:
+Magnitude images need to be entered here and they are required. If you are planning to enter (optional) phase images as well, you need to enter both sets of images in the same order.
 
-+ **Phase input (optional)**: 
++ **Phase input (optional)**:
 The phase input is optional and can be left as is, if you do not wish to enter any phase images.
 
 2. **Processing parameters**
@@ -40,7 +40,7 @@ You can either stick with metadata and standard defaults parameters (recommended
 
 3. **Standard deviation cut off**
 
-This parameter is the factor of the local noise level to remove PCA components. Higher values remove more components. The optimal cutoff can be increased when including more images. We recommend the following cut-off sizes for various image numbers: 5-10: 1.05, 10-20: 1.10, 20+: 1.20.  The default set value (which should work well for most datasets) is 1.05.
+This parameter is the factor of the local noise level to remove PCA components. Higher values remove more components. The optimal cutoff can be increased when including more images. We recommend the following cut-off sizes for various image numbers: 5-10: 1.05, 10-20: 1.10, 20+: 1.20. The default set value (which should work well for most datasets) is 1.05.
 
 4. **Neighborhood size**
 
@@ -48,7 +48,7 @@ This parameter sets the size of the local PCA neighborhood. Though the default s
 
 ## Example Test Images
 
-What is most important in these examples is what is removed and whether or not it is the Gaussian noise. As seen in the histograms, the removed part is Gaussian.  In each case, the description of 4 images (as a matrix) is as follows:
+What is most important in these examples is what is removed and whether or not it is the Gaussian noise. As seen in the histograms, the removed part is Gaussian. In each case, the description of 4 images (as a matrix) is as follows:
 
 - (1,1): denoised image
 
