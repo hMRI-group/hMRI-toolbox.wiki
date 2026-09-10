@@ -6,7 +6,7 @@ This module implements LC-PCA denoising from
 
 Bazin, et al. (2019) "Denoising High-Field Multi-Dimensional MRI With Local Complex PCA", Front. Neurosci. [doi:10.3389/fnins.2019.01066](https://doi.org/10.3389/fnins.2019.01066)
 
-The Java module for this denoising method was originally written by Pilou Bazin. In the denoising module, we implement a Java-Matlab interface together with the pre-compiled .jar files which makes it possible to run the Lcpca denoising in the Matlab environment, in the setting of hMRI-toolbox with both magnitude and phase (optional) images. In the `Example Test Images` section below, we offer a selection of example original-denoised images to illustrate that Gaussian noise was removed and Java-Matlab interface is working.
+The Java module for this denoising method was originally written by Pilou Bazin. In the denoising module, we implement a Java-Matlab interface together with the pre-compiled .jar files which makes it possible to run the Lcpca denoising in the Matlab environment, in the setting of hMRI-toolbox with both magnitude and phase (optional) images. In the `Example Test Images` section below, we offer a selection of example original-denoised images to illustrate that Gaussian noise was removed and the Java-Matlab interface is working.
 
 ## Notes to read before running
 
