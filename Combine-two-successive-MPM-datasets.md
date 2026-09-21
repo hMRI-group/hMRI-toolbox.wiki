@@ -1,4 +1,4 @@
-The running of this module requires the outputs of `Create Maps` module which are generated with a specific local defaults file.  In the second step, these intermediate outputs are used in this module to combine two successive MPM datasets.  We clarify the details below.   
+The running of this module requires the outputs of `Create Maps` module which are generated with a specific local defaults file.  In the second step, these intermediate outputs are used in this module to combine two successive MPM datasets. We clarify the details below.   
 
 ## Generate error maps:
 
@@ -77,7 +77,7 @@ The corresponding mSNR maps are unitless.
 - If imperfect spoiling correction (ISC) is enabled, ISC primarily applied to R1 map is also reflected to dR1, thereby ISC is also applied to dR1.  Please note that no ISC is applied either to R1 (therefore to dR1) in case `no_B1_correction` or `UNICORT` options are chosen in `B1+ (transmit) bias correction`.
 
 ## References
-- Mohammadi, Siawoosh, et al. "Error quantification in multi-parameter mapping facilitates robust estimation and enhanced group level sensitivity." NeuroImage 262 (2022): 119529.
+- Mohammadi, Siawoosh, et al. "Error quantification in multi-parameter mapping facilitates robust estimation and enhanced group level sensitivity." NeuroImage 262 (2022): 119529. [doi:10.1016/j.neuroimage.2022.119529](https://doi.org/10.1016/j.neuroimage.2022.119529)
 - Original pull request: https://github.com/hMRI-group/hMRI-toolbox/pull/49
 
 
