@@ -100,3 +100,20 @@ Marchenko–Pastur principal component analysis (MPPCA) denoising uses local spa
 - **(optional) Phase images:** Provide phase images to the corresponding fields in PDw, T1w and MTw.
 - **Neighborhood size:** Sets the local spatial neighborhood used for the MPPCA estimate. As examples, we used 4 for the hMRI toolbox demodata; in Veraart et al., *NeuroImage* (2016) 142, pp. 394–406, sizes 5 and 7 are also used for different cases. 
 - **Mask:** By default, no masking is used. Select a mask as a NIfTI file for masked processing. If the mask contains NaN values, they will be converted to zero during processing.
+
+
+# Adaptive denoising
+
+Adaptive denoising smooths data by assigning weights to neighboring voxels according to their similarity, helping reduce noise while preserving image structure. This implementation applies the method to multiparameter mapping (MPM) data, using local patches to compare image neighborhoods. It accepts PDw, T1w, and MTw images, which are first used to for the calculation of an R2* map. Namely, the general procedure estimates the signal decay across echo times using nonlinear least squares, producing model coefficients, their inverse covariance, and a noise estimate for each voxel. In this implementation, an existing log-linear ordinary least-squares method within the toolbox is used as an approximation, and its output is used to construct the model coefficients and inverse covariance in signal space. 
+
+**References:** Mohammadi et al., WIAS Preprint 2432 (2017). Polzehl and Tabelow, Magnetic Resonance Brain Imaging, 2nd revised edition (2023). Polzehl et al., Journal of Statistical Software (2020) 95(6), p 1–27.
+
+## MatlabBatch GUI parameters
+
+- **PDw images:** Select the proton-density-weighted images to include in processing.
+- **T1w images:** Select the T1-weighted images to include in processing.
+- **MTw images:** Select the magnetization-transfer-weighted images to include in processing.
+- **Kstar:** Sets the number of iterations in the adaptive denoising procedure. The default is 16; increasing the iteration count allows the adaptation procedure to proceed through more iterations.
+- **Patchsize:** Sets the size of the patches used for local comparison between image neighborhoods. The default is 2; this parameter controls the spatial extent of the patch comparison.
+- **Ladjust:** Correction factor for the adaptation parameter. The default is 1.
+- **Mask:** By default, no masking is used. Select a mask as a NIfTI file for masked processing. If the mask contains NaN values, they will be converted to zero during processing.
