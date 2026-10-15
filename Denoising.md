@@ -1,6 +1,6 @@
 The purpose of this module is to implement different types of methods for denoising of raw/processed MRI images. On the batch GUI different methods can be accessed by choosing the method under `Denoising method for raw/processed images`. We give a description below for each available method.
 
-# LC-PCA-Denoising
+# LCPCA-Denoising
 
 This module implements LC-PCA denoising from
 
@@ -85,3 +85,18 @@ Complex PCA", Front. Neurosci. [doi:10.3389/fnins.2019.01066](https://doi.org/10
 - https://github.com/piloubazin/imcn-imaging
 - More details on implementation, acknowledgements etc. can be found in the original pull request description:
 [Initial denoising module PR](https://github.com/hMRI-group/hMRI-toolbox/pull/97)
+
+# MPPCA denoising
+
+Marchenko–Pastur principal component analysis (MPPCA) denoising uses local spatial redundancy and random-matrix theory to distinguish noise-dominated components from signal components, reducing noise while aiming to preserve image detail. The method can be applied to redundant MRI data, including the input contrasts described here. The hMRI toolbox implementation accepts PDw, T1w, and MTw images, and supports denoising **magnitude images or both magnitude and phase images** when both are provided.
+
+**References:** Veraart et al., NeuroImage (2016) 142, p 394-406. Does, MD al., Magn Reson Med. (2019) 81,p 3503– 3514.
+
+## MatlabBatch GUI parameters:
+
+- **(required) Magnitude PDw images:** Select the proton-density-weighted images to include in processing (required).
+- **Magnitude  T1w images:** Select the T1-weighted images to include in processing.
+- **Magnitude MTw images:** Select the magnetization-transfer-weighted image to include in processing.
+- **(optional) Phase images:** Provide phase images to the corresponding fields in PDw, T1w and MTw.
+- **Neighborhood size:** Sets the local spatial neighborhood used for the MPPCA estimate. As examples, we used 4 for the hMRI toolbox demodata; in Veraart et al., *NeuroImage* (2016) 142, pp. 394–406, sizes 5 and 7 are also used for different cases. 
+- **Mask:** By default, no masking is used. Select a mask as a NIfTI file for masked processing. If the mask contains NaN values, they will be converted to zero during processing.
