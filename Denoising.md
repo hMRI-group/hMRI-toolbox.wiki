@@ -1,6 +1,6 @@
 The purpose of this module is to implement different types of methods for denoising of raw/processed MRI images. On the batch GUI different methods can be accessed by choosing the method under `Denoising method for raw/processed images`. We give a description below for each available method.
 
-# LCPCA-Denoising
+# LC-PCA Denoising
 
 This module implements LC-PCA denoising from
 
